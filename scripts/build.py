@@ -274,7 +274,7 @@ def card(r, level=3, up=''):
     if acts:
         parts.append('<p class="actions">' + ' '.join(acts) + '</p>')
     if r.get('phone_note'):
-        parts.append(f'<p class="meta">{E(r["phone"])}: {E(r["phone_note"])}.</p>')
+        parts.append(f'<p class="meta">{E(r["phone"])}: {E(r["phone_note"].rstrip("."))}.</p>')
     if r['id'] in COMMUNITY_BY_LISTING:
         cp = COMMUNITY_BY_LISTING[r['id']]
         parts.append(f'<p class="cplink"><a href="{up}communities/{cp["slug"]}.html">{E(cp["name"])}: their own community page</a></p>')
