@@ -334,3 +334,23 @@ ol.steps .ico{width:1.3em;height:1.3em;vertical-align:-.28em}
 .hsites{list-style:none;padding:0;margin:4px 0 14px}
 .hsites li{margin:0 0 10px}
 .hsites .sub{display:block;font-size:15px;color:#4c5a5e}
+
+/* Visual pass, Nov 2026. Listing cards carry a coloured top edge that matches their "who can use it" label
+ (the label itself still says it in words), and each kind of help opens with its symbol in a round badge. */
+.card{border-top:5px solid var(--line);box-shadow:0 1px 2px rgba(31,42,46,.06);padding:6px 20px 12px}
+.card[data-access=anyone]{border-top-color:#4f8a6f}
+.card[data-access=native]{border-top-color:var(--water)}
+.card[data-access=descendants]{border-top-color:#a8873f}
+.card[data-access=enrolled]{border-top-color:var(--clay)}
+.card[data-access=ask]{border-top-color:#8a928d}
+.card h3,.card h4{margin-bottom:.25em}
+.card .tags{margin:.2em 0 .5em}
+.card .actions{border-top:1px solid var(--soft);margin-top:auto;padding-top:12px}
+.need>h2,.need>h3{display:flex;align-items:center;gap:12px}
+.need>h2 .hico,.need>h3 .hico{box-sizing:content-box;width:.95em;height:.95em;padding:.32em;margin:0;border-radius:50%;background:#e3ece6;color:var(--leaf);flex:none}
+.need>p:first-of-type{font-size:19px;color:#33413f}
+.chips a{display:inline-flex;align-items:center;min-height:44px}
+.chips .ico{color:var(--leaf)}
+.chips a:hover .ico{color:#fff}
+@media print{.card{box-shadow:none;border-top-width:1px}}
+@media (forced-colors:active){.need>h2 .hico,.need>h3 .hico{background:none}}
