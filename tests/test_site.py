@@ -160,7 +160,8 @@ for path, page in pages.items():
             if ' ' in href:
                 fail(f'{path}: space in link {href}')
             continue
-        target, _, anchor = href.partition('#')
+        target, _, anchor = href.partition("#")
+        target = target.partition("?")[0]
         target_path = path if not target else str((folder / target)).replace('\\', '/')
         target_path = re.sub(r'(^|/)[^/]+/\.\./', r'\1', target_path)
         if not (ROOT / target_path).is_file():
