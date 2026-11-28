@@ -20,6 +20,7 @@ It covers the United States in the most detail (Ohio and Michigan deepest) and i
 - `community.html`: Native community centers and groups, youth councils, recovery circles and tribal colleges.
 - `free-page.html`: the offer of a free community page, for tribal staff and Native organizers, with how to ask. `support.html`: what groups are asking for, and how to help Native-led groups. `communities/`: the groups' own pages (`communities/example.html` is a made-up demo).
 - `about.html`: who made it, sources, labels, privacy, and how a Nation or organization can correct or remove a listing.
+- The other free guides from the same maintainer (owner direction, November 28, 2026: guides link to each other by how visitors identify). Every page's footer has one "More free guides" line naming each of them and who it is for: Veteran Resource Guide, Mobility Talk, Yoga Mom Talk, Abuse of Office (Ohio), The Reefer, Earth Rules and Find Bingo. The home page's "I'm…" chooser adds the guide built for each person (a veteran, raising children, an elder) and has choices for living with a disability, dealing with police, jail or a court in Ohio, and figuring out adult life; `help.html` ends with a "More help made for you" list, and its family, legal, elders and veterans sections, and the Ohio page's family section, each carry one line pointing to the guide that fits. All of it is set in `GUIDES`, `WHO`, `GUIDE_NOTES` and `MADE_FOR_YOU` in `scripts/build.py`.
 
 ## Build and test
 

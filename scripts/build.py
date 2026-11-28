@@ -444,6 +444,28 @@ NAV = [('help.html', 'Get help'), ('nations.html', 'Nations'), ('states/index.ht
        ('find-your-nation.html', 'Finding your Nation'), ('community.html', 'Community'), ('proud-history.html', 'Proud history'), ('what-works.html', 'What works'), ('world/index.html', 'World'), ('about.html', 'About')]
 PAGES = []
 
+# The other free guides from the same maintainer. Owner direction, November 28, 2026: guides link to each other by
+# how visitors identify. Every one is in the footer of every page ("More free guides"); the home page's "I'm..."
+# chooser, the help page's "More help made for you" list and a few help sections send people to the one built for them.
+# Abuse of Office covers Ohio, so its links say so.
+GUIDES = {
+    'vets': ('Veteran Resource Guide', 'https://guide.vethomeguard.org/', 'Native veterans and their families'),
+    'mob': ('Mobility Talk', 'https://mobilitytalk.org/', 'disability and mobility help'),
+    'ymt': ('Yoga Mom Talk', 'https://www.yogamomtalk.com/', 'help for moms and families'),
+    'aoo': ('Abuse of Office', 'https://abuseofoffice.org/', 'rights with police, jails and courts in Ohio'),
+    'reefer': ('The Reefer', 'https://the-reefer.com/', 'cannabis laws and help in every state'),
+    'earth': ('Earth Rules', 'https://earthrules.org/', 'everyday adult know-how'),
+    'bingo': ('Find Bingo', 'https://www.findbingo.org/', 'bingo games and senior centers near you'),
+}
+AOO_RIGHTS = 'https://abuseofoffice.org/rights.html'
+AOO_FAMILY = 'https://abuseofoffice.org/family-court/'
+RELATED = ' · '.join(f'<a href="{url}">{name}</a> ({who})' for name, url, who in GUIDES.values())
+
+
+def guide_link(key, text=None):
+    name, url, _ = GUIDES[key]
+    return f'<a href="{url}">{E(text or name)}</a>'
+
 
 def structured_data(path, title, description, canonical):
     """Search-engine description of the page: the site on the home page, a web page everywhere else."""
@@ -490,7 +512,7 @@ def page(path, title, description, body, head='', noindex=False):
 {body}
 </main>
 <footer><p><strong>{E(SITE['dedication'])}</strong> Built and maintained by <a href="{E(SITE['maintainer_url'])}">{E(SITE['maintainer'])}</a>. <a href="mailto:{E(SITE['email'])}">Send a correction</a> · <a href="{up}about.html">About and sources</a> · <a href="{up}free-page.html">Free pages for Native communities</a> · <a href="{up}help.html#safety">Help lines</a></p>
-<p class="related">More free guides: <a href="https://guide.vethomeguard.org/">Veteran Resource Guide</a> (Native veterans and their families) · <a href="https://mobilitytalk.org/">Mobility Talk</a> (disability and mobility help) · <a href="https://www.yogamomtalk.com/">Yoga Mom Talk</a> (help for moms and families)</p>
+<p class="related">More free guides: {RELATED}</p>
 <p>Listings come from tribal governments, government agencies and the organizations themselves, with the date each was checked. This site is not a tribal government, does not speak for any Nation, is not legal advice and does not decide who qualifies for anything. Nations and organizations can ask to have a listing corrected or removed.</p></footer>
 </body></html>
 '''
@@ -502,6 +524,36 @@ def page(path, title, description, body, head='', noindex=False):
 
 
 # ---------- pages ----------
+
+# A line under a kind of help that sends people on to the other free guide made for them (see GUIDES).
+# ('US', need) shows on the help page; a state code shows on that state's page.
+GUIDE_NOTES = {
+    ('US', 'family'): f'For moms, parents and caregivers, {guide_link("ymt")} lists help for families in every state and county.',
+    ('US', 'legal'): (f'In Ohio: if you or someone in your family has been arrested or jailed, read <a href="{AOO_RIGHTS}">your rights when arrested or jailed in Ohio (Abuse of Office)</a>. '
+                      f'For an Ohio family court or children services case, <a href="{AOO_FAMILY}">Ohio Family Court Watch (Abuse of Office)</a> keeps a record of how those courts and agencies use their power.'),
+    ('US', 'elders'): f'Looking for bingo or a senior center near you? {guide_link("bingo")} lists them. For disability and mobility help, see {guide_link("mob")}.',
+    ('US', 'veterans'): f'More help for Native veterans and their families, from VA benefits to discharge upgrades: the {guide_link("vets")}.',
+    ('OH', 'family'): f'For an Ohio family court or children services case, <a href="{AOO_FAMILY}">Ohio Family Court Watch (Abuse of Office)</a> keeps a record of how those courts and agencies use their power.',
+}
+
+# The help page's "More help made for you" list: how a visitor identifies, and the guide built for them.
+MADE_FOR_YOU = [
+    ('veterans', 'Native veterans and their families', guide_link('vets')),
+    ('health', 'Living with a disability, or caring for someone who is', guide_link('mob')),
+    ('family', 'Moms, parents and families', guide_link('ymt')),
+    ('legal', 'Arrested, jailed or dealing with a court in Ohio', f'<a href="{AOO_RIGHTS}">your rights in Ohio (Abuse of Office)</a>'),
+    ('legal', 'An Ohio family court or children services case', f'<a href="{AOO_FAMILY}">Ohio Family Court Watch (Abuse of Office)</a>'),
+    ('elders', 'Elders looking for bingo or a senior center', guide_link('bingo')),
+    ('notes', 'Everyday adult know-how, from turning 18 to taxes', guide_link('earth')),
+]
+
+
+def made_for_you(up=''):
+    items = ''.join(f'<li>{icon(ic, up)}{E(who)}: {link}</li>' for ic, who, link in MADE_FOR_YOU)
+    return ('<section class="panel" aria-labelledby="mfy-h"><h2 id="mfy-h">More help made for you</h2>'
+            '<p>Other free guides from the same maintainer, each built for the people it names.</p>'
+            f'<ul class="natlinks">{items}</ul></section>')
+
 
 def need_section(need, area='US', level=2, compact=False, up=''):
     """One kind of help with its listings. State pages use the compact form; the full form is on the help page."""
@@ -517,6 +569,8 @@ def need_section(need, area='US', level=2, compact=False, up=''):
         out += '<div class="cards">' + ''.join(card(r, level + 1, up) for r in cards) + '</div>'
     if need['key'] == 'safety' and area == 'US' and not compact:
         out += f'<p>In immediate danger, call 911. Outside the United States, each <a href="{up}world/index.html">country page</a> lists its own help lines.</p>'
+    if (area, need['key']) in GUIDE_NOTES and (area != 'US' or not compact):
+        out += f'<p>{GUIDE_NOTES[(area, need["key"])]}</p>'
     if also:
         out += '<p class="also">Also useful here: ' + ' · '.join(
             f'<a href="#r-{r["id"]}">{E(r["name"])}</a>' for r in also) + '</p>'
@@ -545,6 +599,7 @@ def build_help():
 <details class="prep"><summary>What the labels on each listing mean</summary><dl class="labels">{labels}</dl></details>
 {who_chart}
 {sections}
+{made_for_you()}
 <section class="panel"><h2>Did we miss something?</h2><p>Tell us about a program that belongs here, or a listing that is wrong: <a href="mailto:{E(SITE['email'])}">{E(SITE['email'])}</a>.</p></section>'''
     page('help.html', f'Help for Native people: health, housing, legal | {SITE["name"]}',
          'National help for Native people by need: crisis and safety lines, Indian Health Service and urban Indian clinics, recovery, family and ICWA, scholarships, housing, food and money, work, legal help, elders and veterans.', body)
@@ -1507,7 +1562,8 @@ def finder_data():
     return data
 
 
-# The "I'm..." chooser on the home page. Each person gets a short line and links to what already exists on the site.
+# The "I'm..." chooser on the home page. Each person gets a short line and links to what already exists on the site,
+# then to the other free guide built for them (GUIDES; owner direction, November 28, 2026).
 WHO = [
     ('land', 'living on a reservation or tribal land',
      'Your Nation\'s own offices come first, then the clinics, colleges and programs that serve tribal lands.',
@@ -1531,7 +1587,8 @@ WHO = [
      [('help.html#veterans', 'Help for veterans'), ('help.html#r-va-copay-exemption', 'No VA copays for Native veterans'),
       ('help.html#r-va-nadl', 'VA home loans on trust land'), ('help.html#r-homeless-veterans-call-center', 'If you are a veteran with no place to stay'),
       ('help.html#r-veterans-crisis-line', 'Veterans Crisis Line'),
-      ('proud-history.html#p3', 'Serving at the highest rate')]),
+      ('proud-history.html#p3', 'Serving at the highest rate'),
+      (GUIDES['vets'][1], 'Veteran Resource Guide: more help for Native veterans and their families')]),
     ('student', 'a Native student',
      'Scholarships, tribal colleges, and youth councils and resources for Native young people.',
      [('help.html#school', 'School and scholarships'), ('community.html#c-tcu', 'Tribal colleges'),
@@ -1539,15 +1596,36 @@ WHO = [
     ('family', 'raising Native children',
      'Your family\'s rights under the Indian Child Welfare Act, and help for parents and young families.',
      [('help.html#family', 'Children, youth and family'), ('help.html#r-icwa-rights', 'The Indian Child Welfare Act: your family\'s rights'),
-      ('help.html#r-nicwa', 'National Indian Child Welfare Association'), ('what-works.html#w1', 'Home visits for young families')]),
+      ('help.html#r-nicwa', 'National Indian Child Welfare Association'), ('what-works.html#w1', 'Home visits for young families'),
+      (GUIDES['ymt'][1], 'Yoga Mom Talk: help for moms and families in every state')]),
     ('elder', 'an elder, or caring for one',
      'Elder programs run by tribes, and help with food, bills and health care.',
      [('help.html#elders', 'Elders'), ('help.html#r-title-vi-elders', 'Elder programs run by tribes'),
-      ('help.html#money', 'Food, money and bills'), ('help.html#health', 'Health care')]),
+      ('help.html#money', 'Food, money and bills'), ('help.html#health', 'Health care'),
+      (GUIDES['bingo'][1], 'Find Bingo: bingo games and senior centers near you')]),
+    ('disability', 'living with a disability, or caring for someone who is',
+     'Mobility Talk, another free guide, covers disability rights, equipment and local programs in every state. Indian health and tribal elder programs can help too.',
+     [(GUIDES['mob'][1], 'Mobility Talk: disability and mobility help'),
+      ('https://mobilitytalk.org/know-your-rights.html', 'Know your rights with a disability (Mobility Talk)'),
+      ('https://mobilitytalk.org/local-help.html', 'Disability programs near you, by state and county (Mobility Talk)'),
+      ('help.html#health', 'Health care'), ('help.html#elders', 'Elders')]),
     ('recovery', 'in recovery, or want to be',
      'Wellbriety circles, treatment for Native youth, and the national helpline.',
      [('help.html#recovery', 'Recovery and wellness'), ('help.html#r-wellbriety-circles', 'Wellbriety circles'),
       ('help.html#r-ihs-yrtc', 'Youth Regional Treatment Centers'), ('help.html#r-samhsa-helpline', 'SAMHSA National Helpline')]),
+    ('court', 'dealing with police, jail or a court in Ohio',
+     'Abuse of Office, another free guide, explains your rights when arrested or jailed in Ohio and keeps a record of how Ohio\'s family courts and children services use their power. When a Native child is in a custody or children services case, the Indian Child Welfare Act applies.',
+     [(AOO_RIGHTS, 'Your rights when arrested or jailed in Ohio (Abuse of Office)'),
+      (AOO_FAMILY, 'Ohio Family Court Watch: family courts and children services (Abuse of Office)'),
+      ('help.html#r-icwa-rights', 'The Indian Child Welfare Act: your family\'s rights'),
+      ('states/ohio.html#r-oh-icwa-rules', 'Ohio\'s rules under the Indian Child Welfare Act'),
+      ('help.html#legal', 'Legal help and rights')]),
+    ('adult', 'figuring out adult life: bills, renting, taxes',
+     'Earth Rules, another free guide, is a plain manual for everyday adult know-how, from turning 18 to filing taxes. The help on this site with food, money and housing is here too.',
+     [(GUIDES['earth'][1], 'Earth Rules: everyday adult know-how'),
+      ('https://earthrules.org/turning-18.html', 'Turning 18: the checklist (Earth Rules)'),
+      ('https://earthrules.org/taxes.html', 'Filing your taxes, free (Earth Rules)'),
+      ('help.html#money', 'Food, money and bills'), ('help.html#housing', 'Housing and homelessness')]),
     ('staff', 'working for a Nation or a tribal program',
      'A free page for your Nation or program, programs with measured results, and how to correct your listing.',
      [('free-page.html', 'Get a free page for your community'), ('what-works.html', 'What has worked'),
@@ -1570,7 +1648,8 @@ def who_chooser():
 
 
 WHO_ICON = {'land': 'land', 'urban': 'city', 'reconnect': 'tree', 'nonfed': 'nation', 'veteran': 'veterans', 'student': 'cap',
-            'family': 'family', 'elder': 'elders', 'recovery': 'recovery', 'staff': 'work', 'ally': 'heart', 'world': 'globe'}
+            'family': 'family', 'elder': 'elders', 'disability': 'health', 'recovery': 'recovery', 'court': 'legal', 'adult': 'notes',
+            'staff': 'work', 'ally': 'heart', 'world': 'globe'}
 
 
 def who_panels():
