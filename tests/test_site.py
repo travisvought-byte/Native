@@ -360,6 +360,15 @@ for code, name in build.STATES:
     text = pages[f'states/{build.STATE_SLUG[code]}.html'].text
     if f'<g class="here">' not in text or f'>{code}</text></g>' not in text or f'Where {build.E(name)} is' not in text:
         fail(f'states/{build.STATE_SLUG[code]}.html: the locator map does not mark {name}')
+# Every state page ends with the plain line on asking to be highlighted, and shows each confirmed, IRS-checked nonprofit for that state.
+for code, name in build.STATES:
+    path = f'states/{build.STATE_SLUG[code]}.html'
+    text = pages[path].text
+    if f'doing good work in {build.E(name)}? <a href="{build.E(build.FEATURED_ASK)}">Ask to be highlighted here.</a>' not in text:
+        fail(f'{path}: the "Ask to be highlighted here" line is missing')
+    for f in build.featured_nonprofits(code):
+        if f'<a href="{build.E(f["url"])}">{build.E(f["name"])}</a>' not in text:
+            fail(f'{path}: highlighted nonprofit {f["name"]} is missing')
 # The timeline uses only dates its stories give, and the What works chart only numbers its results list.
 for year, i, _ in build.PROUD_DATES:
     _, _, what, more, _ = build.PROUD[i]
