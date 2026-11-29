@@ -56,5 +56,5 @@ def place(html, snippet, after=None, before=None):
 # Nina's Map shows it on the home page, under the map and the "Start where you are" panels (scripts/build.py).
 HOME = card('Community event · Columbus, Ohio',
             'Two days of cannabis education for veterans, people with disabilities, moms and families, patients and the '
-            'cannabis community: learning, community education, record sealing and expungement and healing.',
+            'cannabis community: learning, community education, record sealing and expungement, and healing.',
             track='ninas-map:summit')
