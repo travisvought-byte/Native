@@ -1,0 +1,4 @@
+{
+  "_how": "Registered 501(c)(3) nonprofits doing community good, highlighted on their state's page (this site has state pages, no county pages, so an entry with a county also shows on its state's page). Rules: registered 501(c)(3) only; find the EIN on IRS Tax Exempt Organization Search before listing and put that date in irs_checked; nothing shows until the organization has confirmed it wants the listing (confirmed date and status \"confirmed\"); no fees or prices, ever. summary is 300 characters at most, in our own words. Entry shape: {\"name\", \"ein\" (12-3456789), \"state\" (two-letter code), \"county\" (null for a state-level entry), \"city\", \"url\" (https), \"summary\", \"irs_checked\" (YYYY-MM-DD), \"confirmed\" (YYYY-MM-DD), \"status\": \"confirmed\"}. After editing, run python3 scripts/build.py and python3 tests/test_site.py, and commit the rebuilt pages.",
+  "entries": []
+}

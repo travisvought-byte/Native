@@ -59,6 +59,7 @@ input[type=search]{flex:1 1 260px}
 .need{border-top:2px solid var(--line);margin-top:30px;scroll-margin-top:12px}
 .need>h2,.need>h3{margin-top:.9em}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px;margin:14px 0}
+ul.cards{list-style:none;padding:0}
 .card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:4px 18px 10px;scroll-margin-top:12px;display:flex;flex-direction:column}
 .card:target{border-color:var(--clay);box-shadow:0 0 0 3px rgba(156,68,33,.25)}
 .card h3,.card h4{margin-top:.7em}

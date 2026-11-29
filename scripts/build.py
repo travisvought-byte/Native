@@ -45,6 +45,9 @@ CA_PLACES = load('data/world/ca-places.json')
 # Native historic and cultural sites that are open to visitors, each with the official page of whoever runs it.
 HISTORIC_FILE = load('data/historic-sites.json')
 HISTORIC = HISTORIC_FILE['sites']
+# Registered 501(c)(3) nonprofits that asked to be highlighted on their state's page (owner direction, November 29, 2026).
+FEATURED = load('data/featured-nonprofits.json')['entries']
+FEATURED_ASK = 'https://travisvought.com/grants/featured.html?from=native'
 
 STATES = [
     ('AL', 'Alabama'), ('AK', 'Alaska'), ('AZ', 'Arizona'), ('AR', 'Arkansas'), ('CA', 'California'),
@@ -205,6 +208,24 @@ def check_data():
     for n in NATIONS:
         if n['state'] not in STATE_NAME:
             problems.append(f'nations.json: {n["id"]} has unknown state {n["state"]}')
+    for f in FEATURED:
+        who = f.get('name') or '?'
+        if f.get('status') != 'confirmed':
+            continue
+        for field in ('name', 'ein', 'state', 'city', 'url', 'summary', 'irs_checked', 'confirmed'):
+            if not f.get(field):
+                problems.append(f'featured-nonprofits.json {who}: missing {field}')
+        if f.get('state') not in STATE_NAME:
+            problems.append(f'featured-nonprofits.json {who}: unknown state {f.get("state")}')
+        if not re.match(r'^\d{2}-\d{7}$', f.get('ein') or ''):
+            problems.append(f'featured-nonprofits.json {who}: ein must look like 12-3456789')
+        if not (f.get('url') or '').startswith('https://'):
+            problems.append(f'featured-nonprofits.json {who}: url must start with https://')
+        if len(f.get('summary') or '') > 300:
+            problems.append(f'featured-nonprofits.json {who}: summary is over 300 characters')
+        for field in ('irs_checked', 'confirmed'):
+            if not re.match(r'^\d{4}-\d{2}-\d{2}$', f.get(field) or ''):
+                problems.append(f'featured-nonprofits.json {who}: {field} must be a date like 2026-11-29')
     problems += check_communities()
     if problems:
         sys.exit('Data problems:\n  ' + '\n  '.join(problems))
@@ -1028,6 +1049,27 @@ def jump_bar(code, nations, records):
         + '</ul></nav>')
 
 
+def featured_nonprofits(code):
+    """Confirmed entries for one state, IRS-checked, in file order."""
+    return [f for f in FEATURED if f.get('status') == 'confirmed' and f.get('state') == code
+            and f.get('ein') and f.get('irs_checked') and f.get('confirmed')]
+
+
+def featured_section(code):
+    """Near the bottom of a state page: highlighted local nonprofits, if any, then one plain line on how to ask."""
+    name = STATE_NAME[code]
+    ask = (f'<p class="meta">Registered 501(c)(3) doing good work in {E(name)}? '
+           f'<a href="{E(FEATURED_ASK)}">Ask to be highlighted here.</a></p>')
+    items = featured_nonprofits(code)
+    if not items:
+        return ask
+    cards = ''.join(f'<li class="card"><h3><a href="{E(f["url"])}">{E(f["name"])}</a></h3>'
+                    f'<p class="tags"><span class="tag place">{E(f["city"])}</span> <span class="tag">Registered 501(c)(3)</span></p>'
+                    f'<p>{E(f["summary"])}</p></li>' for f in items)
+    return (f'<section aria-labelledby="feat-h"><h2 id="feat-h">Local nonprofits doing good work in {E(name)}</h2>'
+            f'<ul class="cards featured">{cards}</ul>{ask}</section>')
+
+
 def build_states():
     by_state = defaultdict(list)
     for n in NATIONS:
@@ -1064,6 +1106,7 @@ def build_states():
         body += ''.join(sections.get(k, '') for k in state_order(code, nations, records))
         body += historic_state_section(code, up)
         body += (f'<section aria-labelledby="nat-h"><h2 id="nat-h">Help that works in every state</h2>{national_links(up)}</section>'
+                 f'{featured_section(code)}'
                  f'<section class="panel"><h2>Know something that belongs on this page?</h2><p>A Nation, a community group, a clinic, a program: write to <a href="mailto:{E(SITE["email"])}">{E(SITE["email"])}</a>.</p></section>')
         page(f'states/{STATE_SLUG[code]}.html', land['title'], land['description'], body)
         count = f' <span class="count">{len(nations)} government office{"s" if len(nations) != 1 else ""}</span>' if nations else ''
