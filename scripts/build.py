@@ -478,6 +478,7 @@ GUIDES = {
     'reefer': ('The Reefer', 'https://the-reefer.com/', 'cannabis laws and help in every state'),
     'earth': ('Earth Rules', 'https://earthrules.org/', 'everyday adult know-how'),
     'bingo': ('Find Bingo', 'https://www.findbingo.org/', 'bingo games and senior centers near you'),
+    'afro': ('Afromaps', 'https://afromaps.org/', 'organizing, land, funding and help for Black communities'),
 }
 AOO_RIGHTS = 'https://abuseofoffice.org/rights.html'
 AOO_FAMILY = 'https://abuseofoffice.org/family-court/'
@@ -568,6 +569,7 @@ MADE_FOR_YOU = [
     ('legal', 'An Ohio family court or children services case', f'<a href="{AOO_FAMILY}">Ohio Family Court Watch (Abuse of Office)</a>'),
     ('elders', 'Elders looking for bingo or a senior center', guide_link('bingo')),
     ('notes', 'Everyday adult know-how, from turning 18 to taxes', guide_link('earth')),
+    ('community', 'Black communities and the people building them', guide_link('afro')),
 ]
 
 
@@ -1671,6 +1673,9 @@ WHO = [
       ('https://earthrules.org/turning-18.html', 'Turning 18: the checklist (Earth Rules)'),
       ('https://earthrules.org/taxes.html', 'Filing your taxes, free (Earth Rules)'),
       ('help.html#money', 'Food, money and bills'), ('help.html#housing', 'Housing and homelessness')]),
+    ('black', 'Black, or building Black community',
+     'Afromaps, another free guide, shows Black communities how to organize, own land, fund the work and gather, with legal, health, housing, business and school help. It starts in Ohio, then goes nationwide.',
+     [(GUIDES['afro'][1], 'Afromaps: organizing, land, funding and help for Black communities')]),
     ('staff', 'working for a Nation or a tribal program',
      'A free page for your Nation or program, programs with measured results, and how to correct your listing.',
      [('free-page.html', 'Get a free page for your community'), ('what-works.html', 'What has worked'),
@@ -1694,7 +1699,7 @@ def who_chooser():
 
 WHO_ICON = {'land': 'land', 'urban': 'city', 'reconnect': 'tree', 'nonfed': 'nation', 'veteran': 'veterans', 'student': 'cap',
             'family': 'family', 'elder': 'elders', 'disability': 'health', 'recovery': 'recovery', 'court': 'legal', 'adult': 'notes',
-            'staff': 'work', 'ally': 'heart', 'world': 'globe'}
+            'black': 'community', 'staff': 'work', 'ally': 'heart', 'world': 'globe'}
 
 
 def who_panels():
