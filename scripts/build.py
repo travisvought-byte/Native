@@ -553,7 +553,7 @@ def page(path, title, description, body, head='', noindex=False):
 <meta property="og:image" content="{E(SITE['base_url'])}assets/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{E(SITE['name'])}: a map of Nation government offices across the United States">
 <meta name="twitter:card" content="summary_large_image">
 {structured_data(path, title, description, canonical)}
-<link rel="icon" href="{up}assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="{up}assets/site.css?v=20261128">
+<link rel="icon" href="{up}assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="{up}assets/site.css?v=20261130">
 <script>window.goatcounter={{path:function(p){{return "/"+location.hostname.replace(/^www\\./,"")+p.replace(/[?#].*$/,"")}},referrer:function(){{try{{var u=new URL(document.referrer);return u.origin+u.pathname}}catch(e){{return ""}}}}}};</script><script data-goatcounter="{E(SITE['counter'])}" async src="https://gc.zgo.at/count.js"></script>
 <script src="{up}assets/site.js" defer></script>{head}</head>
 <body><a class="skip" href="#main">Skip to main content</a>
@@ -624,6 +624,8 @@ def need_section(need, area='US', level=2, compact=False, up=''):
         out += f'<p>In immediate danger, call 911. Outside the United States, each <a href="{up}world/index.html">country page</a> lists its own help lines.</p>'
     if (area, need['key']) in GUIDE_NOTES and (area != 'US' or not compact):
         out += f'<p>{GUIDE_NOTES[(area, need["key"])]}</p>'
+    if area == 'US' and not compact and topic_need_line(need['key'], up):
+        out += f'<p class="guideline">{topic_need_line(need["key"], up)}</p>'
     if also:
         out += '<p class="also">Also useful here: ' + ' · '.join(
             f'<a href="#r-{r["id"]}">{E(r["name"])}</a>' for r in also) + '</p>'
@@ -652,6 +654,7 @@ def build_help():
 <details class="prep"><summary>What the labels on each listing mean</summary><dl class="labels">{labels}</dl></details>
 {who_chart}
 {sections}
+{topics_panel()}
 {made_for_you()}
 <section class="panel"><h2>Did we miss something?</h2><p>Tell us about a program that belongs here, or a listing that is wrong: <a href="mailto:{E(SITE['email'])}">{E(SITE['email'])}</a>.</p></section>'''
     page('help.html', f'Help for Native people: health, housing, legal | {SITE["name"]}',
@@ -669,7 +672,11 @@ def national_links(up, code=None):
             continue
         links = ' · '.join(f'<a href="{up}help.html#r-{r["id"]}">{E(r["name"])}</a>' for r in recs)
         extra = f'<br>{notes[need["key"]]}' if need['key'] in notes else ''
+        steps_line = topic_need_line(need['key'], up)
+        extra += f'<br>{steps_line}' if steps_line else ''
         out += f'<li><strong>{need_icon(need["key"], up)}<a href="{up}help.html#{need["key"]}">{E(need["label"])}</a>:</strong> {links}{extra}</li>'
+    guides = ' · '.join(f'<a href="{up}{href}">{E(short)}</a>' for href, _, short, _, _ in topic_list())
+    out += f'<li><strong>{icon("notes", up)}<a href="{up}guides/index.html">Step-by-step guides</a>:</strong> {guides}</li>'
     return out + '</ul>'
 
 
@@ -1189,6 +1196,10 @@ def build_nations():
 
 def build_find():
     mail = E(SITE['email'])
+    steps_cdib = ('<ol class="steps" role="list">'
+                  f'<li>{icon("papers")}<strong>Get the form.</strong> The BIA\'s <a href="https://www.bia.gov/sites/default/files/media_document/1076-0153_cdib_form_expires_04.30.2029_508.pdf">Certificate of Degree of Indian or Alaska Native Blood form</a> (OMB control number 1076-0153) has its instructions with it.</li>'
+                  f'<li>{icon("notes")}<strong>Gather the certificates</strong> that link you, generation by generation, to your ancestor on the tribal rolls.</li>'
+                  f'<li>{icon("mail")}<strong>Send it to a BIA regional or agency office,</strong> where enrollment staff process CDIB applications for anyone who documents descent from an American Indian tribe.</li></ol>')
     body = f'''<h1>Finding your Nation</h1>
 <p class="lede">If you are reconnecting with your family's Nation, whether you grew up away from it, were adopted, or have only a name and a family story to go on, this page walks you through tracing your family and how enrollment works.</p>
 <p>Enrollment is a legal status that each Nation decides for itself. Finding community is a separate thing, and you can start on both at once: see <a href="community.html">Finding community</a>.</p>
@@ -1211,9 +1222,12 @@ def build_find():
 <section aria-labelledby="f3"><h2 id="f3">About DNA tests</h2>
 <p>The BIA says blood and DNA tests cannot show that you descend from a particular tribe. A test may show that you are related to a tribal member, and that only helps if the tribe accepts such tests. Ask the tribe before paying for one.</p></section>
 
-<section aria-labelledby="f4"><h2 id="f4">The CDIB card</h2>
-<p>A Certificate of Degree of Indian Blood (CDIB) is issued by the BIA. To get one you must show a direct line, through a parent, grandparent or great-grandparent, to an ancestor who is listed with a degree of Indian blood on official tribal rolls. Aunts, uncles and cousins cannot be used. The links are shown with birth and death certificates. Applications are handled by enrollment staff at BIA regional and agency offices.</p>
-<p class="meta">Sources: <a href="https://www.bia.gov/guide/tracing-american-indian-and-alaska-native-aian-ancestry">BIA ancestry guide</a> · <a href="https://www.bia.gov/bia/ois/tgs">BIA Division of Tribal Government Services</a>. Checked November 17, 2026.</p></section>
+<section aria-labelledby="f4"><h2 id="f4">Enrollment and the CDIB card</h2>
+<p>A Certificate of Degree of Indian or Alaska Native Blood (CDIB) is issued by the BIA. To get one you must show a direct line, through a parent, grandparent or great-grandparent, to an ancestor who is listed with a degree of Indian blood on official tribal rolls. Aunts, uncles and cousins cannot be used. You must first know which tribe you descend from. The links are shown with birth and death certificates, from the vital records office of the state where each person was born or died.</p>
+{steps_cdib}
+<p><strong>A CDIB is not tribal membership.</strong> The BIA says tribal enrollment is set by each tribe, not by the Bureau, so membership rules differ from tribe to tribe, and each tribe keeps its own enrollment records. The BIA has no database of enrolled members and does not do family research for people. To enroll, apply to the Nation itself, as in the steps above.</p>
+<p>Some federal programs accept a CDIB as proof. The VA, for example, takes a certificate of Indian blood from the BIA, as well as a tribal enrollment or membership card, for its copay exemption: see <a href="guides/native-veterans.html#t2">Help for Native veterans</a>.</p>
+<p class="meta">Sources: <a href="https://www.bia.gov/guide/tracing-american-indian-and-alaska-native-aian-ancestry">BIA ancestry guide</a> · <a href="https://www.bia.gov/bia/ois/tgs">BIA Division of Tribal Government Services</a> · <a href="https://www.bia.gov/online-form/certificate-degree-indian-or-alaska-native-blood-cdib-pdf">BIA, CDIB form</a> · <a href="https://www.va.gov/resources/copay-exemptions-for-american-indian-and-alaska-native-veterans/">VA copay exemption</a>. Checked November 30, 2026. More <a href="guides/index.html">step-by-step guides</a>.</p></section>
 
 <section aria-labelledby="f5"><h2 id="f5">If you were adopted, in foster care, or your family was separated</h2>
 <ul>
@@ -1491,6 +1505,284 @@ def historic_state_section(code, up='../'):
             f'<p class="meta">{E(HISTORIC_CARE)} <a href="{up}proud-history.html#sites">Sites in other states</a>. Checked {nice_date(HISTORIC_FILE["checked"])}.</p></section>')
 
 
+# ---------- topic guides: step-by-step guides to programs people look for most ----------
+# Gap review, November 30, 2026: Nina's Map had no guides on the programs Native people most often look for. Each guide is
+# built from the official agency pages listed in its sources, read on TOPICS_CHECKED; anything those pages did not say is
+# left out. Enrollment and the CDIB card live on find-your-nation.html, their natural home, and are listed with the guides.
+# No guide names or lists a tribal organization as a partner. Missing and murdered Indigenous people is listed last
+# everywhere and is never placed at the top of a page.
+
+TOPICS_CHECKED = '2026-11-30'
+U = '../'  # every guide page sits in guides/
+OFFICIAL_HOSTS = ('acf.gov', 'acf.hhs.gov', 'bia.gov', 'bie.edu', 'ihs.gov', 'sba.gov', 'cdfifund.gov', 'nps.gov', 'va.gov',
+                  'justice.gov', 'namus.nij.ojp.gov')
+
+
+def steps(items):
+    """A step diagram: (icon, bold lead, rest) for each step."""
+    return '<ol class="steps" role="list">' + ''.join(
+        f'<li>{icon(ic, U)}<strong>{lead}</strong> {rest}</li>' for ic, lead, rest in items) + '</ol>'
+
+
+def call(number, label=None):
+    return f'<a href="tel:{tel(number)}">{E(label or number)}</a>'
+
+
+TOPICS = [
+    {'slug': 'tribal-liheap', 'icon': 'housing', 'needs': ['money', 'housing'],
+     'short': 'Heating and cooling bills (Tribal LIHEAP)',
+     'line': 'Help with heating and cooling bills, shutoffs and weatherization, run by Nations as well as states.',
+     'title': 'Tribal LIHEAP: help with heating and cooling bills',
+     'h1': 'Help with heating and cooling bills: Tribal LIHEAP',
+     'description': 'How the Low Income Home Energy Assistance Program works when a Nation runs it: what it pays for, who sets the rules, and how to ask for help with a heating or cooling bill or a shutoff.',
+     'lede': 'If a heating or cooling bill is more than you can pay, or the power is about to be shut off, the Low Income Home Energy Assistance Program (LIHEAP) may help. Many Nations run their own.',
+     'body': f'''<section aria-labelledby="t1"><h2 id="t1">What LIHEAP pays for</h2>
+<p>LIHEAP is federally funded help to lower the cost of home energy bills. The Administration for Children and Families says it covers heating and cooling costs, energy crises, weatherization and minor energy-related home repairs, and that it can help prevent a shutoff, reconnect service and make a home more energy efficient.</p>
+<p>Every program must offer crisis energy help through at least March 15.</p></section>
+<section aria-labelledby="t2"><h2 id="t2">Who runs it: your Nation, or your state</h2>
+<p>States, federally recognized Tribes and Tribal organizations (including Alaska Native villages) and territories can each apply for their own LIHEAP award, and then give the help to households. The federal agency does not pay households directly, so you apply where you live, not to Washington.</p>
+<p>Each program sets its own income limit, inside federal bounds: no more than the greater of 150 percent of the federal poverty guidelines or 60 percent of the state median income, and no less than 110 percent of the poverty guidelines. That is why the rules at your Nation's program can differ from the state's.</p></section>
+<section aria-labelledby="t3"><h2 id="t3">How to ask for help</h2>
+{steps([('phone', 'Call your Nation\'s social services office.', f'Ask whether the Nation runs LIHEAP. Our <a href="{U}nations.html">Nations directory</a> has a phone number for every Nation\'s government office.'),
+        ('search', 'If your Nation does not run it, or you live far from home,', f'call the National Energy Assistance Referral line at {call("1-866-674-6327")}, weekdays 9 a.m. to 7 p.m. Eastern time. It points you to the LIHEAP office for where you live.'),
+        ('papers', 'Have your bill ready.', 'Bring your latest energy bill and any shutoff notice, and say so if the shutoff date is close: crisis help is part of the program.'),
+        ('check', 'Ask about the rest.', 'Ask whether the program also offers weatherization or small energy-related repairs, which LIHEAP can pay for.')])}
+<p class="meta">The step to have your bill ready is a general reminder written for this site. Each program sets its own rules.</p></section>
+<section aria-labelledby="t4"><h2 id="t4">More help with bills</h2>
+<p>For food, phone and other bills, see <a href="{U}help.html#money">Food, money and bills</a>. If your home needs bigger repairs, the <a href="{U}help.html#r-bia-housing-improvement">BIA Housing Improvement Program</a> and <a href="{U}help.html#r-tribal-housing">tribal housing programs</a> are on the help page.</p></section>''',
+     'sources': [('Administration for Children and Families: Low Income Home Energy Assistance Program (LIHEAP)', 'https://acf.gov/ocs/programs/liheap'),
+                 ('Administration for Children and Families: LIHEAP fact sheet', 'https://acf.gov/ocs/fact-sheet/liheap-fact-sheet')]},
+
+    {'slug': 'tribal-tanf', 'icon': 'family', 'needs': ['money', 'family'],
+     'short': 'Cash help for families (Tribal TANF)',
+     'line': 'Cash help and job support for families, run by Nations with their own rules.',
+     'title': 'Tribal TANF: cash help for families, run by Nations',
+     'h1': 'Cash help for families: Tribal TANF',
+     'description': 'What Tribal TANF is, how many Nations it serves, how a Nation\'s own rules can differ from the state\'s on who it serves, time limits and work, and what to ask your Nation.',
+     'lede': 'Temporary Assistance for Needy Families (TANF) gives cash help and job support to families with children. Federally recognized tribes can run their own TANF programs, with their own rules.',
+     'body': f'''<section aria-labelledby="t1"><h2 id="t1">What Tribal TANF is</h2>
+<p>Federal law (section 412 of the Social Security Act) lets federally recognized Indian tribes apply for funding to run their own TANF programs. The Office of Family Assistance says that as of 2022 there were 76 approved Tribal TANF programs, serving more than 285 federally recognized Tribes and Alaska Native Villages, so one program often serves several Nations. An approved Tribal TANF program receives a portion of the state TANF block grant from the state where the tribe is located.</p></section>
+<section aria-labelledby="t2"><h2 id="t2">How it can differ from the state's program</h2>
+<p>Tribes have great flexibility in how they design their programs. Each Nation's program decides:</p>
+<ul>
+<li>its service area and who it serves, for example all Indian families in the service area, or only enrolled members of the tribe;</li>
+<li>its time limits, benefits and services, which families count, who is eligible, and what work and work activities it asks for;</li>
+<li>its targets for work participation, set by agreement with the U.S. Department of Health and Human Services.</li>
+</ul>
+<p>Every Tribal TANF program must set time limits, but federal rules leave some months out of the count: a month when an adult lived in Indian country or an Alaska Native village where at least half of the adults were not employed, and a month of help for a family with no adult head of household. A Nation can also choose to exempt families from the time limit for hardship, or where someone in the family has been battered or subjected to extreme cruelty.</p></section>
+<section aria-labelledby="t3"><h2 id="t3">How to ask</h2>
+{steps([('phone', 'Call your Nation\'s social services office.', f'Ask whether your Nation runs Tribal TANF, alone or with other Nations. The <a href="{U}nations.html">Nations directory</a> has each government office\'s number.'),
+        ('notes', 'Ask who it serves.', 'Ask whether it serves only enrolled members or all Indian families in its area, and which area that is. Some programs serve all Indian families living in their area, so a program run by another Nation may serve you.'),
+        ('clock', 'Ask about its rules.', 'Ask about time limits, the work activities it asks for, and whether months you lived in Indian country count.'),
+        ('apply', 'If no Tribal TANF program serves you,', 'ask your state\'s TANF office.')])}
+<p>More help with money and food is on the help page: <a href="{U}help.html#r-bia-financial-assistance">BIA financial assistance and social services</a>, and for <a href="{U}help.html#r-snap">SNAP</a> or the <a href="{U}help.html#r-fdpir">Food Distribution Program on Indian Reservations</a>.</p></section>''',
+     'sources': [('Office of Family Assistance: Tribal TANF', 'https://acf.gov/ofa/programs/tribal/tribal-tanf'),
+                 ('Office of Family Assistance: Q and A, Tribal TANF', 'https://www.acf.hhs.gov/ofa/faq/q-tribal-tanf')]},
+
+    {'slug': 'native-business', 'icon': 'work', 'needs': ['work'],
+     'short': 'Starting or growing a Native-owned business',
+     'line': 'Free business help from the SBA and Indian Affairs, loan guarantees, and Native lenders.',
+     'title': 'Help for Native-owned businesses: SBA, BIA and Native CDFIs',
+     'h1': 'Starting or growing a Native-owned business',
+     'description': 'Free help for Native entrepreneurs from the SBA Office of Native American Affairs and Indian Affairs, the Indian Loan Guarantee and Insurance Program, and how to find a Native CDFI lender.',
+     'lede': 'If you want to start a business, or grow the one you have, there is free counseling, training and loan help set up for Native entrepreneurs, and there are Native lenders.',
+     'body': f'''<section aria-labelledby="t1"><h2 id="t1">Free business counseling: SBA Office of Native American Affairs</h2>
+<p>The U.S. Small Business Administration's Office of Native American Affairs works so that American Indians, Alaska Natives and Native Hawaiians who want to start, develop and expand small businesses have full access to SBA help. It offers free technical assistance, for example with marketing, financial analysis and contract management, and counseling on whether the SBA's 8(a) Business Development Program is right for you.</p>
+<p class="actions"><a class="btn call" href="tel:+12022056411">Call 202-205-6411</a> <a class="btn line" href="https://www.sba.gov/about-sba/sba-locations/headquarters/office-of-native-american-affairs/">Office of Native American Affairs</a></p>
+<p class="meta">TTY/TRS: 711.</p></section>
+<section aria-labelledby="t2"><h2 id="t2">Training and help from Indian Affairs</h2>
+<p>The Division of Economic Development at Indian Affairs gives technical assistance, training and funding to help American Indian and Alaska Native communities and individuals. Its help covers starting and keeping a Native American business going, bringing new ideas to market, and winning government and private contracts. Write to <a href="mailto:DEDGrants@bia.gov">DEDGrants@bia.gov</a>.</p></section>
+<section aria-labelledby="t3"><h2 id="t3">Loans your bank might otherwise turn down: the Indian Loan Guarantee and Insurance Program</h2>
+<p>Indian Affairs guarantees or insures loans that private lenders make to Native borrowers, to help them get past barriers to ordinary financing at reasonable interest rates. You can borrow under it if you are:</p>
+<ul><li>an enrolled member of a federally recognized American Indian or Alaska Native tribe or group;</li>
+<li>a federally recognized tribe or group; or</li>
+<li>a business at least 51 percent owned by federally recognized American Indian or Alaska Native individuals.</li></ul>
+{steps([('search', 'Find a lender.', 'You apply through any lender that regularly makes loans. You do not fill out government forms yourself.'),
+        ('coins', 'Plan for equity.', 'You must be projected to have at least 20 percent equity in the project, and it must benefit the economy of a reservation or tribal service area.'),
+        ('check', 'Know the limit.', 'The largest loan guaranteed for an individual is $500,000. Larger loans are possible for tribes, tribal enterprises and businesses.')])}
+<p>Questions: <a href="mailto:DCI@bia.gov">DCI@bia.gov</a> or {call("(202) 219-0740")}.</p></section>
+<section aria-labelledby="t4"><h2 id="t4">Native lenders: Native CDFIs</h2>
+<p>Community development financial institutions (CDFIs) are lenders certified by the CDFI Fund. The Fund says Native CDFIs help Native communities thrive and grow by increasing their access to credit, capital and financial services. To get a Native American CDFI Assistance award, a certified CDFI must direct at least half of its activities to Native American, Alaska Native or Native Hawaiian communities.</p>
+<p>The CDFI Fund does not lend to individuals. To find a lender near you, use its <a href="https://www.cdfifund.gov/faq">list of certified CDFIs</a>, which can be sorted by name, place and type and has contact details, or its <a href="https://www.cdfifund.gov/awards/state-awards">award database by state</a>.</p></section>''',
+     'sources': [('SBA: Office of Native American Affairs', 'https://www.sba.gov/about-sba/sba-locations/headquarters/office-of-native-american-affairs/'),
+                 ('SBA: Grow your business, Native American-owned businesses', 'https://www.sba.gov/business-guide/grow-your-business/native-american-owned-businesses'),
+                 ('Indian Affairs: Running a business', 'https://www.bia.gov/service/running-business'),
+                 ('Indian Affairs: Native American business development', 'https://www.bia.gov/as-ia/ieed/division-economic-development/native-american-business-development'),
+                 ('Indian Affairs: What borrowers need to know about the Indian Loan Guarantee and Insurance Program', 'https://www.bia.gov/service/loans/ilgp/what-borrowers-need-know-about-ilgp'),
+                 ('CDFI Fund: Native initiatives', 'https://www.cdfifund.gov/programs-training/programs/native-initiatives'),
+                 ('CDFI Fund: Frequently asked questions', 'https://www.cdfifund.gov/faq')]},
+
+    {'slug': 'native-languages', 'icon': 'speech', 'needs': ['nation', 'community'],
+     'short': 'Native language programs and grants',
+     'line': 'Federal grants that fund language nests, immersion schools and language projects run by Nations and communities.',
+     'title': 'Native language programs: federal grants for revitalization',
+     'h1': 'Keeping Native languages alive: programs and grants',
+     'description': 'Federal grants for Native language work: the Administration for Native Americans\' Preservation and Maintenance and Esther Martinez Immersion grants, and the Indian Affairs Living Languages Grant Program.',
+     'lede': 'If you want to learn your language, or you are building a class, a language nest or an immersion school, federal grants pay for language work that Nations and Native communities run themselves.',
+     'body': f'''<section aria-labelledby="t1"><h2 id="t1">Administration for Native Americans</h2>
+<p>The Administration for Native Americans (ANA) has two kinds of Native language grants:</p>
+<ul><li><strong>Native Languages Preservation and Maintenance</strong> funds community-based projects to preserve and revitalize Native American languages.</li>
+<li><strong>Esther Martinez Immersion</strong> funds community-based immersion programs for Native languages. A program must be a language nest, serving five or more children under the age of seven for at least 500 hours a year, or a survival school, serving 10 or more school-age students for at least 500 hours a year in a Native language.</li></ul>
+<p>ANA posts forecasts of coming funding rounds. It suggests saving the listings on Grants.gov to be told when they become official.</p></section>
+<section aria-labelledby="t2"><h2 id="t2">Indian Affairs: Living Languages Grant Program</h2>
+<p>The Office of Indian Economic Development at Indian Affairs runs the Living Languages Grant Program, to help Tribes document Native languages or build the capacity to create or expand language preservation programs. In 2024 it awarded $5.723 million to 20 Tribes and Tribal organizations.</p>
+<p>Only federally recognized Tribes or Tribal organizations, including groups of tribes applying together, may apply. Schools funded by the Bureau of Indian Education cannot apply. Questions: <a href="mailto:DEDGrants@bia.gov">DEDGrants@bia.gov</a>.</p></section>
+<section aria-labelledby="t3"><h2 id="t3">If you want to learn</h2>
+{steps([('phone', 'Start with your Nation.', f'Ask its government office whether it has a language program, classes or a language nest. The <a href="{U}nations.html">Nations directory</a> has every office\'s phone number.'),
+        ('community', 'Look nearby.', f'Native community centers and tribal colleges are on the <a href="{U}community.html">community page</a> and on each <a href="{U}states/index.html">state page</a>.'),
+        ('heart', 'Ask before you share.', 'Follow your Nation\'s wishes on what is taught and shared, and with whom.')])}
+<p class="meta">The steps in this section are general reminders written for this site.</p></section>''',
+     'sources': [('Administration for Native Americans: FY2026 funding opportunity forecasts', 'https://acf.gov/ana/news/ana-announces-fy2026-funding-opportunity-forecasts'),
+                 ('Indian Affairs: Living Languages Grant Program (LLGP)', 'https://www.bia.gov/service/grants/llgp')]},
+
+    {'slug': 'nagpra', 'icon': 'council', 'needs': ['nation'],
+     'short': 'Bringing ancestors and sacred items home (NAGPRA)',
+     'line': 'Who can ask a museum or federal agency to return ancestors and cultural items, and how.',
+     'title': 'NAGPRA: how to request repatriation from a museum or agency',
+     'h1': 'Bringing ancestors and sacred items home: NAGPRA',
+     'description': 'What the Native American Graves Protection and Repatriation Act covers, who can ask a museum or federal agency for repatriation, what a written request must show, and the 90-day response rule.',
+     'lede': 'If a museum or a federal agency holds your ancestors, or sacred or cultural items that belong to your Nation, federal law gives you a way to ask for their return.',
+     'body': f'''<section aria-labelledby="t1"><h2 id="t1">What the law covers</h2>
+<p>The Native American Graves Protection and Repatriation Act (NAGPRA) is a federal law passed in 1990. It sets out how human remains, funerary objects, sacred objects and objects of cultural patrimony are returned to lineal descendants, Indian Tribes and Native Hawaiian organizations.</p>
+<p>It applies to every federal agency, and to museums that receive federal funds. The National Park Service counts as a museum any institution, university, state agency or local agency that receives federal funds.</p></section>
+<section aria-labelledby="t2"><h2 id="t2">Who can ask</h2>
+<p>Any lineal descendant, Indian Tribe or Native Hawaiian organization may send a written request for repatriation. You do not have to be named in the museum's or agency's published notice to ask for ancestors' remains, and you do not have to consult with the museum before asking for cultural items.</p></section>
+<section aria-labelledby="t3"><h2 id="t3">How to ask</h2>
+{steps([('council', 'Talk with your Nation.', f'Your Nation may already be working with the museum or agency, and may want to make or support the request. The <a href="{U}nations.html">Nations directory</a> has each government office.'),
+        ('mail', 'Write to the museum or federal agency.', 'Send a written request for repatriation.'),
+        ('papers', 'Show the connection.', 'For human remains and funerary objects named in a notice, the request must show, by a preponderance of the evidence, that you are a lineal descendant, or a Tribe or Native Hawaiian organization with cultural affiliation. For unassociated funerary objects, sacred objects and objects of cultural patrimony, it must also show that each item fits the law\'s definition, and give information supporting a finding that the museum or agency does not have the right to keep it.'),
+        ('clock', 'Expect an answer within 90 days.', 'No later than 90 days after receiving a request, the museum or federal agency must send you a written response.')])}
+<p>For questions about the law and the process, contact the <a href="https://www.nps.gov/orgs/1335/contactus.htm">National NAGPRA Program</a> at the National Park Service.</p></section>''',
+     'sources': [('National Park Service, NAGPRA: Frequently asked questions', 'https://www.nps.gov/subjects/nagpra/frequently-asked-questions.htm'),
+                 ('National Park Service, NAGPRA: Requesting repatriation of human remains', 'https://www.nps.gov/subjects/nagpra/requesting-repatriation-of-human-remains.htm'),
+                 ('National Park Service, NAGPRA: Requesting repatriation of cultural items', 'https://www.nps.gov/subjects/nagpra/requesting-repatriation-cultural-items.htm')]},
+
+    {'slug': 'native-veterans', 'icon': 'veterans', 'needs': ['veterans'],
+     'short': 'Native veterans: VA care, copays and claims help',
+     'line': 'VA-paid care at Indian health clinics, no VA copays, the VA offices for tribes, and free help with claims.',
+     'title': 'Native veterans: VA care at IHS and tribal clinics, copays, claims',
+     'h1': 'Help for Native veterans',
+     'description': 'For American Indian and Alaska Native veterans: VA-paid care at Indian Health Service, tribal and urban Indian clinics, the copay exemption, the VA offices for tribes, and free help from accredited representatives with claims.',
+     'lede': 'If you served, the VA has rules written for Native veterans: care at your own Indian health or tribal clinic that the VA pays for, no VA copays for many kinds of care, and free help with claims, including from tribal staff the VA has accredited.',
+     'body': f'''<section aria-labelledby="t1"><h2 id="t1">Care at your Indian health, tribal or urban Indian clinic, paid by the VA</h2>
+<p>The VA has reimbursement agreements with many Indian Health Service, tribal health program and urban Indian organization facilities. If you are an eligible American Indian or Alaska Native veteran enrolled in VA health care, and you get care at a facility with an agreement, the VA says you do not need its approval before you are treated, and you do not pay a VA copay.</p>
+<p>Non-Native veterans in Alaska who are enrolled in VA health care may also be able to use a participating facility, but the VA must approve the care first, and a copay may apply.</p>
+<p>Questions: <a href="mailto:tribal.agreements@va.gov">tribal.agreements@va.gov</a>. The VA asks that you not send sensitive personal or health information by email.</p></section>
+<section aria-labelledby="t2"><h2 id="t2">No VA copays for many kinds of care</h2>
+<p>American Indian and Alaska Native veterans enrolled in VA health care can be exempt from VA copays for hospital care, outpatient medicines and urgent care, among other services. Copays still apply to domiciliary care, institutional respite care, institutional geriatric evaluation and nursing home care. The VA also reviews copays paid for covered services on or after January 5, 2022, and pays back the eligible ones.</p>
+{steps([('papers', 'Copy an official tribal document.', 'The VA accepts, among others, a tribal enrollment or membership ID card, tribal census papers, or a certificate of Indian blood from the Bureau of Indian Affairs. Do not send originals.'),
+        ('apply', 'Fill out VA Form 10-334,', 'the Tribal Documentation Form.'),
+        ('mail', 'Mail both', 'to VHA Tribal Documentation, PO Box 5100, Janesville, WI 53547-5100.')])}
+<p>Questions: {call("800-698-2411")} (TTY: 711), any time. The short version is also on the help page: <a href="{U}help.html#r-va-copay-exemption">No VA copays for Native veterans</a>. For the certificate of Indian blood, see <a href="{U}find-your-nation.html#f4">the CDIB card</a>.</p></section>
+<section aria-labelledby="t3"><h2 id="t3">The VA offices that work with Nations</h2>
+<p>The VA Office of Tribal Government Relations works to build closer relations between the VA and tribal governments, with goals of tribal consultation, better access to health care, and economic sustainability. Contact: <a href="mailto:tribalgovernmentconsultation@va.gov">tribalgovernmentconsultation@va.gov</a> or {call("202-227-7935")}.</p>
+<p>The VHA Office of Tribal Health, set up in December 2021, works with the Indian Health Service. One of its programs, Clinic-in-a-Clinic, places VA health care providers inside Indian Health Service facilities so Native veterans can get VA care there. Contact: <a href="mailto:VHAOfficeofTribalHealth@va.gov">VHAOfficeofTribalHealth@va.gov</a>.</p></section>
+<section aria-labelledby="t4"><h2 id="t4">Free help with a claim, including from tribal veterans service officers</h2>
+<p>An accredited representative can help you file a VA claim or ask for a decision review. The VA says help from an accredited veterans service organization (VSO) representative on your claims is always free; accredited attorneys and claims agents can charge fees.</p>
+<p>Since a 2017 rule change, the VA can accredit tribal organizations to represent veterans on benefit claims, under the same requirements as national and state VSOs, so tribal staff can work as accredited veterans service officers. Ask your Nation's veterans office whether it has one, or <a href="https://www.va.gov/get-help-from-accredited-representative/">find an accredited representative</a> with the VA's search.</p>
+<p>For a claim or an appeal, step by step, see <a href="https://guide.vethomeguard.org/va-claims-appeals.html">VA disability claims and appeals (Veteran Resource Guide)</a>.</p></section>
+<section aria-labelledby="t5"><h2 id="t5">More for Native veterans</h2>
+<p>The <a href="{U}help.html#veterans">veterans section of the help page</a> lists the <a href="{U}help.html#r-va-nadl">VA home loan on trust land</a>, the <a href="{U}help.html#r-homeless-veterans-call-center">call center for veterans with no place to stay</a> and the <a href="{U}help.html#r-veterans-crisis-line">Veterans Crisis Line</a>. The {guide_link("vets")} has VA and state veterans help for every state.</p></section>''',
+     'sources': [('VA: Does VA cover Indian Health Service or Tribal Health Programs care?', 'https://www.va.gov/resources/does-va-cover-indian-health-service-or-tribal-health-programs-care/'),
+                 ('VA: Copay exemptions for American Indian and Alaska Native veterans', 'https://www.va.gov/resources/copay-exemptions-for-american-indian-and-alaska-native-veterans/'),
+                 ('VA: Office of Tribal Government Relations', 'https://department.va.gov/administrations-and-offices/tribal-government-relations/'),
+                 ('VA: VHA Office of Tribal Health', 'https://www.va.gov/health/vha-tribal-health.asp'),
+                 ('VA: Get help from a VA accredited representative or VSO', 'https://www.va.gov/get-help-from-accredited-representative/'),
+                 ('VA News: VA to recognize tribal organizations as veteran representatives (January 31, 2017)', 'https://news.va.gov/34839/va-to-recognize-tribal-organizations-as-veteran-representatives/')]},
+
+    {'slug': 'missing-and-murdered', 'icon': 'search', 'needs': [],
+     'short': 'Missing and murdered Indigenous people: how to report',
+     'line': 'How to report a missing person, send a tip to the BIA unit for these cases, and use the national database.',
+     'title': 'Missing and murdered Indigenous people: how to report and find help',
+     'h1': 'Missing and murdered Indigenous people: reporting and help for families',
+     'description': 'How to report a missing Native person, how to send a tip to the Bureau of Indian Affairs Missing and Murdered Unit, how NamUs works for families, and Justice Department resources for families.',
+     'lede': 'If someone in your family or community is missing, or a case has gone unsolved, these are the official places to report, send what you know, and find help as a family.',
+     'body': f'''<section aria-labelledby="t1"><h2 id="t1">Reporting someone missing</h2>
+{steps([('phone', 'Call local law enforcement first.', 'That is the Justice Department\'s advice. If someone is in danger right now, call 911.'),
+        ('family', 'If the missing person is a child,', f'also call the National Center for Missing &amp; Exploited Children at {call("800-843-5678", "800-THE-LOST (800-843-5678)")}.'),
+        ('mail', 'Send what you know to the BIA Missing and Murdered Unit.', 'Its tip line is below. It also takes tips on old, unsolved cases.')])}</section>
+<section aria-labelledby="t2"><h2 id="t2">The Bureau of Indian Affairs Missing and Murdered Unit</h2>
+<p>The Missing and Murdered Unit was set up to focus on analyzing and solving missing, murdered and human trafficking cases involving American Indians and Alaska Natives. Since 2021, 26 of its offices have opened across 15 states, each with at least one agent. It reviews and investigates cases and handles the tips that come in.</p>
+<p class="actions"><a class="btn call" href="tel:+18335602065">Call 1-833-560-2065</a> <a class="btn text" href="sms:847411?&amp;body=BIAMMU">Text BIAMMU and your tip to 847411</a> <a class="btn line" href="mailto:OJS_MMU@bia.gov">Email OJS_MMU@bia.gov</a></p>
+<p>When you send a tip, you get a number. Keep it: it is how your tip stays confidential and how you can check on it.</p></section>
+<section aria-labelledby="t3"><h2 id="t3">NamUs, the national database</h2>
+<p>The National Missing and Unidentified Persons System (NamUs) is the only national store of missing, unidentified and unclaimed persons cases. It is the nation's only centralized federal program offering free forensic, investigative and analytical help on these cases, and it employs tribally enrolled liaisons who help with missing or murdered Indigenous persons cases. The public can search its records, and police can collect DNA samples from family members to help identify a missing person.</p>
+<p><a href="https://namus.nij.ojp.gov/">Open NamUs</a> or <a href="https://namus.nij.ojp.gov/contact">contact NamUs</a>.</p></section>
+<section aria-labelledby="t4"><h2 id="t4">Help for families</h2>
+<p>The Justice Department's <a href="https://www.justice.gov/tribal/mmip/resources">resources for victims and families</a> cover searching for a loved one, working with law enforcement, getting legal and financial help, and finding emotional and community support. The FBI keeps a list of <a href="https://www.fbi.gov/wanted/indian-country">unsolved cases in Indian Country</a>.</p>
+<p>Support lines, including the <a href="{U}help.html#r-stronghearts">StrongHearts Native Helpline</a> and the <a href="{U}help.html#r-988-lifeline">988 Lifeline</a>, are in the <a href="{U}help.html#safety">crisis and safety section</a> of the help page.</p></section>''',
+     'sources': [('Bureau of Indian Affairs: About the Missing and Murdered Unit', 'https://www.bia.gov/mmu/about'),
+                 ('Bureau of Indian Affairs: Submit a tip or case information', 'https://www.bia.gov/service/mmu/submit-tip-or-case-information'),
+                 ('U.S. Department of Justice: Missing or Murdered Indigenous Persons', 'https://www.justice.gov/tribal/mmip'),
+                 ('U.S. Department of Justice: Report and identify missing persons', 'https://www.justice.gov/actioncenter/report-and-identify-missing-persons'),
+                 ('U.S. Department of Justice: MMIP resources', 'https://www.justice.gov/tribal/mmip/resources'),
+                 ('NamUs: What is NamUs?', 'https://namus.nij.ojp.gov/what-namus'),
+                 ('NamUs: DNA services', 'https://namus.nij.ojp.gov/services/dna')]},
+]
+TOPIC = {t['slug']: t for t in TOPICS}
+# The enrollment and CDIB guide is a section of find-your-nation.html; it takes its place among the guides.
+ENROLLMENT_GUIDE = {'href': 'find-your-nation.html#f4', 'icon': 'papers', 'needs': ['nation'],
+                    'short': 'Tribal enrollment and the CDIB card',
+                    'line': 'Each Nation decides who its members are. What the BIA\'s CDIB card is, and how to apply for one.'}
+
+
+def topic_list():
+    """Every guide in reading order, as (href from the site's root, icon, short name, one line, needs).
+    Missing and murdered Indigenous people stays last, below the everyday help."""
+    out = [(f'guides/{t["slug"]}.html', t['icon'], t['short'], t['line'], t['needs']) for t in TOPICS]
+    g = ENROLLMENT_GUIDE
+    out.insert(2, (g['href'], g['icon'], g['short'], g['line'], g['needs']))
+    return out
+
+
+def topic_need_line(need_key, up=''):
+    """A line under one kind of help naming the step-by-step guides for it ('' when there are none)."""
+    links = [f'<a href="{up}{href}">{E(short)}</a>' for href, _, short, _, needs in topic_list() if need_key in needs]
+    return f'{icon("notes", up)}Step-by-step: ' + ' · '.join(links) if links else ''
+
+
+def topics_panel(up='', level=2):
+    items = ''.join(f'<li>{icon(ic, up)}<a href="{up}{href}">{E(short)}</a>: {E(line)}</li>' for href, ic, short, line, _ in topic_list())
+    return (f'<section class="panel" aria-labelledby="topics-h"><h{level} id="topics-h">Step-by-step guides</h{level}>'
+            f'<p>Plain guides to the programs people ask about most, each from the agency\'s own pages. <a href="{up}guides/index.html">All guides</a></p>'
+            f'<ul class="natlinks">{items}</ul></section>')
+
+
+def guide_routes():
+    """Every guide ends by sending each reader to the guide made for them (owner direction, November 28, 2026)."""
+    items = [('veterans', 'Native veterans and their families', f'the {guide_link("vets")}, and its page on <a href="https://guide.vethomeguard.org/va-claims-appeals.html">VA claims and appeals</a>'),
+             ('health', 'Living with a disability, or caring for someone who is', guide_link('mob')),
+             ('family', 'Moms, parents and families', guide_link('ymt')),
+             ('legal', 'A custody, children services or family court case involving a Native child', f'<a href="{U}help.html#r-icwa-rights">your family\'s rights under the Indian Child Welfare Act</a>; in Ohio, <a href="{AOO_FAMILY}">Ohio Family Court Watch (Abuse of Office)</a>')]
+    lst = ''.join(f'<li>{icon(ic, U)}{E(who)}: {link}</li>' for ic, who, link in items)
+    return ('<section class="panel" aria-labelledby="routes-h"><h2 id="routes-h">More help made for you</h2>'
+            f'<ul class="natlinks">{lst}</ul></section>')
+
+
+def build_topics():
+    for t in TOPICS:
+        sources = ''.join(f'<li><a href="{E(u)}">{E(label)}</a></li>' for label, u in t['sources'])
+        others = ' · '.join(f'<a href="{U}{href}">{E(short)}</a>' for href, _, short, _, _ in topic_list() if href != f'guides/{t["slug"]}.html')
+        body = (f'<p class="crumb"><a href="index.html">Step-by-step guides</a></p>'
+                f'<p class="kicker">{icon(t["icon"], U)}Guide</p><h1>{E(t["h1"])}</h1><p class="lede">{t["lede"]}</p>'
+                f'<div class="guide">{t["body"]}</div>{guide_routes()}'
+                f'<section aria-labelledby="src-h"><h2 id="src-h">Sources</h2><ul>{sources}</ul>'
+                f'<p class="meta">Every fact on this page is from these official pages, checked {nice_date(TOPICS_CHECKED)}. Programs change; the agency\'s own page has the final word. '
+                f'<a href="mailto:{E(SITE["email"])}">Tell us</a> if something here is out of date.</p></section>'
+                f'<p>Other guides: {others}</p>')
+        page(f'guides/{t["slug"]}.html', f'{t["title"]} | {SITE["name"]}', t['description'], body)
+    cards = ''.join(f'<article><h2>{icon(ic, U, "ico hico")}<a href="{U}{href}">{E(short)}</a></h2><p>{E(line)}</p></article>'
+                    for href, ic, short, line, _ in topic_list())
+    body = ('<h1>Step-by-step guides</h1>'
+            '<p class="lede">Plain guides to the programs Native people look for most: help with bills, cash help for families, enrollment, business, language, repatriation and veterans\' benefits. Each one is written from the agency\'s own pages, with its sources.</p>'
+            f'<p>For a list of help by need, with phone numbers, see <a href="{U}help.html">Get help</a>.</p>'
+            f'<div class="paths">{cards}</div>'
+            f'{guide_routes()}'
+            f'<section class="panel"><h2>A guide we should write?</h2><p>Tell us what you looked for and could not find: <a href="mailto:{E(SITE["email"])}">{E(SITE["email"])}</a>.</p></section>')
+    page('guides/index.html', f'Step-by-step guides to Native programs | {SITE["name"]}',
+         'Plain, sourced guides for Native people: Tribal LIHEAP, Tribal TANF, enrollment and CDIB cards, Native business help, language grants, NAGPRA, Native veterans and missing and murdered Indigenous people.', body)
+
+
 def build_works():
     body = ('<h1>What has worked</h1><p class="lede">If you run a program for a Nation or a Native community, or want to start one, these programs have measured, published results behind them, for families, clinics and tribal governments.</p>'
             '<p>This page lists only programs whose results were measured and published by the agency or university named in each entry. It is short on purpose and will grow one sourced entry at a time. '
@@ -1647,6 +1939,7 @@ WHO = [
      'Your Nation\'s own offices come first, then the clinics, colleges and programs that serve tribal lands.',
      [('nations.html', 'Your Nation\'s government office'), ('states/index.html', 'Tribal lands, Indian health clinics and tribal colleges in your state'),
       ('help.html#r-tribal-housing', 'Tribal housing programs'), ('help.html#r-fdpir', 'Food Distribution Program on Indian Reservations'),
+      ('guides/tribal-liheap.html', 'Help with heating and cooling bills (Tribal LIHEAP)'), ('guides/tribal-tanf.html', 'Cash help for families (Tribal TANF)'),
       ('what-works.html', 'Programs that have worked in Native communities')]),
     ('urban', 'Native and living in a city',
      'Urban Indian centers and health programs, and Native community groups near you.',
@@ -1654,7 +1947,7 @@ WHO = [
       ('community.html#c-local', 'Community centers and groups by state'), ('nations.html', 'Reach your Nation from wherever you live')]),
     ('reconnect', 'reconnecting with my family or my heritage',
      'How to trace your family, how enrollment works, and how to find community while you look.',
-     [('find-your-nation.html', 'Finding your Nation'), ('find-your-nation.html#f5', 'If you were adopted, in foster care, or your family was separated'),
+     [('find-your-nation.html', 'Finding your Nation'), ('find-your-nation.html#f4', 'Tribal enrollment and the CDIB card'), ('find-your-nation.html#f5', 'If you were adopted, in foster care, or your family was separated'),
       ('help.html#r-boarding-school-archive', 'Indian boarding school records'), ('community.html', 'Finding community')]),
     ('nonfed', 'from a Nation without federal recognition',
      'Nations recognized by a state have their own section, and much of the help here does not ask for a tribal card.',
@@ -1662,7 +1955,7 @@ WHO = [
       ('help.html', 'Help, with a filter for listings that do not ask for enrollment')]),
     ('veteran', 'a Native veteran',
      'VA help written for Native veterans, and the crisis line for veterans.',
-     [('help.html#veterans', 'Help for veterans'), ('help.html#r-va-copay-exemption', 'No VA copays for Native veterans'),
+     [('guides/native-veterans.html', 'Help for Native veterans: VA care, copays and claims'), ('help.html#veterans', 'Help for veterans'), ('help.html#r-va-copay-exemption', 'No VA copays for Native veterans'),
       ('help.html#r-va-nadl', 'VA home loans on trust land'), ('help.html#r-homeless-veterans-call-center', 'If you are a veteran with no place to stay'),
       ('help.html#r-veterans-crisis-line', 'Veterans Crisis Line'),
       ('proud-history.html#p3', 'Serving at the highest rate'),
@@ -1675,6 +1968,7 @@ WHO = [
      'Your family\'s rights under the Indian Child Welfare Act, and help for parents and young families.',
      [('help.html#family', 'Children, youth and family'), ('help.html#r-icwa-rights', 'The Indian Child Welfare Act: your family\'s rights'),
       ('help.html#r-nicwa', 'National Indian Child Welfare Association'), ('what-works.html#w1', 'Home visits for young families'),
+      ('guides/tribal-tanf.html', 'Cash help for families (Tribal TANF)'),
       (GUIDES['ymt'][1], 'Yoga Mom Talk: help for moms and families in every state')]),
     ('elder', 'an elder, or caring for one',
      'Elder programs run by tribes, and help with food, bills and health care.',
@@ -1710,6 +2004,8 @@ WHO = [
     ('staff', 'working for a Nation or a tribal program',
      'A free page for your Nation or program, programs with measured results, and how to correct your listing.',
      [('free-page.html', 'Get a free page for your community'), ('what-works.html', 'What has worked'),
+      ('guides/native-languages.html', 'Grants for Native language programs'), ('guides/native-business.html', 'Help for Native-owned businesses'),
+      ('guides/nagpra.html', 'Repatriation under NAGPRA'),
       ('about.html#a5', 'For Nations and organizations'), ('nations.html', 'Nations directory')]),
     ('ally', 'looking for ways to support Native-led groups',
      'What groups are asking for, in their own words, and how to give in ways that help.',
@@ -1779,6 +2075,7 @@ def build_home():
 <noscript><p class="panel">The map needs JavaScript. Everything on it is also on the <a href="states/index.html">state pages</a>, the <a href="nations.html">Nations directory</a> and the <a href="world/index.html">country pages</a>.</p></noscript>
 </section>
 {who_panels()}
+{topics_panel(level=2)}
 {summit_promo.HOME}
 <section aria-labelledby="world-h"><h2 id="world-h">First Peoples around the world</h2>
 <p>Nina's Map started in the United States and is growing country by country, each one in its own peoples' terms.</p>
@@ -2149,6 +2446,7 @@ def main():
     build_community()
     build_proud()
     build_works()
+    build_topics()
     build_world()
     build_about()
     build_community_pages()

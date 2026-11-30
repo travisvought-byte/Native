@@ -76,7 +76,7 @@ pages = {p: parse(p) for p in paths + ['404.html'] + demo_pages}
 
 # 1. Every page has the basics.
 world_pages = 1 + sum(1 for c in build.COUNTRIES if c['slug'])
-expected = 11 + world_pages + len(build.STATES) + len(build.LIVE_COMMUNITIES)
+expected = 11 + world_pages + len(build.STATES) + len(build.LIVE_COMMUNITIES) + len(build.TOPICS) + 1  # + guides/index.html
 if len(paths) != expected:
     fail(f'expected {expected} pages in the sitemap, found {len(paths)}')
 for path, page in pages.items():
@@ -378,6 +378,57 @@ for w in build.WORKS:
     for label, value in w.get('chart', []):
         if not any(f'{value} percent' in r for r in w['results']):
             fail(f'what-works.html: the chart shows {value} percent, which is not in the results')
+
+# 9. Step-by-step guides: each is sourced from official agency pages with a check date, sends each reader to the guide
+# made for them, and is linked from the help page, the home page and every state page. Missing and murdered Indigenous
+# people comes last, below the everyday help, and never as a banner.
+topic_hrefs = [href for href, _, _, _, _ in build.topic_list()]
+if topic_hrefs[-1] != 'guides/missing-and-murdered.html':
+    fail('the missing and murdered guide must come last in the list of guides')
+for t in build.TOPICS:
+    path = f'guides/{t["slug"]}.html'
+    if path not in pages:
+        fail(f'{path} is not in the sitemap')
+        continue
+    text = pages[path].text
+    src = text.split('id="src-h"', 1)[-1].split('</section>', 1)[0]
+    if len(t['sources']) < 2:
+        fail(f'{path}: needs at least two official sources')
+    for label, url in t['sources']:
+        host = re.match(r'https://([^/]+)/', url)
+        if not host or not any(host.group(1) == h or host.group(1).endswith('.' + h) for h in build.OFFICIAL_HOSTS):
+            fail(f'{path}: source {url} is not an official agency page')
+        if build.E(url) not in src:
+            fail(f'{path}: source {url} is not in the Sources list')
+    if f'checked {build.nice_date(build.TOPICS_CHECKED)}' not in src:
+        fail(f'{path}: the Sources list has no check date')
+    for route in ('https://guide.vethomeguard.org/', 'https://guide.vethomeguard.org/va-claims-appeals.html',
+                  'https://mobilitytalk.org/', 'https://www.yogamomtalk.com/', build.AOO_FAMILY):
+        if f'href="{route}"' not in text:
+            fail(f'{path}: no link to {route} in the "made for you" routes')
+    if '<aside' in text or 'banner' in text.split('<main', 1)[-1].split('</h1>', 1)[0]:
+        fail(f'{path}: no banners at the top of a guide')
+for href in topic_hrefs:
+    for where in ['help.html', 'index.html', 'guides/index.html'] + [f'states/{build.STATE_SLUG[c]}.html' for c, _ in build.STATES]:
+        up = '../' * where.count('/')
+        if f'href="{up}{href}"' not in pages[where].text:
+            fail(f'{where}: no link to the guide {href}')
+for where in ['help.html', 'index.html'] + [f'states/{build.STATE_SLUG[c]}.html' for c, _ in build.STATES]:
+    text = pages[where].text
+    up = '../' * where.count('/')
+    at = text.find(f'href="{up}guides/missing-and-murdered.html"')
+    # Below the fold: after the everyday help (the last kind of help on the help page, the map and its panels at home,
+    # and the page's own listings on a state page).
+    after = {'help.html': 'id="community"', 'index.html': 'class="who-sec"'}.get(where, 'id="nat-h"')
+    if at < text.find(after):
+        fail(f'{where}: the missing and murdered guide is linked above the everyday help')
+vets = pages['guides/native-veterans.html'].text
+for needed in ('href="mailto:tribal.agreements@va.gov"', 'href="https://guide.vethomeguard.org/va-claims-appeals.html"', 'href="../find-your-nation.html#f4"'):
+    if needed not in vets:
+        fail(f'guides/native-veterans.html: {needed} is missing')
+find = pages['find-your-nation.html'].text
+if '1076-0153' not in find or 'href="guides/native-veterans.html#t2"' not in find:
+    fail('find-your-nation.html: the CDIB section needs the BIA form and the VA copay link')
 
 if problems:
     print(f'{len(problems)} problem(s):')
