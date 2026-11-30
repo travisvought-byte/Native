@@ -1805,6 +1805,8 @@ def build_world():
                     + (f' <span class="aka">{E(n["inuktut"])}{" · " + E(n["syllabics"]) if n.get("syllabics") else ""}</span>' if n.get('inuktut') and n['inuktut'] != n['name'] else '')
                     + f' <span class="where">{E(n.get("province", ""))}</span></li>' for n in regions[region]) + '</ul>'
             body += f'<p class="meta">From <a href="{E(inuit["source_page"])}">Inuit Communities Location</a>, {E(inuit["publisher"])}, retrieved {nice_date(CA_PLACES["retrieved"])}.</p></section>'
+        if c.get('emergency') and not any(r['need'] == 'safety' for r in recs):
+            body += f'<p>In immediate danger, call {E(c["emergency"])}.</p>'
         body += (f'<section class="panel"><h2>Help us fill in {E(c["name"])}</h2><p>This page is new and short on purpose: everything on it is read from the organization\'s own page or a government page. '
                  f'If you know a program, a community center or a correction that belongs here, write to <a href="mailto:{E(SITE["email"])}">{E(SITE["email"])}</a>.</p></section>')
         desc = clip(c.get('welcome') or f'Help for {c["peoples"]} in {c["name"]}, with sources.')
