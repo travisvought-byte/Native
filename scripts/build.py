@@ -482,6 +482,33 @@ GUIDES = {
 }
 AOO_RIGHTS = 'https://abuseofoffice.org/rights.html'
 AOO_FAMILY = 'https://abuseofoffice.org/family-court/'
+# The matching state page on each sister guide, so a state page can send people straight to their own state there.
+# Every target was checked to exist in that guide's repo (November 30, 2026). The veterans guide's Ohio page is its home page.
+VETS_TRIBAL = {
+    'NM': ('opportunities/nm/dvs-tribal-liaison.html', 'Tribal Liaison for Native American Veterans in New Mexico'),
+    'OR': ('opportunities/or/tribal-veterans-program.html', 'ODVA Tribal Veterans Program in Oregon'),
+    'SD': ('opportunities/sd/county-tribal-vsos.html', 'County and Tribal Veterans Service Officers in South Dakota'),
+}
+
+
+def vets_state_url(code):
+    return 'https://guide.vethomeguard.org/?state=OH' if code == 'OH' else f'https://guide.vethomeguard.org/{code.lower()}.html'
+
+
+def sister_state_notes(code):
+    """Lines for a state page's veterans, family and health help: the same state's page on the guide made for that visitor."""
+    name = STATE_NAME[code]
+    vets = f'Native veterans in {E(name)}: <a href="{vets_state_url(code)}">Veteran Resource Guide: {E(name)}</a> lists VA and state veterans help there.'
+    if code in VETS_TRIBAL:
+        path, label = VETS_TRIBAL[code]
+        vets += f' It also has a page on the <a href="https://guide.vethomeguard.org/{path}">{E(label)}</a>.'
+    return {
+        'veterans': vets,
+        'family': f'Moms, parents and families in {E(name)}: <a href="https://www.yogamomtalk.com/states/{code.lower()}.html">Yoga Mom Talk: {E(name)}</a> lists WIC, child care and family help by county.',
+        'health': f'Living with a disability in {E(name)}, or caring for someone who is: <a href="https://mobilitytalk.org/states/{STATE_SLUG[code]}.html">Mobility Talk: {E(name)}</a> lists disability and mobility programs there.',
+    }
+
+
 RELATED = ' · '.join(f'<a href="{url}">{name}</a> ({who})' for name, url, who in GUIDES.values())
 
 
@@ -552,7 +579,8 @@ def page(path, title, description, body, head='', noindex=False):
 # A line under a kind of help that sends people on to the other free guide made for them (see GUIDES).
 # ('US', need) shows on the help page; a state code shows on that state's page.
 GUIDE_NOTES = {
-    ('US', 'family'): f'For moms, parents and caregivers, {guide_link("ymt")} lists help for families in every state and county.',
+    ('US', 'family'): (f'For moms, parents and caregivers, {guide_link("ymt")} lists help for families in every state and county. '
+                       f'In Ohio, for a family court, children services or Indian Child Welfare Act case, <a href="{AOO_FAMILY}">Ohio Family Court Watch (Abuse of Office)</a> keeps a record of how those courts and agencies use their power.'),
     ('US', 'legal'): (f'In Ohio: if you or someone in your family has been arrested or jailed, read <a href="{AOO_RIGHTS}">your rights when arrested or jailed in Ohio (Abuse of Office)</a>. '
                       f'For an Ohio family court or children services case, <a href="{AOO_FAMILY}">Ohio Family Court Watch (Abuse of Office)</a> keeps a record of how those courts and agencies use their power.'),
     ('US', 'elders'): f'Looking for bingo or a senior center near you? {guide_link("bingo")} lists them. For disability and mobility help, see {guide_link("mob")}.',
@@ -630,15 +658,18 @@ def build_help():
          'National help for Native people by need: crisis and safety lines, Indian Health Service and urban Indian clinics, recovery, family and ICWA, scholarships, housing, food and money, work, legal help, elders and veterans.', body)
 
 
-def national_links(up):
-    """Short list of national help by need, for state pages."""
+def national_links(up, code=None):
+    """Short list of national help by need, for state pages. With a state, the veterans, family and health lines
+    also name that state's page on the guide made for those visitors."""
+    notes = sister_state_notes(code) if code else {}
     out = '<ul class="natlinks">'
     for need in NEED_LIST:
         recs = records_for('US', need['key'])
         if not recs:
             continue
         links = ' · '.join(f'<a href="{up}help.html#r-{r["id"]}">{E(r["name"])}</a>' for r in recs)
-        out += f'<li><strong>{need_icon(need["key"], up)}<a href="{up}help.html#{need["key"]}">{E(need["label"])}</a>:</strong> {links}</li>'
+        extra = f'<br>{notes[need["key"]]}' if need['key'] in notes else ''
+        out += f'<li><strong>{need_icon(need["key"], up)}<a href="{up}help.html#{need["key"]}">{E(need["label"])}</a>:</strong> {links}{extra}</li>'
     return out + '</ul>'
 
 
@@ -1107,7 +1138,7 @@ def build_states():
                                 f'Phone numbers and websites: Bureau of Indian Affairs directory, retrieved {nice_date(NATIONS_FILE["retrieved"])}.</p></section>')
         body += ''.join(sections.get(k, '') for k in state_order(code, nations, records))
         body += historic_state_section(code, up)
-        body += (f'<section aria-labelledby="nat-h"><h2 id="nat-h">Help that works in every state</h2>{national_links(up)}</section>'
+        body += (f'<section aria-labelledby="nat-h"><h2 id="nat-h">Help that works in every state</h2>{national_links(up, code)}</section>'
                  f'{featured_section(code)}'
                  f'<section class="panel"><h2>Know something that belongs on this page?</h2><p>A Nation, a community group, a clinic, a program: write to <a href="mailto:{E(SITE["email"])}">{E(SITE["email"])}</a>.</p></section>')
         page(f'states/{STATE_SLUG[code]}.html', land['title'], land['description'], body)
@@ -1187,7 +1218,7 @@ def build_find():
 <section aria-labelledby="f5"><h2 id="f5">If you were adopted, in foster care, or your family was separated</h2>
 <ul>
 <li>The <a href="help.html#r-nicwa">National Indian Child Welfare Association</a> hears every year from people tracing their Native ancestry and has guides for families.</li>
-<li>If a child welfare case is open now, read about the <a href="help.html#r-icwa-rights">Indian Child Welfare Act</a>. The child's tribe has a right to be told and to take part.</li>
+<li>If a child welfare case is open now, read about the <a href="help.html#r-icwa-rights">Indian Child Welfare Act</a>. The child's tribe has a right to be told and to take part. If the case is in an Ohio court, <a href="{AOO_FAMILY}">Ohio Family Court Watch (Abuse of Office)</a> keeps a record of how Ohio's family courts and children services use their power.</li>
 <li>If your relatives were sent to an Indian boarding school, the <a href="help.html#r-boarding-school-archive">National Indian Boarding School Digital Archive</a> holds digitized school records and student name lists.</li>
 <li>In Michigan, state <a href="states/michigan.html#r-mi-outreach-services">Native American Outreach Services</a> workers help families identify their heritage and tribal enrollment, including people who are not sure of their tribal affiliation.</li>
 </ul></section>
@@ -1761,6 +1792,12 @@ def build_home():
     page('index.html', f'{SITE["name"]}: help, Nations and community for First Peoples', SITE['description'], body, head)
 
 
+# Country guides that Earth Rules also has a page for (earthrules.org/places/<slug>.html, checked to exist November 30, 2026).
+EARTH_PLACES = {slug: slug for slug in ('argentina', 'australia', 'brazil', 'canada', 'chile', 'colombia', 'india', 'indonesia',
+                                         'japan', 'kenya', 'mexico', 'peru', 'philippines', 'south-africa')}
+EARTH_PLACES['aotearoa-new-zealand'] = 'new-zealand'
+
+
 def build_world():
     up = '../'
     cards = ''
@@ -1807,6 +1844,9 @@ def build_world():
             body += f'<p class="meta">From <a href="{E(inuit["source_page"])}">Inuit Communities Location</a>, {E(inuit["publisher"])}, retrieved {nice_date(CA_PLACES["retrieved"])}.</p></section>'
         if c.get('emergency') and not any(r['need'] == 'safety' for r in recs):
             body += f'<p>In immediate danger, call {E(c["emergency"])}.</p>'
+        if c['slug'] in EARTH_PLACES:
+            body += (f'<p>Everyday life in {E(c["name"])}: <a href="https://earthrules.org/places/{EARTH_PLACES[c["slug"]]}.html">Earth Rules: {E(c["name"])}</a> '
+                     'gives the country at a glance, with its emergency numbers and help lines.</p>')
         body += (f'<section class="panel"><h2>Help us fill in {E(c["name"])}</h2><p>This page is new and short on purpose: everything on it is read from the organization\'s own page or a government page. '
                  f'If you know a program, a community center or a correction that belongs here, write to <a href="mailto:{E(SITE["email"])}">{E(SITE["email"])}</a>.</p></section>')
         desc = clip(c.get('welcome') or f'Help for {c["peoples"]} in {c["name"]}, with sources.')
