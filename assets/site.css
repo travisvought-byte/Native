@@ -355,3 +355,6 @@ ol.steps .ico{width:1.3em;height:1.3em;vertical-align:-.28em}
 .chips a:hover .ico{color:#fff}
 @media print{.card{box-shadow:none;border-top-width:1px}}
 @media (forced-colors:active){.need>h2 .hico,.need>h3 .hico{background:none}}
+/* Step-by-step guides (guides/): buttons outside a card still wrap with room between them, one per row on a phone. */
+.guide .actions{display:flex;flex-wrap:wrap;gap:8px}
+@media (max-width:640px){.guide .actions .btn{flex:1 1 100%}}
