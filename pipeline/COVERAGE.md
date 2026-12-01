@@ -1,6 +1,6 @@
 # Coverage report
 
-As of 2026-11-23 (the newest check date in the data). Regenerate with `python3 scripts/mine.py report`; do not edit by hand.
+As of 2026-12-01 (the newest check date in the data). Regenerate with `python3 scripts/mine.py report`; do not edit by hand.
 
 170 hand-checked listings, 602 federally recognized Nation offices, 48 state-recognized Nations, 1143 clinics and 33 tribal colleges. Listing evidence: 95 from a government page, 59 from the organization's own site, 16 from another site (some are foreign government sites the check cannot tell apart; re-read these first).
 
@@ -8,11 +8,11 @@ As of 2026-11-23 (the newest check date in the data). Regenerate with `python3 s
 
 | Layer | Retrieved | Due | Refresh |
 | --- | --- | --- | --- |
-| Nation offices (BIA) | 2026-11-17 | 2027-02-15 | `python3 scripts/import_bia.py` |
-| Clinics (IHS) | 2026-11-20 | 2027-02-18 | `python3 scripts/import_clinics.py` |
-| Tribal colleges (BIA) | 2026-11-20 | 2027-02-18 | `python3 scripts/import_colleges.py` |
-| Tribal lands (Census) | 2026-11-20 | 2027-02-18 | `npm run lands && python3 scripts/import_lands.py` |
-| Canada communities (ISC) | 2026-11-20 | 2027-02-18 | `python3 scripts/import_canada.py` |
+| Nation offices (BIA) | 2026-12-01 | 2027-03-01 | `python3 scripts/import_bia.py` |
+| Clinics (IHS) | 2026-12-01 | 2027-03-01 | `python3 scripts/import_clinics.py` |
+| Tribal colleges (BIA) | 2026-12-01 | 2027-03-01 | `python3 scripts/import_colleges.py` |
+| Tribal lands (Census) | 2026-12-01 | 2027-03-01 | `npm run lands && python3 scripts/import_lands.py` |
+| Canada communities (ISC) | 2026-12-01 | 2027-03-01 | `python3 scripts/import_canada.py` |
 
 ## States, thinnest first
 

@@ -2,7 +2,7 @@
  "source": "Bureau of Indian Affairs, Tribal Leaders Directory (open dataset)",
  "source_page": "https://www.bia.gov/service/tribal-leaders-directory",
  "dataset": "https://opendata-1-bia-geospatial.hub.arcgis.com/datasets/3c6ae1b6fa9f414cbd36758905b196c3_0/explore",
- "retrieved": "2026-11-17",
+ "retrieved": "2026-12-01",
  "note": "The BIA says this directory is not the official list of federally recognized tribes; the official list is the notice it publishes in the Federal Register. The directory may contain errors.",
  "nations": [
   {
@@ -56,7 +56,7 @@
     "display": "(907) 765-7112",
     "tel": "+19077657112"
    },
-   "url": "https://www.akiaknativecommunity.com",
+   "url": "https://akiaknativecommunity.org/",
    "lat": 60.9073,
    "lon": -161.224,
    "bia_region": "Alaska",
