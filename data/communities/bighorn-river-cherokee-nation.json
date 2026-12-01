@@ -1,0 +1,19 @@
+{
+ "slug": "bighorn-river-cherokee-nation",
+ "name": "Bighorn River Cherokee Nation",
+ "kind": "nation",
+ "place": "Wyoming",
+ "maintained_by": "the Bighorn River Cherokee Nation Business Council",
+ "requested": "2026-12-01",
+ "updated": "2026-12-01",
+ "request_note": "Free community page request form emailed to the intake address on December 1, 2026 by William M. Steeger, business council member, with a confirmation email for follow-up.",
+ "intro": "We are Cherokee by blood quantum, by lineal and direct descent, banding together to form and organize a new tribal nation that we hope will be federally recognized.",
+ "announcements": [
+  {"date": "2026-12-01", "title": "Letter of intent to the BIA", "text": "Within the next month, we will be submitting our letter of intent to the Bureau of Indian Affairs."}
+ ],
+ "help": [
+  {"kind": "donate", "text": "Donations help us organize. Anything will help. Write to the business council to ask how to give."},
+  {"kind": "volunteer", "text": "We welcome volunteers. Anything will help. Write to the business council."}
+ ],
+ "contact": {"email": "businesscouncil@brcnation.org", "url": "https://brcnation.org/"}
+}
