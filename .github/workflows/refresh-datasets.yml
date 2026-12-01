@@ -1,0 +1,54 @@
+name: Refresh the open datasets
+# Weekly run of the sourcing pipeline's dataset imports (pipeline/sources.json, kind "dataset"):
+# BIA Tribal Leaders Directory, IHS facilities, tribal colleges, Census tribal areas and Canada's First Nations.
+# It re-runs every import, rebuilds the map and the pages, runs every check the site gets, and commits to main
+# only when something changed and every check passed. A data file that shrinks by more than a quarter stops
+# the run, so a broken download never empties a page. Researched listings (pipeline/queue.json) are not touched.
+on:
+  schedule:
+    - cron: '37 10 * * 1'   # Mondays, about 5:37 a.m. Eastern
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: refresh-datasets
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - name: Note the size of every data file
+        run: find data -name '*.json' -printf '%s %p\n' | sort -k2 > "$RUNNER_TEMP/before.txt"
+      - name: Re-run every dataset import
+        run: python3 scripts/mine.py refresh
+      - name: Rebuild the map, the pages and the reports
+        run: |
+          npm run map
+          python3 scripts/build.py
+          python3 scripts/mine.py report
+      - name: Stop if a data file shrank by more than a quarter
+        run: |
+          find data -name '*.json' -printf '%s %p\n' | sort -k2 > "$RUNNER_TEMP/after.txt"
+          join -1 2 -2 2 "$RUNNER_TEMP/before.txt" "$RUNNER_TEMP/after.txt" \
+            | awk '$2 > 2000 && $3 < $2 * 0.75 { print "Shrank: " $1 " from " $2 " to " $3 " bytes"; bad = 1 } END { exit bad }'
+      - name: Every check the site gets
+        run: |
+          python3 tests/test_site.py
+          python3 scripts/mine.py check
+      - name: Commit to main when anything changed
+        run: |
+          git add -A
+          if git diff --cached --quiet; then echo 'Nothing changed.' >> "$GITHUB_STEP_SUMMARY"; exit 0; fi
+          git diff --cached --stat | tail -1 >> "$GITHUB_STEP_SUMMARY"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Weekly dataset refresh $(date -u +%Y-%m-%d)"
+          git pull --rebase origin main
+          git push origin HEAD:main
