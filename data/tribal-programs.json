@@ -1,0 +1,1312 @@
+{
+ "_how": "Which Nations and tribal organizations run their own LIHEAP (energy bill help) or Tribal TANF (cash help for families), from the Administration for Children and Families' own lists. Names are copied as the agency lists them. nation_id is set only when the name plainly matches one entry in data/nations.json; state_recognized names a Nation in data/state-nations.json; organization marks a tribal organization rather than a single Nation (the agency's list does not say which Nations it serves, so none are guessed). Anything else is listed by name only. Staff names, phone numbers, emails and addresses on the agency's pages are left out. To refresh, read both pages again, update the lists and the checked dates.",
+ "liheap": {
+  "title": "LIHEAP Map Tribal Contact Listing",
+  "publisher": "Administration for Children and Families, Office of Community Services",
+  "source": "https://acf.gov/ocs/map/liheap-map-tribal-contact-listing",
+  "page_date": null,
+  "checked": "2026-12-06",
+  "grantees": [
+   {
+    "name": "Ma-Chis Lower Creek Indian Tribe",
+    "state": "AL",
+    "state_recognized": "Machis Lower Creek Indian Tribe of Alabama"
+   },
+   {
+    "name": "Mowa Band of Choctaw Indians",
+    "state": "AL",
+    "state_recognized": "MOWA Band of Choctaw Indians"
+   },
+   {
+    "name": "Poarch Band of Creek Indians",
+    "state": "AL",
+    "nation_id": "poarch-band-of-creek-indians"
+   },
+   {
+    "name": "United Cherokee Ani-Yun-Wiya Nation",
+    "state": "AL",
+    "state_recognized": "United Cherokee Aniyunwiya"
+   },
+   {
+    "name": "Aleutian Pribilof Islands Association, Inc.",
+    "state": "AK",
+    "organization": true
+   },
+   {
+    "name": "Aniak Traditional Council",
+    "state": "AK",
+    "nation_id": "village-of-aniak"
+   },
+   {
+    "name": "Association of Village Council Presidents",
+    "state": "AK",
+    "organization": true
+   },
+   {
+    "name": "Bristol Bay Native Association",
+    "state": "AK",
+    "organization": true
+   },
+   {
+    "name": "Chuathbaluk Traditional Council",
+    "state": "AK",
+    "nation_id": "native-village-of-chuathbaluk-russian-mission-kuskokwim"
+   },
+   {
+    "name": "Cook Inlet Tribal Council, Inc.",
+    "state": "AK",
+    "organization": true
+   },
+   {
+    "name": "Kenaitze Indian Tribe",
+    "state": "AK",
+    "nation_id": "kenaitze-indian-tribe"
+   },
+   {
+    "name": "Orutsararmuit Native Council",
+    "state": "AK",
+    "nation_id": "orutsararmiut-traditional-native-council"
+   },
+   {
+    "name": "Seldovia Village Tribe",
+    "state": "AK",
+    "nation_id": "seldovia-village-tribe"
+   },
+   {
+    "name": "Sitka Tribe of Alaska",
+    "state": "AK",
+    "nation_id": "sitka-tribe-of-alaska"
+   },
+   {
+    "name": "Tanana Chiefs Conference, Inc.",
+    "state": "AK",
+    "organization": true
+   },
+   {
+    "name": "Tlingit-Haida Regional Housing Authority",
+    "state": "AK",
+    "organization": true
+   },
+   {
+    "name": "Yakutat Tlingit Tribe",
+    "state": "AK",
+    "nation_id": "yakutat-tlingit-tribe"
+   },
+   {
+    "name": "Cocopah Tribe",
+    "state": "AZ",
+    "nation_id": "cocopah-tribe-of-arizona"
+   },
+   {
+    "name": "Colorado River Indian Tribes",
+    "state": "AZ",
+    "nation_id": "colorado-river-indian-tribes-of-the-colorado-river-indian-reservation-arizona-and-california"
+   },
+   {
+    "name": "Gila River Indian Community",
+    "state": "AZ",
+    "nation_id": "gila-river-indian-community-of-the-gila-river-indian-reservation-arizona"
+   },
+   {
+    "name": "The Navajo Nation",
+    "state": "AZ",
+    "nation_id": "navajo-nation-arizona-new-mexico-and-utah"
+   },
+   {
+    "name": "Pascua Yaqui Tribe",
+    "state": "AZ",
+    "nation_id": "pascua-yaqui-tribe-of-arizona"
+   },
+   {
+    "name": "Quechan Indian Tribe",
+    "state": "AZ",
+    "nation_id": "quechan-tribe-of-the-fort-yuma-indian-reservation-california-and-arizona"
+   },
+   {
+    "name": "Salt River Pima-Maricopa Indian Community",
+    "state": "AZ",
+    "nation_id": "salt-river-pima-maricopa-indian-community-of-the-salt-river-reservation-arizona"
+   },
+   {
+    "name": "San Carlos Apache Tribe",
+    "state": "AZ",
+    "nation_id": "san-carlos-apache-tribe-of-the-san-carlos-reservation-arizona"
+   },
+   {
+    "name": "White Mountain Apache Tribe",
+    "state": "AZ",
+    "nation_id": "white-mountain-apache-tribe-of-the-fort-apache-reservation-arizona"
+   },
+   {
+    "name": "Berry Creek Rancheria-Tyme Maidu Tribe",
+    "state": "CA",
+    "nation_id": "berry-creek-rancheria-of-maidu-indians-of-california"
+   },
+   {
+    "name": "Big Valley Band of Pomo Indians",
+    "state": "CA",
+    "nation_id": "big-valley-band-of-pomo-indians-of-the-big-valley-rancheria-california"
+   },
+   {
+    "name": "Bishop Paiute Tribe",
+    "state": "CA",
+    "nation_id": "bishop-paiute-tribe"
+   },
+   {
+    "name": "Coyote Valley Band of Pomo Indians",
+    "state": "CA",
+    "nation_id": "coyote-valley-band-of-pomo-indians-of-california"
+   },
+   {
+    "name": "Enterprise Rancheria",
+    "state": "CA",
+    "nation_id": "enterprise-rancheria-of-maidu-indians-of-california"
+   },
+   {
+    "name": "Hoopa Valley Tribe",
+    "state": "CA",
+    "nation_id": "hoopa-valley-tribe-california"
+   },
+   {
+    "name": "Hopland Band of Pomo Indians",
+    "state": "CA",
+    "nation_id": "hopland-band-of-pomo-indians-california"
+   },
+   {
+    "name": "Karuk Tribe",
+    "state": "CA",
+    "nation_id": "karuk-tribe"
+   },
+   {
+    "name": "Mooretown Rancheria",
+    "state": "CA",
+    "nation_id": "mooretown-rancheria-of-maidu-indians-of-california"
+   },
+   {
+    "name": "Northern California Indian Development Council, Inc.",
+    "state": "CA",
+    "organization": true
+   },
+   {
+    "name": "Pinoleville Pomo Nation",
+    "state": "CA",
+    "nation_id": "pinoleville-pomo-nation-california"
+   },
+   {
+    "name": "Pit River Tribe",
+    "state": "CA",
+    "nation_id": "pit-river-tribe-california-includes-xl-ranch-big-bend-likely-lookout-montgomery-creek-and-roaring-creek-rancherias"
+   },
+   {
+    "name": "Quartz Valley Indian Reservation",
+    "state": "CA",
+    "nation_id": "quartz-valley-indian-community-of-the-quartz-valley-reservation-of-california"
+   },
+   {
+    "name": "Redding Rancheria",
+    "state": "CA",
+    "nation_id": "redding-rancheria-california"
+   },
+   {
+    "name": "Redwood Valley Reservation",
+    "state": "CA",
+    "nation_id": "redwood-valley-or-little-river-band-of-pomo-indians-of-the-redwood-valley-rancheria-california"
+   },
+   {
+    "name": "Riverside-San Bernardino County Indian Health",
+    "state": "CA",
+    "organization": true
+   },
+   {
+    "name": "Round Valley Indian Tribes",
+    "state": "CA",
+    "nation_id": "round-valley-indian-tribes-round-valley-reservation-california"
+   },
+   {
+    "name": "Sherwood Valley Band of Pomo Indians",
+    "state": "CA",
+    "nation_id": "sherwood-valley-rancheria-of-pomo-indians-of-california"
+   },
+   {
+    "name": "Southern Indian Health Council, Inc.",
+    "state": "CA",
+    "organization": true
+   },
+   {
+    "name": "Yurok Tribe",
+    "state": "CA",
+    "nation_id": "yurok-tribe-of-the-yurok-reservation-california"
+   },
+   {
+    "name": "Coeur d'Alene Tribe",
+    "state": "ID",
+    "nation_id": "coeur-dalene-tribe"
+   },
+   {
+    "name": "Nez Perce Tribe",
+    "state": "ID",
+    "nation_id": "nez-perce-tribe"
+   },
+   {
+    "name": "The Shoshone-Bannock Tribes 477 Program",
+    "state": "ID",
+    "nation_id": "shoshone-bannock-tribes-of-the-fort-hall-reservation"
+   },
+   {
+    "name": "United Tribes of Kansas & SE Nebraska",
+    "state": "KS",
+    "organization": true
+   },
+   {
+    "name": "Mi'kmaq Nation",
+    "state": "ME",
+    "nation_id": "mikmaq-nation"
+   },
+   {
+    "name": "Houlton Band of Maliseet Indians",
+    "state": "ME",
+    "nation_id": "houlton-band-of-maliseet-indians"
+   },
+   {
+    "name": "Passamaquoddy Tribe",
+    "state": "ME",
+    "nation_id": "passamaquoddy-tribe"
+   },
+   {
+    "name": "Passamaquoddy Tribe at Pleasant Point",
+    "state": "ME",
+    "nation_id": "passamaquoddy-tribe-pleasant-point"
+   },
+   {
+    "name": "Penobscot Indian Nation",
+    "state": "ME",
+    "nation_id": "penobscot-nation"
+   },
+   {
+    "name": "Mashpee Wampanoag Indian Tribal Council",
+    "state": "MA",
+    "nation_id": "mashpee-wampanoag-tribe"
+   },
+   {
+    "name": "The Grand Traverse Band of Ottawa & Chippewa Indians",
+    "state": "MI",
+    "nation_id": "grand-traverse-band-of-ottawa-and-chippewa-indians-michigan"
+   },
+   {
+    "name": "Inter-Tribal Council of Michigan, Inc.",
+    "state": "MI",
+    "organization": true
+   },
+   {
+    "name": "Keweenaw Bay Indian Community",
+    "state": "MI",
+    "nation_id": "keweenaw-bay-indian-community-michigan"
+   },
+   {
+    "name": "Little River Band of Ottowa Indians",
+    "state": "MI",
+    "nation_id": "little-river-band-of-ottawa-indians-michigan"
+   },
+   {
+    "name": "Pokagon Band of Potawatomi Indians",
+    "state": "MI",
+    "nation_id": "pokagon-band-of-potawatomi-indians-michigan-and-indiana"
+   },
+   {
+    "name": "Sault Ste. Marie Tribe of Chippewa Indians",
+    "state": "MI",
+    "nation_id": "sault-ste-marie-tribe-of-chippewa-indians-michigan"
+   },
+   {
+    "name": "Mississippi Band of Choctaw Indians",
+    "state": "MS",
+    "nation_id": "mississippi-band-of-choctaw-indians"
+   },
+   {
+    "name": "Assiniboine and Sioux Tribes (Fort Peck Tribes)",
+    "state": "MT",
+    "nation_id": "assiniboine-and-sioux-tribes-of-the-fort-peck-indian-reservation-montana"
+   },
+   {
+    "name": "Blackfeet Tribe",
+    "state": "MT",
+    "nation_id": "blackfeet-tribe-of-the-blackfeet-indian-reservation-of-montana"
+   },
+   {
+    "name": "Chippewa Cree Tribe (Rocky Boy's Reservation)",
+    "state": "MT",
+    "nation_id": "chippewa-cree-indians-of-the-rocky-boys-reservation-montana"
+   },
+   {
+    "name": "Confederated Salish & Kootenai Tribes",
+    "state": "MT",
+    "nation_id": "confederated-salish-and-kootenai-tribes-of-the-flathead-reservation"
+   },
+   {
+    "name": "Ft. Belknap Agency",
+    "state": "MT",
+    "nation_id": "fort-belknap-indian-community-of-the-fort-belknap-reservation-of-montana"
+   },
+   {
+    "name": "Northern Cheyenne Tribe, Inc.",
+    "state": "MT",
+    "nation_id": "northern-cheyenne-tribe-of-the-northern-cheyenne-indian-reservation-montana"
+   },
+   {
+    "name": "Nanticoke Lenni-Lenape Tribal Nation",
+    "state": "NJ"
+   },
+   {
+    "name": "Jicarilla Apache Nation",
+    "state": "NM",
+    "nation_id": "jicarilla-apache-nation-new-mexico"
+   },
+   {
+    "name": "Pueblo of Jemez",
+    "state": "NM",
+    "nation_id": "pueblo-of-jemez-new-mexico"
+   },
+   {
+    "name": "Pueblo of Laguna",
+    "state": "NM",
+    "nation_id": "pueblo-of-laguna-new-mexico"
+   },
+   {
+    "name": "Pueblo of Nambe",
+    "state": "NM",
+    "nation_id": "pueblo-of-nambe-new-mexico"
+   },
+   {
+    "name": "Pueblo of Zuni",
+    "state": "NM",
+    "nation_id": "zuni-tribe-of-the-zuni-reservation-new-mexico"
+   },
+   {
+    "name": "St. Regis Mohawk Tribe",
+    "state": "NY",
+    "nation_id": "saint-regis-mohawk-tribe"
+   },
+   {
+    "name": "Seneca Nation of Indians",
+    "state": "NY",
+    "nation_id": "seneca-nation-of-indians"
+   },
+   {
+    "name": "Eastern Band of Cherokee Indians",
+    "state": "NC",
+    "nation_id": "eastern-band-of-cherokee-indians"
+   },
+   {
+    "name": "Tribal Council of the Lumbee Nation",
+    "state": "NC",
+    "nation_id": "lumbee-tribe-of-north-carolina"
+   },
+   {
+    "name": "Spirit Lake Tribe",
+    "state": "ND",
+    "nation_id": "spirit-lake-tribe-north-dakota"
+   },
+   {
+    "name": "Standing Rock Sioux Tribe",
+    "state": "ND",
+    "nation_id": "standing-rock-sioux-tribe-of-north-and-south-dakota"
+   },
+   {
+    "name": "The Three Affiliated Tribes Fort Berthold Reservation",
+    "state": "ND",
+    "nation_id": "three-affiliated-tribes-of-the-fort-berthold-reservation-north-dakota"
+   },
+   {
+    "name": "Turtle Mountain Band of Chippewa",
+    "state": "ND",
+    "nation_id": "turtle-mountain-band-of-chippewa-indians-of-north-dakota"
+   },
+   {
+    "name": "Absentee Shawnee Tribe of Oklahoma",
+    "state": "OK",
+    "nation_id": "absentee-shawnee-tribe-of-indians-of-oklahoma"
+   },
+   {
+    "name": "Alabama-Quassarte Tribal Town",
+    "state": "OK",
+    "nation_id": "alabama-quassarte-tribal-town"
+   },
+   {
+    "name": "Cherokee Nation of Oklahoma",
+    "state": "OK",
+    "nation_id": "cherokee-nation"
+   },
+   {
+    "name": "Cheyenne and Arapaho Tribes of Oklahoma",
+    "state": "OK",
+    "nation_id": "cheyenne-and-arapaho-tribes-oklahoma"
+   },
+   {
+    "name": "Chickasaw Nation of Oklahoma",
+    "state": "OK",
+    "nation_id": "the-chickasaw-nation"
+   },
+   {
+    "name": "Choctaw Nation of Oklahoma",
+    "state": "OK",
+    "nation_id": "the-choctaw-nation-of-oklahoma"
+   },
+   {
+    "name": "Citizen Potawatomi Nation",
+    "state": "OK",
+    "nation_id": "citizen-potawatomi-nation-oklahoma"
+   },
+   {
+    "name": "Comanche Indian Tribe",
+    "state": "OK",
+    "nation_id": "comanche-nation-oklahoma"
+   },
+   {
+    "name": "The Delaware Nation",
+    "state": "OK",
+    "nation_id": "delaware-nation-oklahoma"
+   },
+   {
+    "name": "Delaware Tribe of Indians",
+    "state": "OK",
+    "nation_id": "delaware-tribe-of-indians"
+   },
+   {
+    "name": "Eastern Shawnee Tribe of Oklahoma",
+    "state": "OK",
+    "nation_id": "eastern-shawnee-tribe-of-oklahoma"
+   },
+   {
+    "name": "Fort Sill Apache Tribe",
+    "state": "OK",
+    "nation_id": "fort-sill-chiricahua-warm-springs-apache-tribe"
+   },
+   {
+    "name": "Kaw Nation",
+    "state": "OK",
+    "nation_id": "kaw-nation-oklahoma"
+   },
+   {
+    "name": "Kialegee Tribal Town",
+    "state": "OK",
+    "nation_id": "kialegee-tribal-town"
+   },
+   {
+    "name": "Kickapoo Tribe of Oklahoma",
+    "state": "OK",
+    "nation_id": "kickapoo-tribe-of-oklahoma"
+   },
+   {
+    "name": "Kiowa Tribe of Oklahoma",
+    "state": "OK",
+    "nation_id": "kiowa-tribe"
+   },
+   {
+    "name": "Miami Tribe of Oklahoma",
+    "state": "OK",
+    "nation_id": "miami-tribe-of-oklahoma"
+   },
+   {
+    "name": "Modoc Tribe of Oklahoma",
+    "state": "OK",
+    "nation_id": "modoc-nation"
+   },
+   {
+    "name": "Muscogee (Creek) Nation of Oklahoma",
+    "state": "OK",
+    "nation_id": "the-muscogee-creek-nation"
+   },
+   {
+    "name": "Osage Nation of Oklahoma",
+    "state": "OK",
+    "nation_id": "the-osage-nation"
+   },
+   {
+    "name": "Otoe-Missouria Tribe of Oklahoma",
+    "state": "OK",
+    "nation_id": "otoe-missouria-tribe-of-indians-oklahoma"
+   },
+   {
+    "name": "Ottawa Tribe of Oklahoma",
+    "state": "OK",
+    "nation_id": "ottawa-tribe-of-oklahoma"
+   },
+   {
+    "name": "Pawnee Tribe of Oklahoma",
+    "state": "OK",
+    "nation_id": "pawnee-nation-of-oklahoma"
+   },
+   {
+    "name": "Ponca Tribe of Oklahoma",
+    "state": "OK",
+    "nation_id": "ponca-tribe-of-indians-of-oklahoma"
+   },
+   {
+    "name": "Quapaw Tribe of Oklahoma",
+    "state": "OK",
+    "nation_id": "quapaw-nation"
+   },
+   {
+    "name": "Sac & Fox Nation",
+    "state": "OK",
+    "nation_id": "sac-and-fox-nation-oklahoma"
+   },
+   {
+    "name": "Seminole Nation of Oklahoma",
+    "state": "OK",
+    "nation_id": "the-seminole-nation-of-oklahoma"
+   },
+   {
+    "name": "Seneca-Cayuga Tribe of Oklahoma",
+    "state": "OK",
+    "nation_id": "seneca-cayuga-nation"
+   },
+   {
+    "name": "Shawnee Tribe",
+    "state": "OK",
+    "nation_id": "shawnee-tribe"
+   },
+   {
+    "name": "Thlopthlocco Tribal Town",
+    "state": "OK",
+    "nation_id": "thlopthlocco-tribal-town"
+   },
+   {
+    "name": "Tonkawa Tribe of Oklahoma",
+    "state": "OK",
+    "nation_id": "tonkawa-tribe-of-indians-of-oklahoma"
+   },
+   {
+    "name": "United Keetoowah Band of Cherokee Indians of Oklahoma",
+    "state": "OK",
+    "nation_id": "united-keetoowah-band-of-cherokee-indians-in-oklahoma"
+   },
+   {
+    "name": "Wichita and Affiliated Tribes",
+    "state": "OK",
+    "nation_id": "wichita-and-affiliated-tribes-wichita-keechi-waco-and-tawakonie-oklahoma"
+   },
+   {
+    "name": "Wyandotte Nation",
+    "state": "OK",
+    "nation_id": "wyandotte-nation"
+   },
+   {
+    "name": "Confederated Tribes of Coos, Lower Umpqua & Siuslaw Indians",
+    "state": "OR",
+    "nation_id": "confederated-tribes-of-the-coos-lower-umpqua-and-siuslaw-indians"
+   },
+   {
+    "name": "Confederate Tribes of the Grand Ronde Community of Oregon",
+    "state": "OR",
+    "nation_id": "confederated-tribes-of-the-grand-ronde-community-of-oregon"
+   },
+   {
+    "name": "Confederated Tribes of Siletz Indians",
+    "state": "OR",
+    "nation_id": "confederated-tribes-of-siletz-indians-of-oregon"
+   },
+   {
+    "name": "Confederate Tribes of the Warm Springs Indian Reservation",
+    "state": "OR",
+    "nation_id": "confederated-tribes-of-the-warm-springs-reservation-of-oregon"
+   },
+   {
+    "name": "Cow Creek Band of Umpqua Tribe of Indians",
+    "state": "OR",
+    "nation_id": "cow-creek-band-of-umpqua-tribe-of-indians"
+   },
+   {
+    "name": "The Klamath Tribes",
+    "state": "OR",
+    "nation_id": "klamath-tribes"
+   },
+   {
+    "name": "Narragansett Indian Tribe",
+    "state": "RI",
+    "nation_id": "narragansett-indian-tribe"
+   },
+   {
+    "name": "Catawba Indian Nation",
+    "state": "SC",
+    "nation_id": "catawba-indian-nation"
+   },
+   {
+    "name": "Cheyenne River Sioux Tribe",
+    "state": "SD",
+    "nation_id": "cheyenne-river-sioux-tribe-of-the-cheyenne-river-reservation-south-dakota"
+   },
+   {
+    "name": "Oglala Sioux Tribe (Pine Ridge)",
+    "state": "SD",
+    "nation_id": "oglala-sioux-tribe"
+   },
+   {
+    "name": "Rosebud Sioux Tribe",
+    "state": "SD",
+    "nation_id": "rosebud-sioux-tribe-of-the-rosebud-indian-reservation-south-dakota"
+   },
+   {
+    "name": "Yankton Sioux Tribe",
+    "state": "SD",
+    "nation_id": "yankton-sioux-tribe-of-south-dakota"
+   },
+   {
+    "name": "Paiute Indian Tribe of Utah",
+    "state": "UT",
+    "nation_id": "paiute-indian-tribe-of-utah-cedar-band-of-paiutes-kanosh-band-of-paiutes-koosharem-band-of-paiutes-indian-peaks-band-of-paiutes-and-shivwits-band-of-paiutes"
+   },
+   {
+    "name": "Ute Indian Tribe",
+    "state": "UT",
+    "nation_id": "ute-indian-tribe-of-the-uintah-and-ouray-reservation-utah"
+   },
+   {
+    "name": "Monacan Indian Nation",
+    "state": "VA",
+    "nation_id": "monacan-indian-nation"
+   },
+   {
+    "name": "Colville Confederated Tribes",
+    "state": "WA",
+    "nation_id": "confederated-tribes-of-the-colville-reservation"
+   },
+   {
+    "name": "HOH Indian Tribe",
+    "state": "WA",
+    "nation_id": "hoh-indian-tribe"
+   },
+   {
+    "name": "Jamestown S'Klallam Tribe",
+    "state": "WA",
+    "nation_id": "jamestown-sklallam-tribe"
+   },
+   {
+    "name": "Kalispel Tribe of Indians",
+    "state": "WA",
+    "nation_id": "kalispel-indian-community-of-the-kalispel-reservation"
+   },
+   {
+    "name": "Lower Elwha Klallam Tribe",
+    "state": "WA",
+    "nation_id": "lower-elwha-tribal-community"
+   },
+   {
+    "name": "Lummi Indian Business Council",
+    "state": "WA",
+    "nation_id": "lummi-tribe-of-the-lummi-reservation"
+   },
+   {
+    "name": "Makah Indian Tribe",
+    "state": "WA",
+    "nation_id": "makah-indian-tribe-of-the-makah-indian-reservation"
+   },
+   {
+    "name": "Muckleshoot Indian Tribe",
+    "state": "WA",
+    "nation_id": "muckleshoot-indian-tribe"
+   },
+   {
+    "name": "Nooksack Indian Tribe",
+    "state": "WA",
+    "nation_id": "nooksack-indian-tribe"
+   },
+   {
+    "name": "Port Gamble S'Klallam Tribe",
+    "state": "WA",
+    "nation_id": "port-gamble-sklallam-tribe"
+   },
+   {
+    "name": "Quileute Tribal Council",
+    "state": "WA",
+    "nation_id": "quileute-tribe-of-the-quileute-reservation"
+   },
+   {
+    "name": "Quinault Indian Nation",
+    "state": "WA",
+    "nation_id": "quinault-indian-nation"
+   },
+   {
+    "name": "Samish Indian Nation",
+    "state": "WA",
+    "nation_id": "samish-indian-nation"
+   },
+   {
+    "name": "Small Tribes Organization of Western Washington",
+    "state": "WA",
+    "organization": true
+   },
+   {
+    "name": "South Puget Inter-Tribal Planning Agency",
+    "state": "WA",
+    "organization": true
+   },
+   {
+    "name": "Spokane Tribe of Indians",
+    "state": "WA",
+    "nation_id": "spokane-tribe-of-the-spokane-reservation"
+   },
+   {
+    "name": "Suquamish Tribe",
+    "state": "WA",
+    "nation_id": "suquamish-indian-tribe-of-the-port-madison-reservation"
+   },
+   {
+    "name": "Swinomish Indian Tribal Community",
+    "state": "WA",
+    "nation_id": "swinomish-indian-tribal-community"
+   },
+   {
+    "name": "Confederated Tribes and Bands of the Yakama Indian Nation",
+    "state": "WA",
+    "nation_id": "confederated-tribes-and-bands-of-the-yakama-nation"
+   },
+   {
+    "name": "Northern Arapaho Nation",
+    "state": "WY",
+    "nation_id": "northern-arapaho-tribe-of-the-wind-river-reservation-wyoming"
+   },
+   {
+    "name": "Eastern Shoshone Golden Pathways, Shoshone Tribe of Wind River Reservation",
+    "state": "WY",
+    "nation_id": "eastern-shoshone-tribe-of-the-wind-river-reservation-wyoming"
+   }
+  ]
+ },
+ "tanf": {
+  "title": "Help for Families: TANF program contacts (Tribal TANF programs)",
+  "publisher": "Administration for Children and Families, Office of Family Assistance",
+  "source": "https://acf.gov/ofa/map/about/help-families",
+  "page_date": null,
+  "checked": "2026-12-06",
+  "programs": [
+   {
+    "name": "Association of Village Council Presidents",
+    "states": [
+     "AK"
+    ],
+    "organization": true
+   },
+   {
+    "name": "Bristol Bay Native Association",
+    "states": [
+     "AK"
+    ],
+    "organization": true
+   },
+   {
+    "name": "Central Council Tlingit & Haida Indian Tribes of Alaska",
+    "states": [
+     "AK"
+    ],
+    "nation_id": "central-council-of-the-tlingit-and-haida-indian-tribes"
+   },
+   {
+    "name": "Cook Inlet Tribal Council, Inc.",
+    "states": [
+     "AK"
+    ],
+    "organization": true
+   },
+   {
+    "name": "Kodiak Area Native Association",
+    "states": [
+     "AK"
+    ],
+    "organization": true
+   },
+   {
+    "name": "Maniilaq Association",
+    "states": [
+     "AK"
+    ],
+    "organization": true
+   },
+   {
+    "name": "Tanana Chiefs Conference",
+    "states": [
+     "AK"
+    ],
+    "organization": true
+   },
+   {
+    "name": "Hopi Tribe",
+    "states": [
+     "AZ"
+    ],
+    "nation_id": "hopi-tribe-of-arizona"
+   },
+   {
+    "name": "Navajo Nation",
+    "states": [
+     "AZ"
+    ],
+    "nation_id": "navajo-nation-arizona-new-mexico-and-utah"
+   },
+   {
+    "name": "Pascua Yaqui Tribe",
+    "states": [
+     "AZ"
+    ],
+    "nation_id": "pascua-yaqui-tribe-of-arizona"
+   },
+   {
+    "name": "Salt River Pima-Maricopa Indian Community",
+    "states": [
+     "AZ"
+    ],
+    "nation_id": "salt-river-pima-maricopa-indian-community-of-the-salt-river-reservation-arizona"
+   },
+   {
+    "name": "San Carlos Apache Tribe",
+    "states": [
+     "AZ"
+    ],
+    "nation_id": "san-carlos-apache-tribe-of-the-san-carlos-reservation-arizona"
+   },
+   {
+    "name": "White Mountain Apache Tribe",
+    "states": [
+     "AZ"
+    ],
+    "nation_id": "white-mountain-apache-tribe-of-the-fort-apache-reservation-arizona"
+   },
+   {
+    "name": "California Tribal TANF Partnership (Robinson Rancheria)",
+    "states": [
+     "CA"
+    ],
+    "nation_id": "robinson-rancheria",
+    "program": "California Tribal TANF Partnership"
+   },
+   {
+    "name": "Federated Indians of Graton Rancheria",
+    "states": [
+     "CA"
+    ],
+    "nation_id": "federated-indians-of-graton-rancheria-california"
+   },
+   {
+    "name": "Hoopa Valley Tribe",
+    "states": [
+     "CA"
+    ],
+    "nation_id": "hoopa-valley-tribe-california"
+   },
+   {
+    "name": "Karuk Tribe",
+    "states": [
+     "CA"
+    ],
+    "nation_id": "karuk-tribe"
+   },
+   {
+    "name": "Morongo Band of Mission Indians",
+    "states": [
+     "CA"
+    ],
+    "nation_id": "morongo-band-of-mission-indians-california"
+   },
+   {
+    "name": "North Fork Rancheria",
+    "states": [
+     "CA"
+    ],
+    "nation_id": "northfork-rancheria-of-mono-indians-of-california"
+   },
+   {
+    "name": "Owens Valley Career Development Center",
+    "states": [
+     "CA"
+    ],
+    "organization": true
+   },
+   {
+    "name": "Pechanga Band of Indians",
+    "states": [
+     "CA"
+    ],
+    "nation_id": "pechanga-band-of-indians"
+   },
+   {
+    "name": "Round Valley Indian Tribes",
+    "states": [
+     "CA"
+    ],
+    "nation_id": "round-valley-indian-tribes-round-valley-reservation-california"
+   },
+   {
+    "name": "Scotts Valley Band of Pomo Indians",
+    "states": [
+     "CA"
+    ],
+    "nation_id": "scotts-valley-band-of-pomo-indians-of-california"
+   },
+   {
+    "name": "Shingle Springs Band of Miwok Indians",
+    "states": [
+     "CA"
+    ],
+    "nation_id": "shingle-springs-band-of-miwok-indians-shingle-springs-rancheria-verona-tract-california"
+   },
+   {
+    "name": "Soboba Band of Luiseño Indians",
+    "states": [
+     "CA"
+    ],
+    "nation_id": "soboba-band-of-luiseno-indians-california"
+   },
+   {
+    "name": "Southern California Tribal Chairmen's Association",
+    "states": [
+     "CA"
+    ],
+    "organization": true
+   },
+   {
+    "name": "Tolowa Dee Ni' Nation",
+    "states": [
+     "CA"
+    ],
+    "nation_id": "tolowa-dee-ni-nation"
+   },
+   {
+    "name": "Torres Martinez Desert Cahuilla Indians",
+    "states": [
+     "CA"
+    ],
+    "nation_id": "torres-martinez-desert-cahuilla-indians-california"
+   },
+   {
+    "name": "Tuolumne Band of Me-Wuk Indians",
+    "states": [
+     "CA"
+    ],
+    "nation_id": "tuolumne-band-of-me-wuk-indians-of-the-tuolumne-rancheria-of-california"
+   },
+   {
+    "name": "Washoe Tribe of Nevada & California",
+    "states": [
+     "CA",
+     "NV"
+    ],
+    "nation_id": "washoe-tribe-of-nevada-and-california-carson-colony-dresslerville-colony-woodfords-community-stewart-community-and-washoe-ranches"
+   },
+   {
+    "name": "Yurok Tribe",
+    "states": [
+     "CA"
+    ],
+    "nation_id": "yurok-tribe-of-the-yurok-reservation-california"
+   },
+   {
+    "name": "Coeur d'Alene Tribe",
+    "states": [
+     "ID"
+    ],
+    "nation_id": "coeur-dalene-tribe"
+   },
+   {
+    "name": "Nez Perce Tribe",
+    "states": [
+     "ID"
+    ],
+    "nation_id": "nez-perce-tribe"
+   },
+   {
+    "name": "Shoshone-Bannock Tribes of the Fort Hall Reservation",
+    "states": [
+     "ID"
+    ],
+    "nation_id": "shoshone-bannock-tribes-of-the-fort-hall-reservation"
+   },
+   {
+    "name": "Prairie Band Potawatomi Nation",
+    "states": [
+     "KS"
+    ],
+    "nation_id": "prairie-band-potawatomi-nation"
+   },
+   {
+    "name": "Mille Lacs Band of Ojibwe",
+    "states": [
+     "MN"
+    ],
+    "nation_id": "minnesota-chippewa-tribe-minnesota-mille-lacs-band"
+   },
+   {
+    "name": "Red Lake Band of Chippewa Indians",
+    "states": [
+     "MN"
+    ],
+    "nation_id": "red-lake-band-of-chippewa-indians-minnesota"
+   },
+   {
+    "name": "Blackfeet Nation",
+    "states": [
+     "MT"
+    ],
+    "nation_id": "blackfeet-tribe-of-the-blackfeet-indian-reservation-of-montana"
+   },
+   {
+    "name": "Chippewa-Cree Tribe",
+    "states": [
+     "MT"
+    ],
+    "nation_id": "chippewa-cree-indians-of-the-rocky-boys-reservation-montana"
+   },
+   {
+    "name": "Confederated Salish and Kootenai Tribes of the Flathead Reservation",
+    "states": [
+     "MT"
+    ],
+    "nation_id": "confederated-salish-and-kootenai-tribes-of-the-flathead-reservation"
+   },
+   {
+    "name": "Fort Belknap Indian Community",
+    "states": [
+     "MT"
+    ],
+    "nation_id": "fort-belknap-indian-community-of-the-fort-belknap-reservation-of-montana"
+   },
+   {
+    "name": "Omaha Tribe of Nebraska",
+    "states": [
+     "NE"
+    ],
+    "nation_id": "omaha-tribe-of-nebraska"
+   },
+   {
+    "name": "Santee Sioux Nation",
+    "states": [
+     "NE"
+    ],
+    "nation_id": "santee-sioux-nation-nebraska"
+   },
+   {
+    "name": "Winnebago Tribe of Nebraska",
+    "states": [
+     "NE"
+    ],
+    "nation_id": "winnebago-tribe-of-nebraska"
+   },
+   {
+    "name": "Pueblo of Zuni",
+    "states": [
+     "NM"
+    ],
+    "nation_id": "zuni-tribe-of-the-zuni-reservation-new-mexico"
+   },
+   {
+    "name": "Santo Domingo Pueblo",
+    "states": [
+     "NM"
+    ],
+    "nation_id": "santo-domingo-pueblo"
+   },
+   {
+    "name": "Eastern Band of Cherokee Indians",
+    "states": [
+     "NC"
+    ],
+    "nation_id": "eastern-band-of-cherokee-indians"
+   },
+   {
+    "name": "Cherokee Nation",
+    "states": [
+     "OK"
+    ],
+    "nation_id": "cherokee-nation"
+   },
+   {
+    "name": "Muscogee (Creek) Nation",
+    "states": [
+     "OK"
+    ],
+    "nation_id": "the-muscogee-creek-nation"
+   },
+   {
+    "name": "Osage Nation",
+    "states": [
+     "OK"
+    ],
+    "nation_id": "the-osage-nation"
+   },
+   {
+    "name": "Confederated Tribes of the Siletz Indians",
+    "states": [
+     "OR"
+    ],
+    "nation_id": "confederated-tribes-of-siletz-indians-of-oregon"
+   },
+   {
+    "name": "Klamath Tribes",
+    "states": [
+     "OR"
+    ],
+    "nation_id": "klamath-tribes"
+   },
+   {
+    "name": "Sisseton - Wahpeton Oyate of the Lake Traverse Reservation",
+    "states": [
+     "SD"
+    ],
+    "nation_id": "sisseton-wahpeton-oyate-of-the-lake-traverse-reservation-south-dakota"
+   },
+   {
+    "name": "Confederated Tribes of the Colville Reservation",
+    "states": [
+     "WA"
+    ],
+    "nation_id": "confederated-tribes-of-the-colville-reservation"
+   },
+   {
+    "name": "Lower Elwha Klallam Tribe",
+    "states": [
+     "WA"
+    ],
+    "nation_id": "lower-elwha-tribal-community"
+   },
+   {
+    "name": "Lummi Nation",
+    "states": [
+     "WA"
+    ],
+    "nation_id": "lummi-tribe-of-the-lummi-reservation"
+   },
+   {
+    "name": "Nooksack Indian Tribe",
+    "states": [
+     "WA"
+    ],
+    "nation_id": "nooksack-indian-tribe"
+   },
+   {
+    "name": "Port Gamble S'Klallam Tribe",
+    "states": [
+     "WA"
+    ],
+    "nation_id": "port-gamble-sklallam-tribe"
+   },
+   {
+    "name": "Quileute Tribe",
+    "states": [
+     "WA"
+    ],
+    "nation_id": "quileute-tribe-of-the-quileute-reservation"
+   },
+   {
+    "name": "Quinault Indian Nation",
+    "states": [
+     "WA"
+    ],
+    "nation_id": "quinault-indian-nation"
+   },
+   {
+    "name": "South Puget Inter-Tribal Planning Agency",
+    "states": [
+     "WA"
+    ],
+    "organization": true
+   },
+   {
+    "name": "Spokane Tribe of Indians",
+    "states": [
+     "WA"
+    ],
+    "nation_id": "spokane-tribe-of-the-spokane-reservation"
+   },
+   {
+    "name": "Tulalip Tribes",
+    "states": [
+     "WA"
+    ],
+    "nation_id": "tulalip-tribes-of-washington"
+   },
+   {
+    "name": "Upper Skagit Indian Tribe",
+    "states": [
+     "WA"
+    ],
+    "nation_id": "upper-skagit-indian-tribe"
+   },
+   {
+    "name": "Bad River Band of Lake Superior Tribe of Chippewa Indians",
+    "states": [
+     "WI"
+    ],
+    "nation_id": "bad-river-band-of-the-lake-superior-tribe-of-chippewa-indians-of-the-bad-river-reservation-wisconsin"
+   },
+   {
+    "name": "Forest County Potawatomi",
+    "states": [
+     "WI"
+    ],
+    "nation_id": "forest-county-potawatomi-community-wisconsin"
+   },
+   {
+    "name": "Lac Courte Oreilles Band of Lake Superior Chippewa Indians",
+    "states": [
+     "WI"
+    ],
+    "nation_id": "lac-courte-oreilles-band-of-lake-superior-chippewa-indians-of-wisconsin"
+   },
+   {
+    "name": "Lac du Flambeau Band of Lake Superior Chippewa Indians",
+    "states": [
+     "WI"
+    ],
+    "nation_id": "lac-du-flambeau-band-of-lake-superior-chippewa-indians-of-the-lac-du-flambeau-reservation-of-wisconsin"
+   },
+   {
+    "name": "Menominee Indian Tribe of Wisconsin",
+    "states": [
+     "WI"
+    ],
+    "nation_id": "menominee-indian-tribe-of-wisconsin"
+   },
+   {
+    "name": "Oneida Nation of Wisconsin",
+    "states": [
+     "WI"
+    ],
+    "nation_id": "oneida-nation"
+   },
+   {
+    "name": "Red Cliff Band of Lake Superior Chippewa Indians",
+    "states": [
+     "WI"
+    ],
+    "nation_id": "red-cliff-band-of-lake-superior-chippewa-indians-of-wisconsin"
+   },
+   {
+    "name": "Sokaogon Chippewa Community of the Mole Lake Band of Chippewa",
+    "states": [
+     "WI"
+    ],
+    "nation_id": "sokaogon-chippewa-community-wisconsin"
+   },
+   {
+    "name": "Stockbridge Munsee Community Band of Mohican Indians",
+    "states": [
+     "WI"
+    ],
+    "nation_id": "stockbridge-munsee-community-wisconsin"
+   },
+   {
+    "name": "Eastern Shoshone Tribe",
+    "states": [
+     "WY"
+    ],
+    "nation_id": "eastern-shoshone-tribe-of-the-wind-river-reservation-wyoming"
+   },
+   {
+    "name": "Northern Arapaho Tribe",
+    "states": [
+     "WY"
+    ],
+    "nation_id": "northern-arapaho-tribe-of-the-wind-river-reservation-wyoming"
+   }
+  ]
+ }
+}

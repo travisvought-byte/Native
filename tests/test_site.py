@@ -430,6 +430,31 @@ find = pages['find-your-nation.html'].text
 if '1076-0153' not in find or 'href="guides/native-veterans.html#t2"' not in find:
     fail('find-your-nation.html: the CDIB section needs the BIA form and the VA copay link')
 
+# 10. Tribal LIHEAP and Tribal TANF: every program the agency lists is in its guide under its state, every matched Nation
+# carries the mark on its state page and in the directory, and nothing from the agency's staff contacts is copied.
+raw_programs = (ROOT / 'data/tribal-programs.json').read_text(encoding='utf-8')
+for banned in ('"phone"', '"email"', '"fax"', '"contact"', 'Ms. ', 'Mr. '):
+    if banned in raw_programs:
+        fail(f'data/tribal-programs.json contains {banned}; staff names and contacts must stay out')
+for kind, guide, pre, label, entries in (
+        ('liheap', 'guides/tribal-liheap.html', 'lh', 'Runs Tribal LIHEAP', [(g['state'], g) for g in build.LIHEAP['grantees']]),
+        ('tanf', 'guides/tribal-tanf.html', 'tf', 'Runs Tribal TANF', [(c, p) for p in build.TANF['programs'] for c in p['states']])):
+    text = pages[guide].text
+    if build.E(build.PROGRAMS[kind]['source']) not in text or f'checked {build.nice_date(build.PROGRAMS[kind]["checked"])}' not in text:
+        fail(f'{guide}: the list by state needs its source and check date')
+    for code, e in entries:
+        start = text.find(f'id="{pre}-{build.STATE_SLUG[code]}"')
+        end = text.find('</ul>', start)
+        if start < 0 or build.E(e['name']) not in text[start:end]:
+            fail(f'{guide}: {e["name"]} is missing under {build.STATE_NAME[code]}')
+    for nid in (build.LIHEAP_BY_NATION if kind == 'liheap' else build.TANF_BY_NATION):
+        code = build.NATION[nid]['state'] if nid in build.NATION else nid.split('-')[1].upper()
+        for path in (f'states/{build.STATE_SLUG[code]}.html', 'nations.html'):
+            page_text = pages[path].text
+            start = page_text.find(f'id="n-{nid}"')
+            if start < 0 or label not in page_text[start:page_text.find('</li>', start)]:
+                fail(f'{path}: {nid} should be marked "{label}"')
+
 if problems:
     print(f'{len(problems)} problem(s):')
     for message in problems:

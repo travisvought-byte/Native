@@ -64,6 +64,25 @@ STATES = [
 ]
 STATE_NAME = dict(STATES)
 STATE_SLUG = {code: name.lower().replace(' ', '-') for code, name in STATES}
+
+
+def state_nation_id(code, name):
+    """The id of a Nation recognized by a state (from data/state-nations.json), as its list item carries it."""
+    return f'st-{code.lower()}-' + re.sub(r'[^a-z0-9]+', '-', name.lower()).strip('-')
+
+
+# Which Nations run their own LIHEAP (energy bill help) and Tribal TANF (cash help for families), from the
+# Administration for Children and Families' own lists. Matched to Nations only where the name plainly fits one.
+PROGRAMS = load('data/tribal-programs.json')
+LIHEAP = PROGRAMS['liheap']
+TANF = PROGRAMS['tanf']
+LIHEAP_BY_NATION = {}
+for _g in LIHEAP['grantees']:
+    if _g.get('nation_id'):
+        LIHEAP_BY_NATION[_g['nation_id']] = _g
+    elif _g.get('state_recognized'):
+        LIHEAP_BY_NATION[state_nation_id(_g['state'], _g['state_recognized'])] = _g
+TANF_BY_NATION = {_p['nation_id']: _p for _p in TANF['programs'] if _p.get('nation_id')}
 MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September',
           'October', 'November', 'December']
 
@@ -226,6 +245,21 @@ def check_data():
         for field in ('irs_checked', 'confirmed'):
             if not re.match(r'^\d{4}-\d{2}-\d{2}$', f.get(field) or ''):
                 problems.append(f'featured-nonprofits.json {who}: {field} must be a date like 2026-11-29')
+    for g in LIHEAP['grantees']:
+        if g.get('state') not in STATE_NAME:
+            problems.append(f'tribal-programs.json: {g["name"]} has unknown state {g.get("state")}')
+        if g.get('nation_id') and g['nation_id'] not in NATION:
+            problems.append(f'tribal-programs.json: no Nation with id {g["nation_id"]}')
+        if g.get('state_recognized') and not any(n['name'] == g['state_recognized'] for n in STATE_NATIONS.get(g['state'], {}).get('nations', [])):
+            problems.append(f'tribal-programs.json: {g["state_recognized"]} is not on the state list for {g["state"]}')
+    for t in TANF['programs']:
+        if not t.get('states') or any(c not in STATE_NAME for c in t['states']):
+            problems.append(f'tribal-programs.json: {t["name"]} has an unknown state')
+        if t.get('nation_id') and t['nation_id'] not in NATION:
+            problems.append(f'tribal-programs.json: no Nation with id {t["nation_id"]}')
+    for kind in (LIHEAP, TANF):
+        if not kind['source'].startswith('https://acf.gov/') or not re.match(r'^\d{4}-\d{2}-\d{2}$', kind.get('checked', '')):
+            problems.append(f'tribal-programs.json: {kind["title"]} needs its ACF page and a check date')
     problems += check_communities()
     if problems:
         sys.exit('Data problems:\n  ' + '\n  '.join(problems))
@@ -324,7 +358,9 @@ def nation_item(n, show_state=False, up=''):
         contact.append(f'<a href="{E(n["url"])}">Website</a>')
     if n['id'] in COMMUNITY_BY_NATION:
         contact.append(f'<a href="{up}communities/{COMMUNITY_BY_NATION[n["id"]]["slug"]}.html">Community page</a>')
+    progs = program_marks(n['id'], up)
     key = ' '.join(x for x in [n['name'], n.get('also') or '', n.get('city') or '', STATE_NAME[n['state']]]).lower()
+    key += ''.join(f' {w}' for w, by in (('liheap', LIHEAP_BY_NATION), ('tanf', TANF_BY_NATION)) if n['id'] in by)
     out = f'<li id="n-{n["id"]}" data-k="{E(key)}"><span class="nm">{E(n["name"])}</span>'
     if n.get('also'):
         out += f' <span class="aka">(also listed as {E(n["also"])})</span>'
@@ -332,7 +368,23 @@ def nation_item(n, show_state=False, up=''):
         out += f' <span class="where">{E(where)}</span>'
     if contact:
         out += ' <span class="contact">' + ' · '.join(contact) + '</span>'
-    return out + '</li>'
+    return out + progs + '</li>'
+
+
+def program_marks(nid, up=''):
+    """One line each when the Administration for Children and Families lists this Nation for Tribal LIHEAP or Tribal TANF,
+    linking to that program's guide at the Nation's state in its list."""
+    out = ''
+    g = LIHEAP_BY_NATION.get(nid)
+    if g:
+        out += (f'<span class="progs">{icon("housing", up)}<span><a href="{up}guides/tribal-liheap.html#lh-{STATE_SLUG[g["state"]]}">Runs Tribal LIHEAP</a>: '
+                'help with heating and cooling bills</span></span>')
+    t = TANF_BY_NATION.get(nid)
+    if t:
+        name = f'Tribal TANF ({E(t["program"])})' if t.get('program') else 'Tribal TANF'
+        out += (f'<span class="progs">{icon("family", up)}<span><a href="{up}guides/tribal-tanf.html#tf-{STATE_SLUG[NATION[nid]["state"] if NATION[nid]["state"] in t["states"] else t["states"][0]]}">Runs {name}</a>: '
+                'cash help for families</span></span>')
+    return out
 
 
 def map_svg(up=''):
@@ -680,13 +732,26 @@ def national_links(up, code=None):
     return out + '</ul>'
 
 
-def state_nation_item(code, n):
+def program_note(code, up='../'):
+    """A sentence for a state's Nations section pointing to that state's place in the Tribal LIHEAP and Tribal TANF lists."""
+    name, slug = STATE_NAME[code], STATE_SLUG[code]
+    links = []
+    if any(g['state'] == code for g in LIHEAP['grantees']):
+        links.append(f'<a href="{up}guides/tribal-liheap.html#lh-{slug}">Tribal LIHEAP in {E(name)}</a>')
+    if any(code in t['states'] for t in TANF['programs']):
+        links.append(f'<a href="{up}guides/tribal-tanf.html#tf-{slug}">Tribal TANF in {E(name)}</a>')
+    if not links:
+        return ''
+    return (f' "Runs Tribal LIHEAP" and "Runs Tribal TANF" are from the Administration for Children and Families\' own lists, checked {nice_date(LIHEAP["checked"])}. '
+            f'Every program on those lists for {E(name)}, tribal organizations included: ' + ' · '.join(links) + '.')
+
+
+def state_nation_item(code, n, up=''):
     """A Nation recognized by a state and not on the federal list, shown as that state's own page names it."""
-    slug = re.sub(r'[^a-z0-9]+', '-', n['name'].lower()).strip('-')
-    item = {'id': f'st-{code.lower()}-{slug}', 'name': n['name'], 'city': n.get('city'), 'state': code, 'url': n.get('url')}
+    item = {'id': state_nation_id(code, n['name']), 'name': n['name'], 'city': n.get('city'), 'state': code, 'url': n.get('url')}
     if n.get('phone'):
         item['phone'] = {'display': n['phone'], 'tel': tel(n['phone'])}
-    return nation_item(item)
+    return nation_item(item, up=up)
 
 
 def state_nations_section(code, level=2, linked=False):
@@ -699,7 +764,7 @@ def state_nations_section(code, level=2, linked=False):
     # list's title and does not repeat the federal section for the same state.
     named = f'hsr-{code} sr-h' if linked else f'hsr-{code}'
     return (f'<section class="st" id="sr-{STATE_SLUG[code]}" aria-labelledby="{named}"><h{level} id="hsr-{code}">{head}</h{level}>'
-            '<ul class="nations">' + ''.join(state_nation_item(code, n) for n in entry['nations']) + '</ul>'
+            '<ul class="nations">' + ''.join(state_nation_item(code, n, '' if linked else '../') for n in entry['nations']) + '</ul>'
             f'<p class="meta">Recognized by the state and not on the federal list. From the <a href="{E(entry["source"])}">{E(entry["authority"])}</a>, checked {nice_date(entry["checked"])}. '
             'Names are shown as the state lists them. Programs that require enrollment in a federally recognized tribe may not accept these memberships; each listing on this site says who can use it.</p></section>')
 
@@ -1134,7 +1199,8 @@ def build_states():
             sections['nations'] = (f'<section aria-labelledby="nations-h"><h2 id="nations-h">Nations with their government in {E(name)}</h2>'
                                    '<ul class="nations">' + ''.join(nation_item(n, up=up) for n in nations) + '</ul>'
                                    f'<p class="meta">From the <a href="{E(NATIONS_FILE["source_page"])}">Bureau of Indian Affairs Tribal Leaders Directory</a>, retrieved {nice_date(NATIONS_FILE["retrieved"])}. '
-                                   'Names are shown as the Bureau lists them. Nations: tell us if you want a listing changed.</p></section>')
+                                   'Names are shown as the Bureau lists them. Nations: tell us if you want a listing changed.'
+                                   f'{program_note(code)}</p></section>')
         sections['state'] = state_nations_section(code)
         sections['clinics'] = clinics_section(code)
         sections['lands'] = lands_section(code)
@@ -1186,6 +1252,7 @@ def build_nations():
 <p class="search"><label for="q">Search by name, town or state</label> <input id="q" type="search" autocomplete="off" data-nation-search> <span id="q-count" role="status"></span></p>
 <p>This list is built from the <a href="{E(NATIONS_FILE['source_page'])}">Bureau of Indian Affairs Tribal Leaders Directory</a>, retrieved {nice_date(NATIONS_FILE['retrieved'])}. The Bureau counts 575 federally recognized tribes as of January 30, 2026, and lists some bands and communities separately. It says the directory is not the official list (that is the notice it publishes in the Federal Register) and may contain errors. A Nation is listed under the state where its government office is; its homelands and citizens may reach far beyond that state.</p>
 <p>Names appear as the Bureau lists them. Nations recognized by a state and not on the federal list are in <a href="#state-recognized">their own section below</a>, added one state at a time from the official list of each state. Nations with neither kind of recognition are not listed yet; write to us to be added. If you speak for a Nation and want its listing changed, write to <a href="mailto:{E(SITE['email'])}">{E(SITE['email'])}</a>.</p>
+<p>A Nation marked "Runs Tribal LIHEAP" (help with heating and cooling bills) or "Runs Tribal TANF" (cash help for families) is on the Administration for Children and Families' own list for that program, checked {nice_date(LIHEAP['checked'])}. Search for LIHEAP or TANF to see them all. The guides to <a href="guides/tribal-liheap.html#t-list">Tribal LIHEAP</a> and <a href="guides/tribal-tanf.html#t-list">Tribal TANF</a> list every program by state, tribal organizations included.</p>
 {nations_tile_map()}
 <nav class="chips" aria-label="States with Nations listed"><ul>{chips}</ul></nav>
 {sections}
@@ -1543,15 +1610,17 @@ TOPICS = [
 <p>States, federally recognized Tribes and Tribal organizations (including Alaska Native villages) and territories can each apply for their own LIHEAP award, and then give the help to households. The federal agency does not pay households directly, so you apply where you live, not to Washington.</p>
 <p>Each program sets its own income limit, inside federal bounds: no more than the greater of 150 percent of the federal poverty guidelines or 60 percent of the state median income, and no less than 110 percent of the poverty guidelines. That is why the rules at your Nation's program can differ from the state's.</p></section>
 <section aria-labelledby="t3"><h2 id="t3">How to ask for help</h2>
-{steps([('phone', 'Call your Nation\'s social services office.', f'Ask whether the Nation runs LIHEAP. Our <a href="{U}nations.html">Nations directory</a> has a phone number for every Nation\'s government office.'),
+{steps([('phone', 'Look for your Nation in the list below, then call.', f'The <a href="#t-list">list by state</a> shows who runs Tribal LIHEAP. Call your Nation\'s social services office to apply, or to ask if your Nation is not on the list. Our <a href="{U}nations.html">Nations directory</a> has a phone number for every Nation\'s government office.'),
         ('search', 'If your Nation does not run it, or you live far from home,', f'call the National Energy Assistance Referral line at {call("1-866-674-6327")}, weekdays 9 a.m. to 7 p.m. Eastern time. It points you to the LIHEAP office for where you live.'),
         ('papers', 'Have your bill ready.', 'Bring your latest energy bill and any shutoff notice, and say so if the shutoff date is close: crisis help is part of the program.'),
         ('check', 'Ask about the rest.', 'Ask whether the program also offers weatherization or small energy-related repairs, which LIHEAP can pay for.')])}
 <p class="meta">The step to have your bill ready is a general reminder written for this site. Each program sets its own rules.</p></section>
 <section aria-labelledby="t4"><h2 id="t4">More help with bills</h2>
 <p>For food, phone and other bills, see <a href="{U}help.html#money">Food, money and bills</a>. If your home needs bigger repairs, the <a href="{U}help.html#r-bia-housing-improvement">BIA Housing Improvement Program</a> and <a href="{U}help.html#r-tribal-housing">tribal housing programs</a> are on the help page.</p></section>''',
+     'roster': 'liheap',
      'sources': [('Administration for Children and Families: Low Income Home Energy Assistance Program (LIHEAP)', 'https://acf.gov/ocs/programs/liheap'),
-                 ('Administration for Children and Families: LIHEAP fact sheet', 'https://acf.gov/ocs/fact-sheet/liheap-fact-sheet')]},
+                 ('Administration for Children and Families: LIHEAP fact sheet', 'https://acf.gov/ocs/fact-sheet/liheap-fact-sheet'),
+                 ('Office of Community Services: LIHEAP Map Tribal Contact Listing', LIHEAP['source'])]},
 
     {'slug': 'tribal-tanf', 'icon': 'family', 'needs': ['money', 'family'],
      'short': 'Cash help for families (Tribal TANF)',
@@ -1571,13 +1640,15 @@ TOPICS = [
 </ul>
 <p>Every Tribal TANF program must set time limits, but federal rules leave some months out of the count: a month when an adult lived in Indian country or an Alaska Native village where at least half of the adults were not employed, and a month of help for a family with no adult head of household. A Nation can also choose to exempt families from the time limit for hardship, or where someone in the family has been battered or subjected to extreme cruelty.</p></section>
 <section aria-labelledby="t3"><h2 id="t3">How to ask</h2>
-{steps([('phone', 'Call your Nation\'s social services office.', f'Ask whether your Nation runs Tribal TANF, alone or with other Nations. The <a href="{U}nations.html">Nations directory</a> has each government office\'s number.'),
+{steps([('phone', 'Look for your Nation in the list below, then call.', f'The <a href="#t-list">list by state</a> shows the Tribal TANF programs. Call your Nation\'s social services office and ask whether it runs Tribal TANF, alone or with other Nations. The <a href="{U}nations.html">Nations directory</a> has each government office\'s number.'),
         ('notes', 'Ask who it serves.', 'Ask whether it serves only enrolled members or all Indian families in its area, and which area that is. Some programs serve all Indian families living in their area, so a program run by another Nation may serve you.'),
         ('clock', 'Ask about its rules.', 'Ask about time limits, the work activities it asks for, and whether months you lived in Indian country count.'),
         ('apply', 'If no Tribal TANF program serves you,', 'ask your state\'s TANF office.')])}
 <p>More help with money and food is on the help page: <a href="{U}help.html#r-bia-financial-assistance">BIA financial assistance and social services</a>, and for <a href="{U}help.html#r-snap">SNAP</a> or the <a href="{U}help.html#r-fdpir">Food Distribution Program on Indian Reservations</a>.</p></section>''',
+     'roster': 'tanf',
      'sources': [('Office of Family Assistance: Tribal TANF', 'https://acf.gov/ofa/programs/tribal/tribal-tanf'),
-                 ('Office of Family Assistance: Q and A, Tribal TANF', 'https://www.acf.hhs.gov/ofa/faq/q-tribal-tanf')]},
+                 ('Office of Family Assistance: Q and A, Tribal TANF', 'https://www.acf.hhs.gov/ofa/faq/q-tribal-tanf'),
+                 ('Office of Family Assistance: Help for Families, TANF program contacts', TANF['source'])]},
 
     {'slug': 'native-business', 'icon': 'work', 'needs': ['work'],
      'short': 'Starting or growing a Native-owned business',
@@ -1759,15 +1830,76 @@ def guide_routes():
             f'<ul class="natlinks">{lst}</ul></section>')
 
 
+def roster_item(e, code, kind):
+    """One program in a guide's list by state: the name as the agency lists it, linked to the Nation's office when it is matched."""
+    nid = e.get('nation_id') or (state_nation_id(code, e['state_recognized']) if e.get('state_recognized') else None)
+    name = E(e['name'])
+    notes = []
+    if e.get('nation_id'):
+        n = NATION[nid]
+        name = f'<a href="{U}states/{STATE_SLUG[n["state"]]}.html#n-{nid}">{name}</a>'
+        if re.sub(r'[^a-z]', '', n['name'].lower()) != re.sub(r'[^a-z]', '', e['name'].lower()):
+            notes.append(f'In our directory: {E(n["name"])}' + (f', {E(STATE_NAME[n["state"]])}' if n['state'] != code else ''))
+    elif e.get('state_recognized'):
+        name = f'<a href="{U}states/{STATE_SLUG[code]}.html#n-{nid}">{name}</a>'
+        notes.append(f'Recognized by the state of {E(STATE_NAME[code])}')
+    elif e.get('organization'):
+        notes.append('A tribal organization, not a single Nation: ask which Nations and places it serves')
+    if kind == 'tanf' and len(e['states']) > 1:
+        notes.append('Listed under ' + and_list([E(STATE_NAME[c]) for c in e['states']]))
+    return f'<li><span class="nm">{name}</span>' + ''.join(f'<span class="where">{x}</span>' for x in notes) + '</li>'
+
+
+def roster_section(kind):
+    """A guide's list by state of every Tribal LIHEAP or Tribal TANF program the Administration for Children and Families lists."""
+    if not kind:
+        return ''
+    data = PROGRAMS[kind]
+    if kind == 'liheap':
+        rows = [(g['state'], g) for g in data['grantees']]
+        pre, what = 'lh', 'Tribal LIHEAP'
+    else:
+        rows = [(c, p) for p in data['programs'] for c in p['states']]
+        pre, what = 'tf', 'Tribal TANF'
+    by_state = defaultdict(list)
+    for code, e in rows:
+        by_state[code].append(e)
+    codes = [c for c, _ in STATES if c in by_state]
+    entries = data['grantees'] if kind == 'liheap' else data['programs']
+    nations = sum(1 for e in entries if e.get('nation_id') or e.get('state_recognized'))
+    orgs = sum(1 for e in entries if e.get('organization'))
+    chips = ''.join(f'<li><a href="#{pre}-{STATE_SLUG[c]}">{E(STATE_NAME[c])}</a></li>' for c in codes)
+    lists = ''.join(f'<h3 id="{pre}-{STATE_SLUG[c]}"><a href="{U}states/{STATE_SLUG[c]}.html">{E(STATE_NAME[c])}</a> <span class="count">{len(by_state[c])} program{"s" if len(by_state[c]) != 1 else ""}</span></h3>'
+                    '<ul class="nations cols">' + ''.join(roster_item(e, c, kind) for e in by_state[c]) + '</ul>' for c in codes)
+    if kind == 'liheap':
+        intro = (f'<p>The Office of Community Services lists {len(entries)} Tribal LIHEAP programs in {len(codes)} states: {nations} run by a Nation, '
+                 f'{orgs} by a tribal organization' + (f' and {len(entries) - nations - orgs} we could not match to a Nation in our directory' if len(entries) > nations + orgs else '') + '. Find your state below. '
+                 'A Nation\'s name links to its government office in our directory, with its phone number.</p>')
+    else:
+        multi = [p for p in entries if len(p['states']) > 1]
+        intro = (f'<p>The Office of Family Assistance lists {len(entries)} Tribal TANF programs in {len(codes)} states'
+                 + (f' ({and_list([E(p["name"]) for p in multi])} is listed under two states)' if multi else '') + f': {nations} run by a Nation, '
+                 f'{orgs} by a tribal organization. One program can serve several Nations, and the list does not say which; ask the program. '
+                 'Find your state below. A Nation\'s name links to its government office in our directory, with its phone number.</p>')
+    return (f'<section aria-labelledby="t-list"><h2 id="t-list">Who runs {what}, by state</h2>{intro}'
+            f'<p>If your Nation or your state is not here, call your Nation\'s office anyway and ask, or use the steps above.</p>'
+            f'<nav class="chips" aria-label="States on the {what} list"><ul>{chips}</ul></nav>{lists}'
+            f'<p class="meta">Names are shown as the agency lists them. From the {E(data["publisher"])}: <a href="{E(data["source"])}">{E(data["title"])}</a>, '
+            f'checked {nice_date(data["checked"])}; the page shows no date of its own. Staff names and contact details on that page are left off here. '
+            f'If you run one of these programs and something is wrong, <a href="mailto:{E(SITE["email"])}">tell us</a>.</p></section>')
+
+
 def build_topics():
     for t in TOPICS:
         sources = ''.join(f'<li><a href="{E(u)}">{E(label)}</a></li>' for label, u in t['sources'])
         others = ' · '.join(f'<a href="{U}{href}">{E(short)}</a>' for href, _, short, _, _ in topic_list() if href != f'guides/{t["slug"]}.html')
         body = (f'<p class="crumb"><a href="index.html">Step-by-step guides</a></p>'
                 f'<p class="kicker">{icon(t["icon"], U)}Guide</p><h1>{E(t["h1"])}</h1><p class="lede">{t["lede"]}</p>'
-                f'<div class="guide">{t["body"]}</div>{guide_routes()}'
+                f'<div class="guide">{t["body"]}{roster_section(t.get("roster"))}</div>{guide_routes()}'
                 f'<section aria-labelledby="src-h"><h2 id="src-h">Sources</h2><ul>{sources}</ul>'
-                f'<p class="meta">Every fact on this page is from these official pages, checked {nice_date(TOPICS_CHECKED)}. Programs change; the agency\'s own page has the final word. '
+                f'<p class="meta">Every fact on this page is from these official pages, checked {nice_date(TOPICS_CHECKED)}'
+                + (f'; the list by state was checked {nice_date(PROGRAMS[t["roster"]]["checked"])}' if t.get('roster') else '') +
+                '. Programs change; the agency\'s own page has the final word. '
                 f'<a href="mailto:{E(SITE["email"])}">Tell us</a> if something here is out of date.</p></section>'
                 f'<p>Other guides: {others}</p>')
         page(f'guides/{t["slug"]}.html', f'{t["title"]} | {SITE["name"]}', t['description'], body)
@@ -1854,8 +1986,10 @@ def finder_data():
     for n in NATIONS:
         if n.get('lat') is None:
             continue
-        add(n['lat'], n['lon'], 'nation', n['name'], ', '.join(x for x in [n.get('city'), STATE_NAME[n['state']]] if x),
-            ['nation'], 'US', n['phone']['display'] if n.get('phone') else None, n['phone']['tel'] if n.get('phone') else None,
+        runs = [label for label, by in (('Runs Tribal LIHEAP', LIHEAP_BY_NATION), ('Runs Tribal TANF', TANF_BY_NATION)) if n['id'] in by]
+        needs = ['nation'] + (['money'] if runs else []) + (['housing'] if n['id'] in LIHEAP_BY_NATION else []) + (['family'] if n['id'] in TANF_BY_NATION else [])
+        add(n['lat'], n['lon'], 'nation', n['name'], ' · '.join([', '.join(x for x in [n.get('city'), STATE_NAME[n['state']]] if x)] + runs),
+            needs, 'US', n['phone']['display'] if n.get('phone') else None, n['phone']['tel'] if n.get('phone') else None,
             n.get('url'), f'states/{STATE_SLUG[n["state"]]}.html#n-{n["id"]}')
     for code, items in CLINICS.items():
         for c in items:
