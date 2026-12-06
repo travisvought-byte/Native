@@ -534,6 +534,9 @@ GUIDES = {
 }
 AOO_RIGHTS = 'https://abuseofoffice.org/rights.html'
 AOO_FAMILY = 'https://abuseofoffice.org/family-court/'
+# Earth Rules' support group finder: a hub (whose #any part lists Wellbriety and Native recovery circles) and one page
+# for each state and D.C. at help-groups/<state slug>.html. State pages link their own; the help page's recovery section links the hub.
+EARTH_GROUPS = 'https://earthrules.org/help-groups'
 # The matching state page on each sister guide, so a state page can send people straight to their own state there.
 # Every target was checked to exist in that guide's repo (November 30, 2026). The veterans guide's Ohio page is its home page.
 VETS_TRIBAL = {
@@ -548,7 +551,7 @@ def vets_state_url(code):
 
 
 def sister_state_notes(code):
-    """Lines for a state page's veterans, family and health help: the same state's page on the guide made for that visitor."""
+    """Lines for a state page's veterans, family, health and recovery help: the same state's page on the guide made for that visitor."""
     name = STATE_NAME[code]
     vets = f'Native veterans in {E(name)}: <a href="{vets_state_url(code)}">Veteran Resource Guide: {E(name)}</a> lists VA and state veterans help there.'
     if code in VETS_TRIBAL:
@@ -558,6 +561,7 @@ def sister_state_notes(code):
         'veterans': vets,
         'family': f'Moms, parents and families in {E(name)}: <a href="https://www.yogamomtalk.com/states/{code.lower()}.html">Yoga Mom Talk: {E(name)}</a> lists WIC, child care and family help by county.',
         'health': f'Living with a disability in {E(name)}, or caring for someone who is: <a href="https://mobilitytalk.org/states/{STATE_SLUG[code]}.html">Mobility Talk: {E(name)}</a> lists disability and mobility programs there.',
+        'recovery': f'Support groups in {E(name)}: <a href="{EARTH_GROUPS}/{STATE_SLUG[code]}.html">Earth Rules: support groups in {E(name)}</a> lists AA, NA, Al-Anon, NAMI, grief groups and more.',
     }
 
 
@@ -637,6 +641,7 @@ GUIDE_NOTES = {
                       f'For an Ohio family court or children services case, <a href="{AOO_FAMILY}">Ohio Family Court Watch (Abuse of Office)</a> keeps a record of how those courts and agencies use their power.'),
     ('US', 'elders'): f'Looking for bingo or a senior center near you? {guide_link("bingo")} lists them. For disability and mobility help, see {guide_link("mob")}.',
     ('US', 'veterans'): f'More help for Native veterans and their families, from VA benefits to discharge upgrades: the {guide_link("vets")}.',
+    ('US', 'recovery'): f'Looking for a support group? <a href="{EARTH_GROUPS}.html#any">Support groups for anyone (Earth Rules)</a> lists Wellbriety and Native recovery circles, along with AA, NA, Al-Anon, grief groups and more.',
     ('OH', 'family'): f'For an Ohio family court or children services case, <a href="{AOO_FAMILY}">Ohio Family Court Watch (Abuse of Office)</a> keeps a record of how those courts and agencies use their power.',
 }
 

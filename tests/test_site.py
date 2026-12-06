@@ -422,6 +422,14 @@ for where in ['help.html', 'index.html'] + [f'states/{build.STATE_SLUG[c]}.html'
     after = {'help.html': 'id="community"', 'index.html': 'class="who-sec"'}.get(where, 'id="nat-h"')
     if at < text.find(after):
         fail(f'{where}: the missing and murdered guide is linked above the everyday help')
+# Earth Rules' support group finder: each state page links its own state's page in the help section, the help page the hub.
+for c, _ in build.STATES:
+    where = f'states/{build.STATE_SLUG[c]}.html'
+    at = pages[where].text.find(f'href="{build.EARTH_GROUPS}/{build.STATE_SLUG[c]}.html"')
+    if at < pages[where].text.find('id="nat-h"'):
+        fail(f'{where}: no link to its support group finder page in "Help that works in every state"')
+if f'href="{build.EARTH_GROUPS}.html#any"' not in pages['help.html'].text:
+    fail('help.html: no link to the support group finder')
 vets = pages['guides/native-veterans.html'].text
 for needed in ('href="mailto:tribal.agreements@va.gov"', 'href="https://guide.vethomeguard.org/va-claims-appeals.html"', 'href="../find-your-nation.html#f4"'):
     if needed not in vets:
