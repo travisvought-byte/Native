@@ -79,3 +79,14 @@
     btn.addEventListener('click', function () { window.print(); });
   });
 })();
+
+// Travis's field comments (assets/field-comments.js): an on/off switch and notes on the pages that have them.
+// It stores nothing, reads nothing and sends nothing; on pages with no comments it does nothing.
+(function () {
+  var me = document.currentScript;
+  if (!me || !me.src) return;
+  var fc = document.createElement('script');
+  fc.defer = true;
+  fc.src = new URL('field-comments.js', me.src).href;
+  document.head.appendChild(fc);
+})();
