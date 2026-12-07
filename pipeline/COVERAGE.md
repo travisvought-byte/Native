@@ -1,18 +1,18 @@
 # Coverage report
 
-As of 2026-12-01 (the newest check date in the data). Regenerate with `python3 scripts/mine.py report`; do not edit by hand.
+As of 2026-12-07 (the newest check date in the data). Regenerate with `python3 scripts/mine.py report`; do not edit by hand.
 
-170 hand-checked listings, 602 federally recognized Nation offices, 48 state-recognized Nations, 1143 clinics and 33 tribal colleges. Listing evidence: 95 from a government page, 59 from the organization's own site, 16 from another site (some are foreign government sites the check cannot tell apart; re-read these first).
+170 hand-checked listings, 602 federally recognized Nation offices, 48 state-recognized Nations, 1144 clinics and 33 tribal colleges. Listing evidence: 95 from a government page, 59 from the organization's own site, 16 from another site (some are foreign government sites the check cannot tell apart; re-read these first).
 
 ## Datasets
 
 | Layer | Retrieved | Due | Refresh |
 | --- | --- | --- | --- |
-| Nation offices (BIA) | 2026-12-01 | 2027-03-01 | `python3 scripts/import_bia.py` |
-| Clinics (IHS) | 2026-12-01 | 2027-03-01 | `python3 scripts/import_clinics.py` |
-| Tribal colleges (BIA) | 2026-12-01 | 2027-03-01 | `python3 scripts/import_colleges.py` |
-| Tribal lands (Census) | 2026-12-01 | 2027-03-01 | `npm run lands && python3 scripts/import_lands.py` |
-| Canada communities (ISC) | 2026-12-01 | 2027-03-01 | `python3 scripts/import_canada.py` |
+| Nation offices (BIA) | 2026-12-07 | 2027-03-07 | `python3 scripts/import_bia.py` |
+| Clinics (IHS) | 2026-12-07 | 2027-03-07 | `python3 scripts/import_clinics.py` |
+| Tribal colleges (BIA) | 2026-12-07 | 2027-03-07 | `python3 scripts/import_colleges.py` |
+| Tribal lands (Census) | 2026-12-07 | 2027-03-07 | `npm run lands && python3 scripts/import_lands.py` |
+| Canada communities (ISC) | 2026-12-07 | 2027-03-07 | `python3 scripts/import_canada.py` |
 
 ## States, thinnest first
 
@@ -69,7 +69,7 @@ Work down this table. "Local" is hand-checked listings on the state page; "Offic
 | Montana | 5 | 48 | todo | safety, recovery, family, school, housing, money, work, legal, nation, elders, veterans, community |
 | Alaska | 5 | 558 | todo | housing, nation, elders, veterans, community |
 | Ohio | 8 | 0 | todo | safety, health, housing, money, legal, nation, elders, veterans |
-| California | 9 | 249 | todo | safety, family, school, housing, money, work, legal, nation, elders, veterans, community |
+| California | 9 | 250 | todo | safety, family, school, housing, money, work, legal, nation, elders, veterans, community |
 | Michigan | 12 | 37 | todo | housing, money, elders, veterans |
 
 ## Listings due for a fresh read (180 days)

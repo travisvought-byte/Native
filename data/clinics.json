@@ -2,7 +2,7 @@
 "source": "https://services2.arcgis.com/VFLAJVozK0rtzQmT/arcgis/rest/services/ITU_Health_Facilities_View/FeatureServer/0",
 "source_page": "https://www.ihs.gov/findhealthcaremap/",
 "publisher": "Indian Health Service",
-"retrieved": "2026-12-01",
+"retrieved": "2026-12-07",
 "states": {
 "AK": [
 {
@@ -8649,6 +8649,23 @@
 "url": "https://www.scihp.org/",
 "lat": 38.936,
 "lon": -123.6841
+},
+{
+"name": "Los Angeles American Indian Health Centers - Pomona",
+"city": "Pomona",
+"phone": "909-632-7174",
+"hours": "Mon - Fri 8AM - 5PM",
+"type": "Full Ambulatory Care",
+"kind": "clinic",
+"run": "urban",
+"by": "Los Angeles American Indian Health Centers",
+"offers": [
+"Dental",
+"Behavioral health"
+],
+"url": "https://www.laaihc.org/",
+"lat": 34.0553,
+"lon": -117.7519
 },
 {
 "name": "Tule River Indian Health Center",
