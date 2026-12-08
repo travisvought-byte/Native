@@ -260,6 +260,9 @@ def check_data():
     for kind in (LIHEAP, TANF):
         if not kind['source'].startswith('https://acf.gov/') or not re.match(r'^\d{4}-\d{2}-\d{2}$', kind.get('checked', '')):
             problems.append(f'tribal-programs.json: {kind["title"]} needs its ACF page and a check date')
+    for (code, by), nid in IHS_OPERATOR_NATION.items():
+        if nid not in NATION or NATION[nid]['state'] != code:
+            problems.append(f'IHS_OPERATOR_NATION: {by} ({code}) points to {nid}, which is not a Nation in that state')
     problems += check_communities()
     if problems:
         sys.exit('Data problems:\n  ' + '\n  '.join(problems))
@@ -813,7 +816,62 @@ def phone_links(text):
     return out + E(text[last:])
 
 
-def clinic_item(c):
+# The Indian Health Service names who runs a tribal facility in its own words. Where that is a Nation in data/nations.json
+# under another spelling, this says which one. Names that match once "The" and punctuation are dropped need no entry.
+IHS_OPERATOR_NATION = {('MN', 'Red Lake Nation'): 'red-lake-band-of-chippewa-indians-minnesota',
+                       ('OK', 'Cherokee Nation of OK'): 'cherokee-nation'}
+
+
+def name_key(name):
+    return re.sub(r'[^a-z0-9]+', ' ', name.lower()).strip().removeprefix('the ')
+
+
+NATION_BY_NAME = {(n['state'], name_key(n['name'])): n for n in NATIONS}
+
+
+def operator_nation(code, c):
+    """The Nation (data/nations.json) whose own health program runs this facility, if the IHS list names one."""
+    if c['run'] != 'tribal' or not c.get('by'):
+        return None
+    nid = IHS_OPERATOR_NATION.get((code, c['by']))
+    return NATION.get(nid) if nid else NATION_BY_NAME.get((code, name_key(c['by'])))
+
+
+def operator_hospital(code, c):
+    """The hospital, with a phone, that the same tribal or urban health organization runs in this state, from the same
+    IHS list: the one in the same town if there is one, otherwise the only one. None when that is not clear."""
+    if c['run'] not in ('tribal', 'urban', 'partner') or not c.get('by'):
+        return None
+    found = [h for h in CLINICS.get(code, []) if h is not c and h.get('by') == c['by'] and h['kind'] == 'hospital' and h.get('phone')]
+    near = [h for h in found if c.get('city') and h.get('city') == c['city']]
+    found = near or found
+    return found[0] if len(found) == 1 else None
+
+
+def no_phone_contact(code, c):
+    """For a facility the Indian Health Service lists with no phone: the way to reach it that the data already holds.
+    Its own website, then the government office of the Nation that runs it, or the hospital the same organization runs.
+    Every number shown is one the data gives for that office or hospital; none is made up for the facility."""
+    ways = []
+    if (c.get('url') or '').startswith('http'):
+        host = urllib.parse.urlsplit(c['url']).hostname.removeprefix('www.')
+        ways.append(f'use the website listed for it, <a href="{E(c["url"])}">{E(host)}</a>')
+    nation, hospital = operator_nation(code, c), None
+    if nation and nation.get('phone'):
+        ways.append(f'call the government office of <a href="#n-{nation["id"]}">{E(nation["name"])}</a>, which runs it: '
+                    f'<a href="tel:{nation["phone"]["tel"]}">{E(nation["phone"]["display"])}</a>')
+    else:
+        hospital = operator_hospital(code, c)
+        if hospital:
+            where = f' in {E(hospital["city"])}' if hospital.get('city') else ''
+            ways.append(f'call {E(hospital["name"])}{where}, run by the same organization: {phone_links(hospital["phone"])}')
+    if not ways:
+        return ('<span class="contact noph">No phone or website listed by the Indian Health Service. Its '
+                f'<a href="{E(CLINICS_FILE["source_page"])}">Find Health Care map</a> may give directions.</span>')
+    return '<span class="contact noph">No phone listed by the Indian Health Service. To reach it, ' + ', or '.join(ways) + '.</span>'
+
+
+def clinic_item(c, code):
     name = E(c['name']) + (f' <span class="where">({E(c["alias"])})</span>' if c.get('alias') else '')
     if c.get('url', '').startswith('http'):
         name = f'<a href="{E(c["url"])}">{name}</a>'
@@ -826,7 +884,7 @@ def clinic_item(c):
     if c.get('hours'):
         detail.append(E(c['hours']))
     return (f'<li><span class="nm">{name}</span> <span class="where">{" · ".join(bits)}</span>'
-            f'<span class="contact">{". ".join(detail)}</span></li>')
+            f'<span class="contact">{". ".join(detail)}</span>{"" if c.get("phone") else no_phone_contact(code, c)}</li>')
 
 
 def clinics_section(code):
@@ -842,7 +900,7 @@ def clinics_section(code):
         group = [c for c in items if c['kind'] == kind]
         if not group:
             continue
-        lst = '<ul class="nations">' + ''.join(clinic_item(c) for c in group) + '</ul>'
+        lst = '<ul class="nations">' + ''.join(clinic_item(c, code) for c in group) + '</ul>'
         out += (f'<details><summary>{E(label)} ({len(group)})</summary>{lst}</details>' if len(group) > 12
                 else f'<h3>{E(label)}</h3>{lst}')
     return out + (f'<p class="meta">From the <a href="{E(CLINICS_FILE["source_page"])}">{E(CLINICS_FILE["publisher"])} Find Health Care map</a>, '
@@ -2201,7 +2259,7 @@ def build_home():
  <label><input type="checkbox" id="f-lands" checked> Show reservation and tribal land outlines</label></p>
 <p id="f-status" class="pick-prompt" role="status">Choose what you need, search for a Nation, clinic or town, use your location, or zoom into your area. The places will be listed next to the map.</p>
 <div class="finder-body start">
-<div class="mapwrap"><div id="map" role="region" aria-label="Map of Nations, help and community. Once you choose what you need, search or zoom in, the same places are listed next to the map."></div>
+<div class="mapwrap"><div id="map" role="region" aria-label="Map of Nations, help and community. Once you choose what you need, search or zoom in, the same places are listed next to the map. With a keyboard, the arrow keys move the map and the plus and minus keys zoom."></div>
 <ul class="legend" aria-label="Map key">{legend}</ul>
 <p class="meta">Your location, if you share it, stays on your device. The map pictures come from OpenStreetMap, which sees which area you look at. <a href="about.html#a6">Privacy</a></p></div>
 <div class="results" id="f-results" hidden>

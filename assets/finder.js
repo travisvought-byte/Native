@@ -27,8 +27,15 @@
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 18, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
   }).addTo(map);
+  // Cluster bubbles are not tab stops: there can be a hundred of them and each one only zooms the map, which the
+  // keyboard already does (arrow keys and + or - once the map has focus). Every place is in the list beside the map.
+  if (L.MarkerCluster) L.MarkerCluster.prototype.options.keyboard = false;
   var cluster = L.markerClusterGroup({ showCoverageOnHover: false, maxClusterRadius: 45, chunkedLoading: true,
-    disableClusteringAtZoom: 10 });
+    disableClusteringAtZoom: 10, iconCreateFunction: function (c) {
+      var n = c.getChildCount();
+      return L.divIcon({ html: '<div><span aria-hidden="true">' + n + '</span></div>', iconSize: L.point(40, 40),
+        className: 'marker-cluster marker-cluster-' + (n < 10 ? 'small' : n < 100 ? 'medium' : 'large') });
+    } });
   map.addLayer(cluster);
   var youLayer = L.layerGroup().addTo(map);
   var guides = L.layerGroup().addTo(map); // country guides stay visible, never clustered
@@ -212,13 +219,38 @@
     }
     refresh(); syncLands();
   });
+  // A place opened from the list: its popup takes the focus, Escape closes it, and the focus goes back to the list
+  // (the list is redrawn when the map moves, so the button that was pressed may be a new one by then).
+  var openedFrom = null;
+  $('near-h').setAttribute('tabindex', '-1');
   list.addEventListener('click', function (e) {
     var b = e.target.closest('.hit-name');
     if (!b) return;
-    var p = pts[+b.getAttribute('data-i')];
-    if (p.kind === 'guide') { map.setView([p.lat, p.lon], Math.max(map.getZoom(), 4)); p.marker.openPopup(); }
-    else cluster.zoomToShowLayer(p.marker, function () { p.marker.openPopup(); });
+    var i = +b.getAttribute('data-i'), p = pts[i];
+    var show = function () {
+      p.marker.openPopup();
+      openedFrom = i;
+      var box = p.marker.getPopup() && p.marker.getPopup().getElement();
+      box = box && box.querySelector('.pop');
+      if (box) { box.setAttribute('tabindex', '-1'); box.focus({ preventScroll: true }); }
+    };
+    if (p.kind === 'guide') { map.setView([p.lat, p.lon], Math.max(map.getZoom(), 4)); show(); }
+    else cluster.zoomToShowLayer(p.marker, show);
     mapEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+  map.on('popupclose', function (e) {
+    if (openedFrom === null) return;
+    var i = openedFrom, el = e.popup.getElement(), a = document.activeElement;
+    openedFrom = null;
+    if (a && a !== document.body && !(el && el.contains(a))) return; // the focus has already moved somewhere else
+    (list.querySelector('.hit-name[data-i="' + i + '"]') || $('near-h')).focus();
+  });
+  mapEl.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape' || !e.target.closest || !e.target.closest('.leaflet-popup')) return;
+    var fromList = openedFrom !== null;
+    map.closePopup();
+    if (!fromList) mapEl.focus();
+    e.preventDefault();
   });
   $('f-locate').addEventListener('click', function () {
     if (!navigator.geolocation) { status.textContent = 'This browser cannot share a location. Choose a country, or search for a town.'; return; }

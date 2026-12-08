@@ -221,6 +221,11 @@ for code, items in build.CLINICS.items():
     for c in items:
         if build.E(c['name']) not in text:
             fail(f'{code}: clinic {c["name"]} is missing')
+        if not c.get('phone'):  # no phone from IHS: the card still says how to reach the place
+            at = re.search('>' + re.escape(build.E(c['name'])) + '[ <]', text)
+            item = text[at.end():].split('</li>', 1)[0] if at else ''
+            if 'No phone' not in item or not re.search(r'href="(https?:|tel:)', item):
+                fail(f'{code}: clinic {c["name"]} has no phone and no other way to reach it on the page')
 # Tribal colleges: each on its state page and on the community page; no staff names or emails kept.
 raw_colleges = open('data/colleges.json', encoding='utf-8').read()
 if '@' in raw_colleges or 'President' in raw_colleges:
