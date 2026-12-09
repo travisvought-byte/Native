@@ -8,7 +8,6 @@ Needs only Python 3. Edit the data files, never the built pages.
 import html, json, re, sys, urllib.parse
 from collections import Counter, defaultdict
 from pathlib import Path
-import summit_promo  # High Ground: Ohio Cannabis Summit card on the home page (owner direction, November 28, 2026)
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -2273,7 +2272,6 @@ def build_home():
 </section>
 {who_panels()}
 {topics_panel(level=2)}
-{summit_promo.HOME}
 <section aria-labelledby="world-h"><h2 id="world-h">First Peoples around the world</h2>
 <p>Nina's Map started in the United States and is growing country by country, each one in its own peoples' terms.</p>
 {world_cards}</section>
