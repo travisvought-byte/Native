@@ -1,0 +1,61 @@
+{
+ "area": "AL",
+ "records": [
+  {
+   "id": "al-indian-affairs-commission",
+   "name": "Alabama Indian Affairs Commission",
+   "place": "Montgomery",
+   "need": "nation",
+   "also": [
+    "community"
+   ],
+   "access": "anyone",
+   "what": "The state commission created by the Legislature in 1984. It works as a link and advocate between Alabama's tribal communities and government agencies, helps bring local, state and federal resources to Indian people in the state, and keeps the state's list of recognized tribes.",
+   "who": "American Indian people and tribal communities in Alabama. The commission says it represents more than 38,000 American Indian families.",
+   "start": "Call (334) 240-0998. The commission says its staff is small, so call ahead before you visit 777 South Lawrence Street.",
+   "phone": "334-240-0998",
+   "address": "777 S Lawrence St, Montgomery, AL 36104",
+   "url": "https://aiac.alabama.gov/",
+   "url_label": "aiac.alabama.gov",
+   "source": "https://aiac.alabama.gov/Overview.aspx",
+   "checked": "2026-12-13",
+   "more": [
+    {
+     "label": "State agency directory entry (street address)",
+     "url": "https://inform.alabama.gov/Agencies/Details/68"
+    }
+   ],
+   "lat": 32.36671,
+   "lon": -86.30572,
+   "pin": "address"
+  },
+  {
+   "id": "al-itca",
+   "name": "Inter-Tribal Council of Alabama",
+   "place": "Montgomery",
+   "need": "work",
+   "also": [
+    "school"
+   ],
+   "access": "native",
+   "what": "The U.S. Department of Labor lists it as a Native American employment and training grantee under Section 166 of the Workforce Innovation and Opportunity Act (WIOA). These programs pay for job training, work experience, job search help and support such as work clothes or transportation. Its Career Development for Native Americans program offers continuing education, work experience, and help building reading, math and job skills.",
+   "who": "Native American Indians, Alaska Natives and Native Hawaiians, as the program states.",
+   "start": "Call 334-262-4105 or go to 771 S Lawrence St and ask about the employment and training program.",
+   "phone": "334-262-4105",
+   "address": "771 S Lawrence St, Ste 100, Montgomery, AL 36104",
+   "url": "https://intertribalcouncilofalabama.com/",
+   "url_label": "intertribalcouncilofalabama.com",
+   "source": "https://aiac.alabama.gov/pdf/2025/WORKFORCE.INNOVATION.OPPORTUNITY.ACT.pdf",
+   "checked": "2026-12-13",
+   "more": [
+    {
+     "label": "U.S. Department of Labor list of Native employment and training (WIOA Section 166) grantees, October 2023 (PDF)",
+     "url": "https://dol.gov/sites/dolgov/files/ETA/dinap/Grantees/Final%20166%20Grantees%2010.27.2023.pdf"
+    }
+   ],
+   "lat": 32.36675,
+   "lon": -86.30572,
+   "pin": "address"
+  }
+ ]
+}

@@ -22,6 +22,91 @@
    "lat": 39.1531,
    "lon": -119.7474,
    "pin": "town"
+  },
+  {
+   "id": "nv-dnaa",
+   "name": "Nevada Department of Native American Affairs",
+   "place": "Carson City",
+   "need": "nation",
+   "also": [
+    "community"
+   ],
+   "access": "anyone",
+   "what": "The state agency created by law in 1965 as the Nevada Indian Commission. It studies matters affecting American Indians in Nevada, works as the liaison between the Governor's office and Nevada's 27 federally recognized tribal nations, keeps a tribal directory and community resources, and runs the Stewart Indian School Cultural Center & Museum.",
+   "who": "Nevada's tribal nations and Native people in Nevada.",
+   "start": "Call (775) 687-8333, or go to 5500 Snyder Avenue, Building 3, Carson City.",
+   "phone": "775-687-8333",
+   "address": "5500 Snyder Ave, Building 3, Carson City, NV 89701",
+   "url": "https://dnaa.nv.gov/",
+   "url_label": "dnaa.nv.gov",
+   "source": "https://dnaa.nv.gov/resources-categories/social-services/",
+   "checked": "2026-12-13",
+   "more": [
+    {
+     "label": "Mission statement (PDF)",
+     "url": "https://dnaa.nv.gov/wp-content/uploads/Structure-Mission-Statement.pdf"
+    }
+   ],
+   "lat": 39.11769,
+   "lon": -119.75623,
+   "pin": "address"
+  },
+  {
+   "id": "nv-lvic",
+   "name": "Las Vegas Indian Center, Inc.",
+   "place": "Las Vegas",
+   "need": "work",
+   "also": [
+    "community"
+   ],
+   "access": "native",
+   "what": "The U.S. Department of Labor lists it as a Native American employment and training grantee under Section 166 of the Workforce Innovation and Opportunity Act (WIOA). These programs pay for job training, work experience, job search help and support such as work clothes or transportation. The state lists it as promoting Native American culture and offering services that help people become economically and socially self-sufficient.",
+   "who": "American Indian, Alaska Native and Native Hawaiian job seekers in its service area. Ask what proof of Native identity it needs.",
+   "start": "Call 702-647-5842 or go to 2300 W Bonanza Rd and ask about the employment and training program.",
+   "phone": "702-647-5842",
+   "address": "2300 W Bonanza Rd, Las Vegas, NV 89106",
+   "url": "https://lvindiancenter.org/",
+   "url_label": "lvindiancenter.org",
+   "source": "https://dnaa.nv.gov/resources-categories/social-services/",
+   "checked": "2026-12-13",
+   "more": [
+    {
+     "label": "U.S. Department of Labor list of Native employment and training (WIOA Section 166) grantees, October 2023 (PDF)",
+     "url": "https://dol.gov/sites/dolgov/files/ETA/dinap/Grantees/Final%20166%20Grantees%2010.27.2023.pdf"
+    }
+   ],
+   "lat": 36.17724,
+   "lon": -115.17367,
+   "pin": "address"
+  },
+  {
+   "id": "nv-itcn",
+   "name": "Inter-Tribal Council of Nevada, Inc.",
+   "place": "Reno",
+   "need": "work",
+   "also": [
+    "family",
+    "elders"
+   ],
+   "access": "native",
+   "what": "The U.S. Department of Labor lists it as a Native American employment and training grantee under Section 166 of the Workforce Innovation and Opportunity Act (WIOA). These programs pay for job training, work experience, job search help and support such as work clothes or transportation. The state lists it as a nonprofit serving families, children and elders across Nevada.",
+   "who": "American Indian, Alaska Native and Native Hawaiian job seekers in its service area. Ask what proof of Native identity it needs.",
+   "start": "Call 775-355-0600 or go to 10 State St and ask about the employment and training program.",
+   "phone": "775-355-0600",
+   "address": "10 State St, Reno, NV 89501",
+   "url": "http://itcn.org/",
+   "url_label": "itcn.org",
+   "source": "https://dnaa.nv.gov/resources-categories/social-services/",
+   "checked": "2026-12-13",
+   "more": [
+    {
+     "label": "U.S. Department of Labor list of Native employment and training (WIOA Section 166) grantees, October 2023 (PDF)",
+     "url": "https://dol.gov/sites/dolgov/files/ETA/dinap/Grantees/Final%20166%20Grantees%2010.27.2023.pdf"
+    }
+   ],
+   "lat": 39.52371,
+   "lon": -119.81179,
+   "pin": "address"
   }
  ]
 }

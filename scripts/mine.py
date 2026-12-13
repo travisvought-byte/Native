@@ -87,6 +87,44 @@ def as_of(all_rows):
     return max(date.fromisoformat(r['checked']) for r in all_rows)
 
 
+ZIP = re.compile(r'\b\d{5}(-\d{4})?$')
+EIN = re.compile(r'^\d{2}-\d{7}$')
+EMAIL = re.compile(r'^[^@\s]+@[^@\s]+\.[a-z]{2,}$', re.I)
+DAY = re.compile(r'^\d{4}-\d{2}-\d{2}$')
+
+
+def listing_field_problems(records):
+    """Problems with the fields of hand-made listings (data/resources and data/world)."""
+    out = []
+    for r in records:
+        rid = r.get('id', '?')
+        if not str(r.get('source', '')).startswith('https://'):
+            out.append(f'{rid}: source must be an https:// page')
+        if not DAY.match(str(r.get('checked', ''))):
+            out.append(f'{rid}: checked must be a YYYY-MM-DD date')
+        has_point = 'lat' in r or 'lon' in r
+        if has_point:
+            if not ('lat' in r and 'lon' in r and -90 <= r['lat'] <= 90 and -180 <= r['lon'] <= 180):
+                out.append(f'{rid}: lat and lon must both be given and on the globe')
+            if r.get('pin') not in ('address', 'town'):
+                out.append(f'{rid}: a map point needs pin "address" or "town"')
+        elif r.get('pin'):
+            out.append(f'{rid}: pin is set but there is no lat/lon')
+        if r.get('pin') == 'address':
+            addr = r.get('address', '')
+            if not addr:
+                out.append(f'{rid}: pin "address" needs the street address it was placed from')
+            elif r.get('area') in build.STATE_NAME and (not ZIP.search(addr) or re.match(r'^\s*P\.?\s*O\.?\s*Box', addr, re.I)):
+                out.append(f'{rid}: a U.S. pin "address" must be a street address ending in its ZIP code, not a P.O. box')
+        if r.get('ein') and not EIN.match(r['ein']):
+            out.append(f'{rid}: EIN must look like 12-3456789')
+        if r.get('email') and not EMAIL.match(r['email']):
+            out.append(f'{rid}: email {r["email"]} does not look like an address')
+        if r.get('area') in build.STATE_NAME and r.get('area') != 'US' and not rid.startswith(r['area'].lower() + '-'):
+            out.append(f'{rid}: a state listing id starts with its state code ({r["area"].lower()}-)')
+    return out
+
+
 def check():
     problems, warnings = [], []
     reg = load('pipeline/sources.json')['sources']
@@ -127,6 +165,8 @@ def check():
             seen_phone[pkey] = r['id']
         if r['evidence'] == 'secondary':
             warnings.append(f'{r["id"]}: source is neither a government page nor the organization\'s own site')
+    # Field checks on every hand-made listing: a map pin only on a real street address, a sane EIN, ZIP and email.
+    problems += listing_field_problems(build.RES + build.WORLD)
     # A listing should not repeat a Nation office or a clinic already shown from a dataset.
     layered = {(r['area'], norm(r['name'])) for r in all_rows if r['layer'] in ('nation', 'clinic', 'college', 'state-nation')}
     for r in (x for x in all_rows if x['layer'] == 'listing'):

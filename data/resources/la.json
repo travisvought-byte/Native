@@ -1,0 +1,48 @@
+{
+ "area": "LA",
+ "records": [
+  {
+   "id": "la-office-indian-affairs",
+   "name": "Governor's Office of Indian Affairs",
+   "place": "Baton Rouge",
+   "need": "nation",
+   "also": [
+    "school",
+    "family"
+   ],
+   "access": "anyone",
+   "what": "A resource and referral office for Louisiana's Native people and tribes working through local, state and federal policy, including questions about tribal sovereignty and custody of Native children. It also gives scholarships to Native American students and passes funding to local projects in Avoyelles Parish.",
+   "who": "Native American people and tribes in Louisiana.",
+   "start": "Call 225-342-0991 or use the Governor's office contact form.",
+   "phone": "225-342-0991",
+   "address": "Louisiana State Capitol, 900 N Third St, Baton Rouge, LA 70802",
+   "note": "The state page gives ZIP code 70804, the Capitol's mailing ZIP; the street address is in 70802.",
+   "url": "https://gov.louisiana.gov/page/indian-affairs",
+   "url_label": "Office of Indian Affairs",
+   "source": "https://gov.louisiana.gov/page/indian-affairs",
+   "checked": "2026-12-13",
+   "lat": 30.45645,
+   "lon": -91.18848,
+   "pin": "address"
+  },
+  {
+   "id": "la-itcl",
+   "name": "Inter-Tribal Council of Louisiana, Inc.",
+   "place": "Baton Rouge",
+   "need": "work",
+   "access": "native",
+   "what": "The U.S. Department of Labor lists it as a Native American employment and training grantee under Section 166 of the Workforce Innovation and Opportunity Act (WIOA). These programs pay for job training, work experience, job search help and support such as work clothes or transportation.",
+   "who": "American Indian, Alaska Native and Native Hawaiian job seekers in its service area. Ask what proof of Native identity it needs.",
+   "start": "Call 985-851-5408 or go to 8281 Goodwood Blvd and ask about the employment and training program.",
+   "phone": "985-851-5408",
+   "address": "8281 Goodwood Blvd, Ste 1-2, Baton Rouge, LA 70806",
+   "url": "https://dol.gov/sites/dolgov/files/ETA/dinap/Grantees/Final%20166%20Grantees%2010.27.2023.pdf",
+   "url_label": "Labor Department grantee list (PDF)",
+   "source": "https://dol.gov/sites/dolgov/files/ETA/dinap/Grantees/Final%20166%20Grantees%2010.27.2023.pdf",
+   "checked": "2026-12-13",
+   "lat": 30.44268,
+   "lon": -91.10014,
+   "pin": "address"
+  }
+ ]
+}

@@ -23,6 +23,24 @@
    "lat": 41.837,
    "lon": -87.6849,
    "pin": "town"
+  },
+  {
+   "id": "il-aic-chicago",
+   "name": "American Indian Center of Chicago",
+   "place": "Chicago",
+   "need": "community",
+   "also": [
+    "elders",
+    "school"
+   ],
+   "access": "ask",
+   "what": "A registered 501(c)(3) Native community center. It offers cultural classes such as beadwork and stitch-and-sew, art workshops and a gallery for Native artists, a year-round youth education program, monthly senior lunches, potlucks and weekly drum practice.",
+   "who": "The Native community of the Chicago area.",
+   "start": "Use the website to find current programs, hours and how to reach the center.",
+   "url": "https://aicchicago.org/",
+   "url_label": "aicchicago.org",
+   "source": "https://aicchicago.org/",
+   "checked": "2026-12-13"
   }
  ]
 }

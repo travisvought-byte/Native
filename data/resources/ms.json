@@ -1,0 +1,25 @@
+{
+ "area": "MS",
+ "records": [
+  {
+   "id": "ms-choctaw-wioa",
+   "name": "Mississippi Band of Choctaw Indians employment and training program (WIOA Section 166)",
+   "place": "Choctaw",
+   "need": "work",
+   "access": "ask",
+   "what": "The Mississippi Band of Choctaw Indians runs a Native American employment and training program funded by the U.S. Department of Labor under Section 166 of the Workforce Innovation and Opportunity Act: job training, work experience, job search help and support while you train.",
+   "who": "The tribe sets who it serves; most programs serve tribal members and other Native people living in the area. Ask.",
+   "start": "Call 601-650-7388 and ask for the employment and training (WIOA) program.",
+   "phone": "601-650-7388",
+   "address": "101 Industrial Rd, Choctaw, MS 39350",
+   "note": "Mail goes to P.O. Box 6010, Choctaw, MS 39350.",
+   "url": "https://dol.gov/sites/dolgov/files/ETA/dinap/Grantees/Final%20166%20Grantees%2010.27.2023.pdf",
+   "url_label": "Labor Department grantee list (PDF)",
+   "source": "https://dol.gov/sites/dolgov/files/ETA/dinap/Grantees/Final%20166%20Grantees%2010.27.2023.pdf",
+   "checked": "2026-12-13",
+   "lat": 32.78387,
+   "lon": -89.21034,
+   "pin": "address"
+  }
+ ]
+}

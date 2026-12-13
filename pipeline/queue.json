@@ -10,14 +10,6 @@
    "next": "Confirm each tribe's own site, then add url in data/state-nations.json."
   },
   {
-   "area": "LA",
-   "name": "Governor's Office of Indian Affairs (listing)",
-   "lead": "https://gov.louisiana.gov/page/indian-affairs",
-   "tried": "2026-11-23",
-   "missing": "Office description and contact not read.",
-   "next": "Read the office page and add a listing to data/resources/la.json."
-  },
-  {
    "area": "GA",
    "name": "Georgia state-recognized tribes",
    "lead": "https://georgiaindiancouncil.com/georgia_tribes",
@@ -56,6 +48,46 @@
    "tried": "2026-11-23",
    "missing": "The legislature's site did not answer. The state list published comes from DEEP Tribal Affairs instead.",
    "next": "Read chapter 824 and confirm the names match the DEEP page."
+  },
+  {
+   "area": "IA",
+   "name": "Iowa HHS Office of Native American Affairs",
+   "lead": "https://hhs.iowa.gov/initiatives/community-advocacy/nativeamericans/ona-resources",
+   "tried": "2026-12-13",
+   "missing": "The state page names the office but gives no description, address, phone or email; no other official Iowa listing found. The U.S. Department of Labor's 2023 grantee list has no Iowa grantee.",
+   "next": "Find the office's own contact page on hhs.iowa.gov, or an urban Indian center with its own site, before adding Iowa's first listing."
+  },
+  {
+   "area": "VT",
+   "name": "Vermont Commission on Native American Affairs (listing)",
+   "lead": "https://vcnaa.vermont.gov/commissioners",
+   "tried": "2026-12-13",
+   "missing": "Neither the Governor's boards page nor the commission's own site gives a general address, phone or email (only commissioner biographies). Maquam Bay of Missisquoi is on the Labor Department's 2019 grantee list but not the October 2023 list.",
+   "next": "Find a general contact for the commission on vcnaa.vermont.gov, then add data/resources/vt.json."
+  },
+  {
+   "area": "ID",
+   "name": "Nez Perce Tribe and Shoshone-Bannock Tribes WIOA Section 166 programs",
+   "lead": "https://www.dol.gov/sites/dolgov/files/ETA/dinap/WIOA%20Sec%20166%20Grantees.pdf",
+   "tried": "2026-12-13",
+   "missing": "Both appear on the Labor Department's 2019 directory and on an undated grantee list, but not on its October 2023 list, so it is not clear they still hold the grant.",
+   "next": "Confirm on each tribe's own site that it runs a WIOA employment program, then add data/resources/id.json."
+  },
+  {
+   "area": "ME",
+   "name": "Maine Indian Tribal-State Commission (listing)",
+   "lead": "https://maine.gov/ethics/sites/maine.gov.ethics/files/inline-files/Maine%20Indian%20Tribal-State%20Commission.pdf",
+   "tried": "2026-12-13",
+   "missing": "The state ethics page about the commission could not be read (the site returned an error).",
+   "next": "Find the commission's own page and contact, then add it to data/resources/me.json."
+  },
+  {
+   "area": "US",
+   "name": "Older Americans Act Title VI (Native elder) programs by state",
+   "lead": "https://olderindians.acl.gov/findadirector",
+   "tried": "2026-12-13",
+   "missing": "ACL publishes Title VI programs only as a weekly spreadsheet of named directors and tribal leaders; the grantees are the tribes whose offices are already on each state page.",
+   "next": "If elder-program listings are wanted, read the spreadsheet for program-level phone numbers only (no staff names) and add one listing per program."
   }
  ]
 }

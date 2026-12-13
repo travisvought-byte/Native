@@ -23,6 +23,33 @@
    "lat": 39.3,
    "lon": -76.6105,
    "pin": "town"
+  },
+  {
+   "id": "md-commission-indian-affairs",
+   "name": "Maryland Commission on Indian Affairs",
+   "place": "Annapolis",
+   "need": "nation",
+   "also": [
+    "community"
+   ],
+   "access": "anyone",
+   "what": "Created by state law to represent Native American communities in Maryland. It advises state government on policy and on community needs that affect Native peoples, and is one of the Governor's ethnic commissions.",
+   "who": "Native American people and communities in Maryland.",
+   "start": "Use the Governor's office contact form, or write to 100 State Circle, Annapolis, MD 21401. Maryland Relay: 711.",
+   "address": "100 State Circle, Annapolis, MD 21401",
+   "url": "https://governor.maryland.gov/community-initiatives/ethnic-commissions/indian-affairs",
+   "url_label": "Commission on Indian Affairs",
+   "source": "https://governor.maryland.gov/community-initiatives/ethnic-commissions/indian-affairs",
+   "checked": "2026-12-13",
+   "more": [
+    {
+     "label": "Governor's office contact form",
+     "url": "https://governor.maryland.gov/contact-us"
+    }
+   ],
+   "lat": 38.97906,
+   "lon": -76.49155,
+   "pin": "address"
   }
  ]
 }

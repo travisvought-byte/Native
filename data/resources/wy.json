@@ -1,0 +1,26 @@
+{
+ "area": "WY",
+ "records": [
+  {
+   "id": "wy-dfs-tribal-services",
+   "name": "Tribal services, Wyoming Department of Family Services",
+   "place": "Wind River Reservation",
+   "need": "family",
+   "also": [
+    "elders",
+    "safety"
+   ],
+   "access": "ask",
+   "what": "The state family services department works with the business councils of the Eastern Shoshone Tribe and the Northern Arapaho Tribe on child welfare, juvenile services and adult protective services, under contracts with each tribe, so these services fit local culture for children and families on and off the Wind River Reservation.",
+   "who": "Eastern Shoshone and Northern Arapaho children, families and vulnerable adults, on or off the reservation.",
+   "start": "Call the department at 307-777-7564 (toll free 800-457-3659) or email dfs-directorsoffice@wyo.gov, and ask for tribal services.",
+   "phone": "307-777-7564",
+   "phone_note": "Toll free 800-457-3659",
+   "email": "dfs-directorsoffice@wyo.gov",
+   "url": "https://dfs.wyo.gov/services/tribal-services",
+   "url_label": "DFS tribal services",
+   "source": "https://dfs.wyo.gov/services/tribal-services",
+   "checked": "2026-12-13"
+  }
+ ]
+}

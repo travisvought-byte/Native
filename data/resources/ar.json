@@ -1,0 +1,34 @@
+{
+ "area": "AR",
+ "records": [
+  {
+   "id": "ar-aica",
+   "name": "American Indian Center of Arkansas, Inc.",
+   "place": "Little Rock",
+   "need": "work",
+   "also": [
+    "school"
+   ],
+   "access": "native",
+   "what": "The U.S. Department of Labor lists it as a Native American employment and training grantee under Section 166 of the Workforce Innovation and Opportunity Act (WIOA). These programs pay for job training, work experience, job search help and support such as work clothes or transportation. Its Labor Department rural workforce grant (September 2023 to September 2026) adds career pathways, on-site trade training and certification testing, with plans for two regional training and testing sites.",
+   "who": "Native job seekers in Arkansas. The rural workforce grant serves tribal members in 22 counties: Pulaski, Lonoke, Grant, White, Prairie, Jefferson, Dallas, Arkansas, Chicot, Clay, Craighead, Crittenden, Cross, Desha, Drew, Greene, Lee, Mississippi, Monroe, Phillips, Poinsett and St. Francis.",
+   "start": "Call 501-666-9032 or go to 400 W Capitol Ave and ask about the employment and training program.",
+   "phone": "501-666-9032",
+   "address": "400 W Capitol Ave, Ste 1611, Little Rock, AR 72201",
+   "note": "The Labor Department's 2023 papers give two Little Rock addresses: 400 West Capitol Avenue, Suite 1611 (the rural workforce grant) and 1100 North University Avenue, Suite 143 (the grantee list). Call to ask which office to visit.",
+   "url": "https://www.dol.gov/sites/dolgov/files/ETA/worc-5-arc-ar-arkansas-tribal-rural-workforce-2023%20(6).pdf",
+   "url_label": "Labor Department grant summary (PDF)",
+   "source": "https://www.dol.gov/sites/dolgov/files/ETA/worc-5-arc-ar-arkansas-tribal-rural-workforce-2023%20(6).pdf",
+   "checked": "2026-12-13",
+   "more": [
+    {
+     "label": "U.S. Department of Labor list of Native employment and training (WIOA Section 166) grantees, October 2023 (PDF)",
+     "url": "https://dol.gov/sites/dolgov/files/ETA/dinap/Grantees/Final%20166%20Grantees%2010.27.2023.pdf"
+    }
+   ],
+   "lat": 34.74471,
+   "lon": -92.27473,
+   "pin": "address"
+  }
+ ]
+}

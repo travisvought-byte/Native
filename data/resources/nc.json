@@ -1,0 +1,134 @@
+{
+ "area": "NC",
+ "records": [
+  {
+   "id": "nc-commission-indian-affairs",
+   "name": "North Carolina Commission of Indian Affairs",
+   "place": "Raleigh",
+   "need": "nation",
+   "also": [
+    "housing",
+    "money",
+    "work",
+    "safety",
+    "family",
+    "school"
+   ],
+   "access": "ask",
+   "what": "The state commission, part of the North Carolina Department of Administration. It runs Section 8 Housing Choice Vouchers, the Low Income Energy Assistance Program, the American Indian Workforce Development Program (WIOA Section 166, covering 63 counties), a domestic violence, sexual assault and human trafficking program, an Indian child welfare program, support for Native undergraduates (SUNS) and the state's tribal recognition program.",
+   "who": "American Indian people and tribes in North Carolina. Each program sets its own rules; the workforce program is for enrolled members of state or federally recognized tribes, Alaska Natives and Native Hawaiians, with priority for veterans.",
+   "start": "Call 984-236-0160. The offices are in the Albemarle Building, 325 North Salisbury Street, Raleigh. Workforce field offices: Sampson County (Coharie) 910-564-6726, Columbus County (Waccamaw-Siouan) 984-247-3134.",
+   "phone": "984-236-0160",
+   "address": "Albemarle Building, 325 N Salisbury St, Raleigh, NC 27603",
+   "url": "https://www.doa.nc.gov/divisions/american-indian-affairs",
+   "url_label": "Commission of Indian Affairs",
+   "source": "https://www.doa.nc.gov/divisions/american-indian-affairs",
+   "checked": "2026-12-13",
+   "more": [
+    {
+     "label": "American Indian Workforce Development Program",
+     "url": "https://www.doa.nc.gov/divisions/american-indian-affairs/workforce-development-program"
+    },
+    {
+     "label": "U.S. Department of Labor list of Native employment and training (WIOA Section 166) grantees, October 2023 (PDF)",
+     "url": "https://dol.gov/sites/dolgov/files/ETA/dinap/Grantees/Final%20166%20Grantees%2010.27.2023.pdf"
+    }
+   ],
+   "lat": 35.78439,
+   "lon": -78.63996,
+   "pin": "address"
+  },
+  {
+   "id": "nc-ccaip",
+   "name": "Cumberland County Association for Indian People, Inc.",
+   "place": "Fayetteville",
+   "need": "work",
+   "access": "native",
+   "what": "The U.S. Department of Labor lists it as a Native American employment and training grantee under Section 166 of the Workforce Innovation and Opportunity Act (WIOA). These programs pay for job training, work experience, job search help and support such as work clothes or transportation. The state commission names it as a partner in North Carolina's American Indian Workforce Development Program.",
+   "who": "American Indian, Alaska Native and Native Hawaiian job seekers in its service area. Ask what proof of Native identity it needs.",
+   "start": "Call 910-483-8442 or go to 2173 Downing Rd and ask about the employment and training program.",
+   "phone": "910-483-8442",
+   "phone_note": "The Labor Department lists extension 22",
+   "address": "2173 Downing Rd, Fayetteville, NC 28312",
+   "url": "https://dol.gov/sites/dolgov/files/ETA/dinap/Grantees/Final%20166%20Grantees%2010.27.2023.pdf",
+   "url_label": "Labor Department grantee list (PDF)",
+   "source": "https://dol.gov/sites/dolgov/files/ETA/dinap/Grantees/Final%20166%20Grantees%2010.27.2023.pdf",
+   "checked": "2026-12-13",
+   "more": [
+    {
+     "label": "U.S. Department of Labor list of Native employment and training (WIOA Section 166) grantees, October 2023 (PDF)",
+     "url": "https://dol.gov/sites/dolgov/files/ETA/dinap/Grantees/Final%20166%20Grantees%2010.27.2023.pdf"
+    },
+    {
+     "label": "North Carolina American Indian Workforce Development Program partners",
+     "url": "https://www.doa.nc.gov/divisions/american-indian-affairs/workforce-development-program"
+    }
+   ],
+   "lat": 35.04313,
+   "lon": -78.8378,
+   "pin": "address"
+  },
+  {
+   "id": "nc-gnaa",
+   "name": "Guilford Native American Association",
+   "place": "Greensboro",
+   "need": "community",
+   "also": [
+    "school",
+    "money",
+    "work"
+   ],
+   "access": "native",
+   "what": "A Greensboro 501(c)(3) agency. Its programs include American Indian education with Guilford County Schools, food resources, membership, an art gallery and a yearly powwow, and the state commission names it as a partner in North Carolina's American Indian Workforce Development Program.",
+   "who": "Native people in Guilford County and the surrounding area.",
+   "start": "Call (336) 907-7952, email GeneralInfo.GNAA@gmail.com, or go to 925 Revolution Mill Drive, Suite 1, Greensboro.",
+   "phone": "336-907-7952",
+   "email": "GeneralInfo.GNAA@gmail.com",
+   "address": "925 Revolution Mill Dr, Ste 1, Greensboro, NC 27405",
+   "url": "https://guilfordnative.com/programs",
+   "url_label": "guilfordnative.com",
+   "source": "https://guilfordnative.com/programs",
+   "checked": "2026-12-13",
+   "more": [
+    {
+     "label": "U.S. Department of Labor list of Native employment and training (WIOA Section 166) grantees, October 2023 (PDF)",
+     "url": "https://dol.gov/sites/dolgov/files/ETA/dinap/Grantees/Final%20166%20Grantees%2010.27.2023.pdf"
+    }
+   ],
+   "lat": 36.09981,
+   "lon": -79.77879,
+   "pin": "address"
+  },
+  {
+   "id": "nc-lrda-wioa",
+   "name": "Lumbee Regional Development Association, Inc.",
+   "place": "Pembroke",
+   "need": "work",
+   "also": [
+    "school",
+    "veterans"
+   ],
+   "access": "native",
+   "what": "Runs a Native American employment and training program (WIOA Section 166): work experience, educational and job skills training, job search, job readiness, job development, placement and career planning.",
+   "who": "American Indian, Alaska Native and Native Hawaiian people. Eligible veterans and their spouses are served first.",
+   "start": "Call (910) 521-9761 or go to 636 Prospect Road, Pembroke.",
+   "phone": "910-521-9761",
+   "phone_note": "Charlotte office appointments: (980) 949-7352",
+   "address": "636 Prospect Rd, Pembroke, NC 28372",
+   "note": "The program page said new applications were on hold until October 30; call to ask whether it is taking applications now.",
+   "url": "https://lumbee.org/wioaprogram",
+   "url_label": "LRDA WIOA program",
+   "source": "https://lumbee.org/wioaprogram",
+   "checked": "2026-12-13",
+   "more": [
+    {
+     "label": "U.S. Department of Labor list of Native employment and training (WIOA Section 166) grantees, October 2023 (PDF)",
+     "url": "https://dol.gov/sites/dolgov/files/ETA/dinap/Grantees/Final%20166%20Grantees%2010.27.2023.pdf"
+    }
+   ],
+   "lat": 34.69423,
+   "lon": -79.198,
+   "pin": "address"
+  }
+ ]
+}

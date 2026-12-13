@@ -24,6 +24,40 @@
    "lat": 40.6627,
    "lon": -73.9387,
    "pin": "town"
+  },
+  {
+   "id": "ny-nacs",
+   "name": "Native American Community Services of Erie and Niagara Counties, Inc.",
+   "place": "Buffalo",
+   "need": "work",
+   "also": [
+    "family",
+    "health"
+   ],
+   "access": "native",
+   "what": "The U.S. Department of Labor lists it as a Native American employment and training grantee under Section 166 of the Workforce Innovation and Opportunity Act (WIOA). These programs pay for job training, work experience, job search help and support such as work clothes or transportation. Its workforce program offers case management, career counseling, job search and placement, occupational training and certificates, work experience and on-the-job training, tuition and book help, work clothes and tools, help for entrepreneurs, and help getting status cards and tribal papers. New York's Education Department also lists it as approved to offer licensed social work, mental health counseling, family therapy, psychology and creative arts therapy, including at its Family and Children's Services office, 1522 Main Street, Niagara Falls.",
+   "who": "Native people in 17 counties of western and central New York: Erie, Niagara, Orleans, Genesee, Wyoming, Monroe, Livingston, Wayne, Ontario, Yates, Seneca, Cayuga, Oswego, Onondaga, Cortland, Oneida and Madison.",
+   "start": "Call 716-874-2797 or go to 1005 Grant St and ask about the employment and training program.",
+   "phone": "716-874-2797",
+   "phone_note": "Workforce program: extension 314",
+   "address": "1005 Grant St, Buffalo, NY 14207",
+   "url": "https://downloads.niagaracounty.gov/Document_center/Department/S-Z/WorkSourceOne%20-%20WDB/NACSWorkforce%20Flier.pdf",
+   "url_label": "Workforce program flier (PDF)",
+   "source": "https://downloads.niagaracounty.gov/Document_center/Department/S-Z/WorkSourceOne%20-%20WDB/NACSWorkforce%20Flier.pdf",
+   "checked": "2026-12-13",
+   "more": [
+    {
+     "label": "New York Education Department listing (licensed services)",
+     "url": "https://www.op.nysed.gov/native-american-community-services-erie-and-niagara-counties-inc-family-and-childrens-services"
+    },
+    {
+     "label": "U.S. Department of Labor list of Native employment and training (WIOA Section 166) grantees, October 2023 (PDF)",
+     "url": "https://dol.gov/sites/dolgov/files/ETA/dinap/Grantees/Final%20166%20Grantees%2010.27.2023.pdf"
+    }
+   ],
+   "lat": 42.93965,
+   "lon": -78.89075,
+   "pin": "address"
   }
  ]
 }

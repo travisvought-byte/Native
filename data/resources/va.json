@@ -1,0 +1,39 @@
+{
+ "area": "VA",
+ "records": [
+  {
+   "id": "va-mpm",
+   "name": "Mattaponi, Pamunkey, Monacan, Inc.",
+   "place": "Indian Neck",
+   "need": "work",
+   "access": "native",
+   "what": "The U.S. Department of Labor lists it as a Native American employment and training grantee under Section 166 of the Workforce Innovation and Opportunity Act (WIOA). These programs pay for job training, work experience, job search help and support such as work clothes or transportation.",
+   "who": "American Indian, Alaska Native and Native Hawaiian job seekers in Virginia. Ask what proof of Native identity it needs.",
+   "start": "Call 804-769-4767 or go to 5036 Indian Neck Rd and ask about the employment and training program.",
+   "phone": "804-769-4767",
+   "address": "5036 Indian Neck Rd, Indian Neck, VA 23148",
+   "url": "https://dol.gov/sites/dolgov/files/ETA/dinap/Grantees/Final%20166%20Grantees%2010.27.2023.pdf",
+   "url_label": "Labor Department grantee list (PDF)",
+   "source": "https://dol.gov/sites/dolgov/files/ETA/dinap/Grantees/Final%20166%20Grantees%2010.27.2023.pdf",
+   "checked": "2026-12-13",
+   "lat": 37.90971,
+   "lon": -77.04727,
+   "pin": "address"
+  },
+  {
+   "id": "va-tribal-liaison",
+   "name": "Virginia Indian tribal liaison, Office of the Secretary of the Commonwealth",
+   "place": "Richmond",
+   "need": "nation",
+   "access": "anyone",
+   "what": "Since 2014, state law (HB 903) has made the Secretary of the Commonwealth the Governor's liaison to Virginia's Indian tribes. The office answers questions about Virginia Indians and state recognition.",
+   "who": "Anyone with a question about Virginia's tribes or state recognition.",
+   "start": "Email soc@governor.virginia.gov.",
+   "email": "soc@governor.virginia.gov",
+   "url": "https://www.commonwealth.virginia.gov/virginia-indians/",
+   "url_label": "Virginia Indians",
+   "source": "https://www.commonwealth.virginia.gov/virginia-indians/",
+   "checked": "2026-12-13"
+  }
+ ]
+}

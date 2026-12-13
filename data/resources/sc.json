@@ -20,6 +20,26 @@
    "url_label": "advance.sc.gov",
    "source": "https://advance.sc.gov/community-resources/native-american-affairs",
    "checked": "2026-11-23"
+  },
+  {
+   "id": "sc-scidc",
+   "name": "South Carolina Indian Development Council, Inc.",
+   "place": "Rock Hill",
+   "need": "work",
+   "access": "native",
+   "what": "The U.S. Department of Labor lists it as a Native American employment and training grantee under Section 166 of the Workforce Innovation and Opportunity Act (WIOA). These programs pay for job training, work experience, job search help and support such as work clothes or transportation.",
+   "who": "American Indian, Alaska Native and Native Hawaiian job seekers in its service area. Ask what proof of Native identity it needs.",
+   "start": "Call 803-324-0259 or go to 2915 Reservation Rd and ask about the employment and training program.",
+   "phone": "803-324-0259",
+   "address": "2915 Reservation Rd, Rock Hill, SC 29730",
+   "note": "Mail goes to P.O. Box 957, Rock Hill, SC 29731. The Census Bureau places the street address in ZIP code 29730.",
+   "url": "https://dol.gov/sites/dolgov/files/ETA/dinap/Grantees/Final%20166%20Grantees%2010.27.2023.pdf",
+   "url_label": "Labor Department grantee list (PDF)",
+   "source": "https://dol.gov/sites/dolgov/files/ETA/dinap/Grantees/Final%20166%20Grantees%2010.27.2023.pdf",
+   "checked": "2026-12-13",
+   "lat": 34.91617,
+   "lon": -80.91048,
+   "pin": "address"
   }
  ]
 }
