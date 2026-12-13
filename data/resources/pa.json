@@ -1,0 +1,36 @@
+{
+ "area": "PA",
+ "records": [
+  {
+   "id": "pa-cotraic",
+   "name": "Council of Three Rivers American Indian Center",
+   "place": "Pittsburgh",
+   "need": "family",
+   "also": [
+    "school",
+    "work",
+    "elders",
+    "money"
+   ],
+   "access": "ask",
+   "what": "A Native-run nonprofit in the Pittsburgh area, incorporated in 1972. It runs Early Head Start (ages 0 to 3), Head Start and Pre-K (ages 3 to 5), an elders program, a Native American employment and training program, a food pantry and the Greater Hazelwood Family Center.",
+   "who": "The Native American community of the Greater Pittsburgh area, and other families facing the same hardships. The employment program is for Native job seekers.",
+   "start": "Call 412-782-4457 or go to 120 Charles Street, Pittsburgh, and ask for the program you need.",
+   "phone": "412-782-4457",
+   "address": "120 Charles St, Pittsburgh, PA 15238",
+   "url": "https://cotraic.org/",
+   "url_label": "cotraic.org",
+   "source": "https://cotraic.org/about",
+   "checked": "2026-12-13",
+   "more": [
+    {
+     "label": "U.S. Department of Labor list of Native employment and training (WIOA Section 166) grantees, October 2023 (PDF)",
+     "url": "https://dol.gov/sites/dolgov/files/ETA/dinap/Grantees/Final%20166%20Grantees%2010.27.2023.pdf"
+    }
+   ],
+   "lat": 40.57848,
+   "lon": -79.89225,
+   "pin": "address"
+  }
+ ]
+}

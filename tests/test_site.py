@@ -191,6 +191,24 @@ for record in build.RES + build.WORLD:
         fail(f'{path}: {record["id"]} has no source or date')
     if build.ACCESS[record['access']]['label'] not in block:
         fail(f'{path}: {record["id"]} has no label saying who can use it')
+    for field in ('address', 'ein', 'email'):
+        if record.get(field) and build.E(record[field]) not in block:
+            fail(f'{path}: {record["id"]} keeps a {field} in the data that the page does not show')
+
+# 3b. The listing field checks in scripts/mine.py catch the mistakes they are meant to catch.
+import mine  # noqa: E402
+_good = {'id': 'oh-test', 'area': 'OH', 'source': 'https://example.gov/', 'checked': '2026-12-13',
+         'address': '1 Main St, Columbus, OH 43215', 'lat': 39.96, 'lon': -83.0, 'pin': 'address', 'ein': '12-3456789'}
+if mine.listing_field_problems([_good]):
+    fail(f'mine.listing_field_problems flags a good listing: {mine.listing_field_problems([_good])}')
+for bad, why in ((dict(_good, address='P.O. Box 9, Columbus, OH 43215'), 'a P.O. box pin'),
+                 (dict(_good, address='Columbus, Ohio'), 'a pin without a street address and ZIP'),
+                 ({k: v for k, v in _good.items() if k != 'pin'}, 'a point without pin'),
+                 (dict(_good, ein='123456789'), 'a malformed EIN'),
+                 (dict(_good, source='http://example.gov/'), 'a non-https source'),
+                 (dict(_good, id='test'), 'an id without its state code')):
+    if not mine.listing_field_problems([bad]):
+        fail(f'mine.listing_field_problems misses {why}')
 
 # 4. Every Nation office is in the directory and on its own state's page, and nowhere it should not be.
 directory = pages['nations.html']

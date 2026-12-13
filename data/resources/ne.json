@@ -26,6 +26,45 @@
    "lat": 40.809,
    "lon": -96.6789,
    "pin": "town"
+  },
+  {
+   "id": "ne-commission-indian-affairs",
+   "name": "Nebraska Commission on Indian Affairs",
+   "place": "Lincoln",
+   "need": "nation",
+   "also": [
+    "community"
+   ],
+   "access": "anyone",
+   "what": "The state agency for Indian affairs in Nebraska, with offices in the state office building on K Street in Lincoln.",
+   "who": "Native people and tribes in Nebraska.",
+   "start": "Call 402-471-3475, or go to 1445 K Street, 6th floor east, Lincoln.",
+   "phone": "402-471-3475",
+   "address": "1445 K St, 6th Floor East, Lincoln, NE 68508",
+   "note": "The state contact record gives mailing ZIP code 68509-4981; the Census Bureau places the street address in 68508.",
+   "url": "https://indianaffairs.state.ne.us/",
+   "url_label": "indianaffairs.state.ne.us",
+   "source": "https://www.nebraska.gov/datastore/agency_contact/ncia.json",
+   "checked": "2026-12-13",
+   "lat": 40.80913,
+   "lon": -96.69936,
+   "pin": "address"
+  },
+  {
+   "id": "ne-ponca-wioa",
+   "name": "Ponca Tribe of Nebraska employment and training program (WIOA Section 166)",
+   "place": "Niobrara",
+   "need": "work",
+   "access": "ask",
+   "what": "The Ponca Tribe of Nebraska runs a Native American employment and training program funded by the U.S. Department of Labor under Section 166 of the Workforce Innovation and Opportunity Act: job training, work experience, job search help and support while you train.",
+   "who": "The tribe sets who it serves; most programs serve tribal members and other Native people living in the area. Ask.",
+   "start": "Call 402-490-3967 and ask for the employment and training (WIOA) program.",
+   "phone": "402-490-3967",
+   "address": "2523 Woodbine St, Niobrara, NE 68760",
+   "url": "https://dol.gov/sites/dolgov/files/ETA/dinap/Grantees/Final%20166%20Grantees%2010.27.2023.pdf",
+   "url_label": "Labor Department grantee list (PDF)",
+   "source": "https://dol.gov/sites/dolgov/files/ETA/dinap/Grantees/Final%20166%20Grantees%2010.27.2023.pdf",
+   "checked": "2026-12-13"
   }
  ]
 }

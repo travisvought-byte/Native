@@ -100,7 +100,10 @@
    "status": "todo"
   },
   "CO": {
-   "status": "todo"
+   "status": "published",
+   "office": "Colorado Commission of Indian Affairs",
+   "office_url": "https://ccia.colorado.gov/home/about-us",
+   "checked": "2026-12-13"
   },
   "CT": {
    "status": "published",
@@ -132,7 +135,8 @@
    "status": "todo"
   },
   "IA": {
-   "status": "todo"
+   "status": "todo",
+   "open": "Iowa HHS names an Office of Native American Affairs but its page gives no contact (2026-12-13); see pipeline/queue.json."
   },
   "KS": {
    "status": "todo"
@@ -141,7 +145,11 @@
    "status": "todo"
   },
   "MD": {
-   "status": "todo"
+   "status": "published",
+   "office": "Maryland Commission on Indian Affairs",
+   "office_url": "https://governor.maryland.gov/community-initiatives/ethnic-commissions/indian-affairs",
+   "checked": "2026-12-13",
+   "open": "Recognition list not read yet."
   },
   "MI": {
    "status": "todo"
@@ -159,13 +167,23 @@
    "status": "todo"
   },
   "NE": {
-   "status": "todo"
+   "status": "published",
+   "office": "Nebraska Commission on Indian Affairs",
+   "office_url": "https://www.nebraska.gov/datastore/agency_contact/ncia.json",
+   "checked": "2026-12-13",
+   "open": "Only the state's contact record was read; the commission's own site was not."
   },
   "NV": {
-   "status": "todo"
+   "status": "published",
+   "office": "Nevada Department of Native American Affairs (created as the Nevada Indian Commission)",
+   "office_url": "https://dnaa.nv.gov/",
+   "checked": "2026-12-13"
   },
   "NM": {
-   "status": "todo"
+   "status": "published",
+   "office": "New Mexico Indian Affairs Department",
+   "office_url": "https://www.iad.nm.gov/",
+   "checked": "2026-12-13"
   },
   "NY": {
    "status": "todo"
@@ -177,7 +195,10 @@
    "status": "todo"
   },
   "OR": {
-   "status": "todo"
+   "status": "published",
+   "office": "Legislative Commission on Indian Services",
+   "office_url": "https://www.oregonlegislature.gov/cis",
+   "checked": "2026-12-13"
   },
   "PA": {
    "status": "todo"
@@ -186,7 +207,10 @@
    "status": "todo"
   },
   "SD": {
-   "status": "todo"
+   "status": "published",
+   "office": "South Dakota Department of Tribal Relations",
+   "office_url": "https://sdtribalrelations.sd.gov/contact.aspx",
+   "checked": "2026-12-13"
   },
   "TN": {
    "status": "todo"
@@ -195,7 +219,10 @@
    "status": "todo"
   },
   "UT": {
-   "status": "todo"
+   "status": "published",
+   "office": "Utah Division of Indian Affairs",
+   "office_url": "https://indian.utah.gov/about/",
+   "checked": "2026-12-13"
   },
   "WA": {
    "status": "todo"
@@ -207,7 +234,8 @@
    "status": "todo"
   },
   "WY": {
-   "status": "todo"
+   "status": "todo",
+   "open": "No state Indian affairs office found on 2026-12-13; the Department of Family Services' tribal services page is listed instead."
   }
  }
 }

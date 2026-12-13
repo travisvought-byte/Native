@@ -15,7 +15,7 @@ It covers the United States in the most detail (Ohio and Michigan deepest) and i
 - `states/index.html`: also holds the U.S. map of Nation offices.
 - `help.html`: national help by need (crisis and safety, health care, recovery, family, school, housing, food and money, work, legal help, enrollment, elders, veterans, community). Each listing says who can use it, how to start, when it was checked and where it came from. A filter shows only listings that do not ask for tribal enrollment.
 - `nations.html`: the government office of every federally recognized Nation, by state, with search.
-- `states/`: a page for every state and D.C. with the Nations whose governments are there, local listings where we have them (Ohio and Michigan so far), and links to national help. The Ohio page also lists Nations with ties to Ohio whose governments are now elsewhere.
+- `states/`: a page for every state and D.C. with the Nations whose governments are there, local listings where we have them (44 states as of December 2026; `pipeline/COVERAGE.md` ranks the thinnest), and links to national help. The Ohio page also lists Nations with ties to Ohio whose governments are now elsewhere.
 - `find-your-nation.html`: tracing your family, how enrollment works, CDIB cards, DNA tests, and help for people who were adopted or in foster care.
 - `guides/`: step-by-step guides to the programs people look for most (Tribal LIHEAP, Tribal TANF, Native business help, Native language grants, NAGPRA, Native veterans, and missing and murdered Indigenous people), plus `guides/index.html`. The Tribal LIHEAP and Tribal TANF guides end with a list by state of every program the agency lists, from `data/tribal-programs.json`. Enrollment and the CDIB card are a section of `find-your-nation.html` and are listed with the guides. Each guide is written only from the official agency pages in its Sources list, with the date they were checked, and ends with the sister guides made for veterans, disabled readers, parents and families in a custody or ICWA case. The content is `TOPICS` in `scripts/build.py`; the missing and murdered guide is always listed last and never at the top of a page.
 - `community.html`: Native community centers and groups, youth councils, recovery circles and tribal colleges.
@@ -65,9 +65,13 @@ Edit the files in `data/`, never the built pages. The workflow in `.github/workf
  "who": "Who it serves, as the source says.",
  "start": "The first step a person should take.",
  "phone": "313-555-0100", "phone_note": "optional", "email": "optional", "address": "optional",
+ "ein": "optional, 12-3456789, only from the organization's own page or the IRS",
+ "lat": 42.33, "lon": -83.05, "pin": "address",
  "url": "https://...", "url_label": "optional",
  "source": "https://the page these facts were read from", "checked": "2026-11-17"}
 ```
+
+`lat`/`lon` put the listing on the map. `pin` says how the point was placed: `address` for a street address matched by the Census Bureau geocoder (the street address, ending in its ZIP code, must be in `address`; never a P.O. box), `town` for a town-level point. Leave all three out when there is no street address. `python3 scripts/mine.py check` stops on a pin without a street address, a malformed EIN or email, a source that is not https, or a state listing whose `id` does not start with its state code.
 
 `access` is one of `anyone`, `native`, `descendants`, `enrolled` or `ask`. Use what the program itself says. When it is not clear, use `ask`.
 

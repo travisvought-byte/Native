@@ -23,6 +23,48 @@
    "lat": 40.7769,
    "lon": -111.931,
    "pin": "town"
+  },
+  {
+   "id": "ut-division-indian-affairs",
+   "name": "Utah Division of Indian Affairs",
+   "place": "Salt Lake City",
+   "need": "nation",
+   "also": [
+    "community"
+   ],
+   "access": "anyone",
+   "what": "The state's Indian affairs authority. It builds working relationships among Utah's tribes and federal, state and local agencies, follows state and federal Indian legislation, and designs programs and services for Native American people in Utah.",
+   "who": "Utah's tribes and Native American people in Utah.",
+   "start": "Call 801-238-2360, or go to 350 East 500 South, Suite 200, Salt Lake City.",
+   "phone": "801-238-2360",
+   "address": "350 E 500 S, Ste 200, Salt Lake City, UT 84111",
+   "note": "The division's page prints the ZIP code as 84010; the Census Bureau places this street address in 84111.",
+   "url": "https://indian.utah.gov/",
+   "url_label": "indian.utah.gov",
+   "source": "https://indian.utah.gov/about/",
+   "checked": "2026-12-13",
+   "lat": 40.75842,
+   "lon": -111.88104,
+   "pin": "address"
+  },
+  {
+   "id": "ut-itec",
+   "name": "Indian Training and Education Center",
+   "place": "West Valley City",
+   "need": "work",
+   "access": "native",
+   "what": "The U.S. Department of Labor lists it as a Native American employment and training grantee under Section 166 of the Workforce Innovation and Opportunity Act (WIOA). These programs pay for job training, work experience, job search help and support such as work clothes or transportation.",
+   "who": "American Indian, Alaska Native and Native Hawaiian job seekers in its service area. Ask what proof of Native identity it needs.",
+   "start": "Call 801-973-6484 or go to 1455 W 2200 S and ask about the employment and training program.",
+   "phone": "801-973-6484",
+   "address": "1455 W 2200 S, Ste 100, West Valley City, UT 84119",
+   "url": "https://dol.gov/sites/dolgov/files/ETA/dinap/Grantees/Final%20166%20Grantees%2010.27.2023.pdf",
+   "url_label": "Labor Department grantee list (PDF)",
+   "source": "https://dol.gov/sites/dolgov/files/ETA/dinap/Grantees/Final%20166%20Grantees%2010.27.2023.pdf",
+   "checked": "2026-12-13",
+   "lat": 40.72355,
+   "lon": -111.93273,
+   "pin": "address"
   }
  ]
 }

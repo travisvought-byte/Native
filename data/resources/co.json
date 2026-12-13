@@ -22,6 +22,67 @@
    "lat": 39.7619,
    "lon": -104.8811,
    "pin": "town"
+  },
+  {
+   "id": "co-ccia",
+   "name": "Colorado Commission of Indian Affairs",
+   "place": "Denver",
+   "need": "nation",
+   "also": [
+    "community"
+   ],
+   "access": "anyone",
+   "what": "The state's official liaison with the Southern Ute Indian Tribe and the Ute Mountain Ute Tribe, in the Lieutenant Governor's office. It keeps in direct contact with American Indian and Alaska Native communities across Colorado, studies their needs and reviews legislation. It does not do genealogy research or issue tribal identification.",
+   "who": "Tribes and American Indian and Alaska Native people in Colorado.",
+   "start": "Find the right staff member on the commission's staff page. Mail goes to 130 State Capitol, Denver, CO 80203.",
+   "address": "130 State Capitol, Denver, CO 80203",
+   "url": "https://ccia.colorado.gov/",
+   "url_label": "ccia.colorado.gov",
+   "source": "https://ccia.colorado.gov/home/about-us",
+   "checked": "2026-12-13",
+   "more": [
+    {
+     "label": "Staff contacts",
+     "url": "https://ccia.colorado.gov/contact-us/ccia-staff"
+    },
+    {
+     "label": "Community resources the commission lists",
+     "url": "https://ccia.colorado.gov/resources/community-resources"
+    }
+   ]
+  },
+  {
+   "id": "co-denver-indian-center",
+   "name": "Denver Indian Center, Inc.",
+   "place": "Denver",
+   "need": "work",
+   "also": [
+    "community"
+   ],
+   "access": "native",
+   "what": "The U.S. Department of Labor lists it as a Native American employment and training grantee under Section 166 of the Workforce Innovation and Opportunity Act (WIOA). These programs pay for job training, work experience, job search help and support such as work clothes or transportation. The Colorado Commission of Indian Affairs describes it as a place of programs, support and cultural connection for urban American Indians that hosts community gatherings and powwows.",
+   "who": "American Indian, Alaska Native and Native Hawaiian job seekers in its service area. Ask what proof of Native identity it needs.",
+   "start": "Call 303-936-2688 or go to 4407 Morrison Rd and ask about the employment and training program.",
+   "phone": "303-936-2688",
+   "phone_note": "The Labor Department lists extension 222",
+   "address": "4407 Morrison Rd, Denver, CO 80219",
+   "url": "https://dol.gov/sites/dolgov/files/ETA/dinap/Grantees/Final%20166%20Grantees%2010.27.2023.pdf",
+   "url_label": "Labor Department grantee list (PDF)",
+   "source": "https://dol.gov/sites/dolgov/files/ETA/dinap/Grantees/Final%20166%20Grantees%2010.27.2023.pdf",
+   "checked": "2026-12-13",
+   "more": [
+    {
+     "label": "U.S. Department of Labor list of Native employment and training (WIOA Section 166) grantees, October 2023 (PDF)",
+     "url": "https://dol.gov/sites/dolgov/files/ETA/dinap/Grantees/Final%20166%20Grantees%2010.27.2023.pdf"
+    },
+    {
+     "label": "Colorado Commission of Indian Affairs community resources",
+     "url": "https://ccia.colorado.gov/resources/community-resources"
+    }
+   ],
+   "lat": 39.70307,
+   "lon": -105.04446,
+   "pin": "address"
   }
  ]
 }

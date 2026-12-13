@@ -1,0 +1,36 @@
+{
+ "area": "TN",
+ "records": [
+  {
+   "id": "tn-naia",
+   "name": "Native American Indian Association of Tennessee",
+   "place": "Nashville",
+   "need": "work",
+   "also": [
+    "school",
+    "family",
+    "community"
+   ],
+   "access": "native",
+   "what": "A Nashville nonprofit chartered under Section 501(c)(3). It helps Native people in Tennessee with job training and placement, education and literacy, and connects low-income families with help on child care, housing, health, social services and food. It also holds the yearly Tennessee Indian Education Pow Wow.",
+   "who": "Native American Indian people in Tennessee. Some help is for low-income households.",
+   "start": "Call (615) 232-9179, email NAIA@NAIATN.ORG, or go to 230 Spence Lane, Nashville.",
+   "phone": "615-232-9179",
+   "email": "naia@naiatn.org",
+   "address": "230 Spence Ln, Nashville, TN 37210",
+   "url": "https://naiatn.org/",
+   "url_label": "naiatn.org",
+   "source": "https://naiatn.org/about/",
+   "checked": "2026-12-13",
+   "more": [
+    {
+     "label": "U.S. Department of Labor list of Native employment and training (WIOA Section 166) grantees, October 2023 (PDF)",
+     "url": "https://dol.gov/sites/dolgov/files/ETA/dinap/Grantees/Final%20166%20Grantees%2010.27.2023.pdf"
+    }
+   ],
+   "lat": 36.15052,
+   "lon": -86.72184,
+   "pin": "address"
+  }
+ ]
+}

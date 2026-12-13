@@ -23,6 +23,25 @@
    "lat": 37.6906,
    "lon": -97.3458,
    "pin": "town"
+  },
+  {
+   "id": "ks-united-tribes",
+   "name": "United Tribes of Kansas and Southeast Nebraska, Inc.",
+   "place": "White Cloud",
+   "need": "work",
+   "access": "native",
+   "what": "The U.S. Department of Labor lists it as a Native American employment and training grantee under Section 166 of the Workforce Innovation and Opportunity Act (WIOA). These programs pay for job training, work experience, job search help and support such as work clothes or transportation.",
+   "who": "American Indian, Alaska Native and Native Hawaiian job seekers in its service area. Ask what proof of Native identity it needs.",
+   "start": "Call 785-595-3291 or go to 3301 Thrasher Rd and ask about the employment and training program.",
+   "phone": "785-595-3291",
+   "address": "3301 Thrasher Rd, White Cloud, KS 66094",
+   "url": "https://dol.gov/sites/dolgov/files/ETA/dinap/Grantees/Final%20166%20Grantees%2010.27.2023.pdf",
+   "url_label": "Labor Department grantee list (PDF)",
+   "source": "https://dol.gov/sites/dolgov/files/ETA/dinap/Grantees/Final%20166%20Grantees%2010.27.2023.pdf",
+   "checked": "2026-12-13",
+   "lat": 39.98723,
+   "lon": -95.36814,
+   "pin": "address"
   }
  ]
 }

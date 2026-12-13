@@ -325,6 +325,8 @@ def card(r, level=3, up=''):
              f'<dt>Who it is for</dt><dd>{E(r["who"])}</dd>', f'<dt>How to start</dt><dd>{E(r["start"])}</dd>']
     if r.get('address'):
         parts.append(f'<dt>Address</dt><dd>{E(r["address"])}</dd>')
+    if r.get('ein'):
+        parts.append(f'<dt>EIN</dt><dd>{E(r["ein"])}</dd>')
     parts.append('</dl>')
     if r.get('note'):
         parts.append(f'<p class="note">{E(r["note"])}</p>')

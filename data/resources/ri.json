@@ -1,0 +1,31 @@
+{
+ "area": "RI",
+ "records": [
+  {
+   "id": "ri-indian-council",
+   "name": "Rhode Island Indian Council, Inc.",
+   "place": "Providence",
+   "need": "work",
+   "access": "native",
+   "what": "The U.S. Department of Labor lists it as a Native American employment and training grantee under Section 166 of the Workforce Innovation and Opportunity Act (WIOA). These programs pay for job training, work experience, job search help and support such as work clothes or transportation.",
+   "who": "American Indian, Alaska Native and Native Hawaiian job seekers in its service area. Ask what proof of Native identity it needs.",
+   "start": "Call 401-781-1098 or go to 807 Broad St and ask about the employment and training program.",
+   "phone": "401-781-1098",
+   "address": "807 Broad St, Providence, RI 02907",
+   "url": "https://dol.gov/sites/dolgov/files/ETA/dinap/Grantees/Final%20166%20Grantees%2010.27.2023.pdf",
+   "url_label": "Labor Department grantee list (PDF)",
+   "source": "https://dol.gov/sites/dolgov/files/ETA/dinap/Grantees/Final%20166%20Grantees%2010.27.2023.pdf",
+   "checked": "2026-12-13",
+   "more": [
+    {
+     "label": "IRS exempt organization file for Rhode Island (CSV; EIN 05-0365099)",
+     "url": "https://www.irs.gov/pub/irs-soi/eo_ri.csv"
+    }
+   ],
+   "lat": 41.80169,
+   "lon": -71.41854,
+   "pin": "address",
+   "ein": "05-0365099"
+  }
+ ]
+}
