@@ -859,6 +859,54 @@
    "report": "https://iwgia.org/en/cambodia/5966-iw-2026-cambodia.html"
   },
   {
+   "code": "CHN",
+   "slug": "china",
+   "name": "China",
+   "peoples": "ethnic minority peoples",
+   "center": [
+    35,
+    104
+   ],
+   "zoom": 4,
+   "emergency": "110 (police) or 120 (ambulance)",
+   "welcome": "If you belong to one of China's ethnic minority peoples, including peoples who call themselves Indigenous, this page starts with the national psychological support line, the government's commission for ethnic affairs, and how to raise a rights concern with the UN's human rights experts.",
+   "intro": "China's government recognizes 55 ethnic minorities alongside the Han majority. At the 2020 census they numbered 125,467,390 people, 8.89% of the population. The government says there are no Indigenous peoples in China: its delegate told a UN committee so in October 2019, describing China as a multi-ethnic country of 56 ethnic groups. UN human rights bodies have raised concerns about ethnic minorities' rights, among them the Committee on the Elimination of Racial Discrimination in its 2018 review, which covered Xinjiang, Tibetan areas and minority languages in schools, and the UN Human Rights Office in its August 2022 assessment of the Xinjiang Uyghur Autonomous Region. China's delegation rejected the committee's concerns about detention in Xinjiang.",
+   "intro_sources": [
+    {
+     "label": "National Bureau of Statistics of China: Seventh National Population Census, Communiqué No. 2",
+     "url": "https://www.stats.gov.cn/english/PressRelease/202105/t20210510_1817187.html"
+    },
+    {
+     "label": "UN General Assembly Third Committee, summary record of 11 October 2019 (A/C.3/74/SR.16)",
+     "url": "https://digitallibrary.un.org/record/3855051/files/A_C.3_74_SR.16-EN.pdf"
+    },
+    {
+     "label": "UN Geneva: Committee on the Elimination of Racial Discrimination reviews the report of China (August 2018)",
+     "url": "https://ungeneva.org/en/news-media/meeting-summary/2018/08/committee-elimination-racial-discrimination-reviews-report-china"
+    },
+    {
+     "label": "OHCHR: CERD concluding observations on China (CERD/C/CHN/CO/14-17)",
+     "url": "https://www.ohchr.org/en/documents/concluding-observations/cerdcchnco14-17-concluding-observations-combined-fourteenth"
+    },
+    {
+     "label": "UN Digital Library: OHCHR assessment of human rights concerns in the Xinjiang Uyghur Autonomous Region (31 August 2022)",
+     "url": "https://digitallibrary.un.org/record/3985699"
+    },
+    {
+     "label": "GOV.UK travel advice: China, getting help (emergency numbers)",
+     "url": "https://www.gov.uk/foreign-travel-advice/china/getting-help"
+    }
+   ],
+   "urgent": [
+    {
+     "label": "12356 psychological assistance hotline (at least 18 hours a day)",
+     "phone": "12356",
+     "tel": "12356"
+    }
+   ],
+   "region": "Asia"
+  },
+  {
    "code": "CRI",
    "slug": "costa-rica",
    "name": "Costa Rica",

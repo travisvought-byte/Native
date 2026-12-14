@@ -1,0 +1,59 @@
+{
+ "area": "CHN",
+ "records": [
+  {
+   "id": "chn-12356",
+   "name": "12356 psychological assistance hotline (心理援助热线)",
+   "need": "safety",
+   "also": [
+    "recovery"
+   ],
+   "access": "anyone",
+   "urgent": 1,
+   "what": "China's national number for psychological support, set by the National Health Commission in December 2024. A call reaches the hotline run by local health authorities in your city or province.",
+   "who": "Anyone in mainland China.",
+   "start": "Call 12356. The commission required the number to work everywhere from May 1, 2025.",
+   "phone": "12356",
+   "tel": "12356",
+   "phone_note": "Not a 24-hour line everywhere: the commission requires each local hotline to answer at least 18 hours a day",
+   "url": "https://www.gov.cn/zhengce/zhengceku/202412/content_6994470.htm",
+   "url_label": "National Health Commission notice (in Chinese)",
+   "source": "https://www.gov.cn/zhengce/zhengceku/202412/content_6994470.htm",
+   "checked": "2026-12-14"
+  },
+  {
+   "id": "chn-neac",
+   "name": "National Ethnic Affairs Commission (国家民族事务委员会)",
+   "place": "Beijing",
+   "need": "nation",
+   "also": [
+    "legal",
+    "school"
+   ],
+   "access": "ask",
+   "what": "The central government's commission for ethnic affairs. It drafts ethnic laws and policy, supports regional ethnic autonomy, oversees minority-language translation and publishing, and plans development in ethnic minority areas.",
+   "who": "China's ethnic minority peoples and their organizations.",
+   "start": "Call the commission's information line on weekdays, 8:30 to 11:30 a.m. and 2:00 to 4:30 p.m. Beijing time. Its website is in Chinese.",
+   "phone": "(010) 6650 8231",
+   "tel": "+861066508231",
+   "address": "北京市西城区复兴门内大街甲49号, Fuxingmennei Street, Xicheng District, Beijing 100800",
+   "url": "https://www.neac.gov.cn/",
+   "url_label": "neac.gov.cn (in Chinese)",
+   "source": "https://www.neac.gov.cn/seac/xxgk/200804/1011124.shtml",
+   "checked": "2026-12-14"
+  },
+  {
+   "id": "chn-un-special-procedures",
+   "name": "UN Special Procedures: send information about a human rights violation",
+   "need": "legal",
+   "access": "anyone",
+   "what": "The UN's independent human rights experts, such as Special Rapporteurs, accept information about human rights violations and can raise a case with the government concerned. The country does not have to have ratified a treaty, and the person harmed does not have to have gone through the courts at home first.",
+   "who": "Any person, group or organization, about anyone, anywhere.",
+   "start": "Use the UN Human Rights Office's online form. By default, the names of the people harmed are included when the experts write to the government; say whether they consent to that, and tell the experts about any security risk, since they can withhold names in exceptional cases.",
+   "url": "https://spsubmission.ohchr.org/",
+   "url_label": "spsubmission.ohchr.org",
+   "source": "https://www.ohchr.org/en/special-procedures-human-rights-council/what-are-communications",
+   "checked": "2026-12-14"
+  }
+ ]
+}
