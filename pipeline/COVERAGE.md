@@ -1,8 +1,8 @@
 # Coverage report
 
-As of 2026-12-14 (the newest check date in the data). Regenerate with `python3 scripts/mine.py report`; do not edit by hand.
+As of 2026-12-19 (the newest check date in the data). Regenerate with `python3 scripts/mine.py report`; do not edit by hand.
 
-220 hand-checked listings, 602 federally recognized Nation offices, 48 state-recognized Nations, 1144 clinics and 33 tribal colleges. Listing evidence: 138 from a government page, 65 from the organization's own site, 17 from another site (some are foreign government sites the check cannot tell apart; re-read these first).
+221 hand-checked listings, 602 federally recognized Nation offices, 48 state-recognized Nations, 1144 clinics and 33 tribal colleges. Listing evidence: 139 from a government page, 65 from the organization's own site, 17 from another site (some are foreign government sites the check cannot tell apart; re-read these first).
 
 ## Datasets
 
