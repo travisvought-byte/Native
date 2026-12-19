@@ -314,6 +314,37 @@ def actions(r):
     return out
 
 
+# Words that tell Spanish or Portuguese text from English, so a listing written in the country's own language can be
+# marked with its language (lang="es" / "pt") for screen readers and translation tools. An English gloss in brackets
+# at the end stays English.
+_LANG_WORDS = {
+    'es': set('de la el los las para con por una un del que en y o su sus se es al gratuita personas pueblos indígenas'.split()),
+    'pt': set('de da do dos das para com por uma um que em e ou sua seu se é ao gratuita pessoas povos indígenas'.split()),
+    'en': set('the and for of to with by a an in or is are your you free people anyone'.split()),
+}
+COUNTRY_LANG = {c['code']: c.get('lang') for c in COUNTRIES}
+
+
+def _looks(text, lang):
+    w = re.findall(r"[a-záéíóúñãõâêôçü]+", text.lower())
+    if len(w) < 2:
+        return False
+    return sum(x in _LANG_WORDS[lang] for x in w) > sum(x in _LANG_WORDS['en'] for x in w)
+
+
+def L(text, area=None):
+    """Escape text; where the listing's country has its own language and the text is in it, mark it."""
+    lang = COUNTRY_LANG.get(area)
+    if not lang or not text:
+        return E(text)
+    m = re.match(r'^(.*?)\s*\(([^()]*)\)\s*$', text, re.S)
+    if m and _looks(m.group(1), lang) and not _looks(m.group(2), lang):
+        return f'<span lang="{lang}">{E(m.group(1))}</span> ({E(m.group(2))})'
+    if _looks(text, lang):
+        return f'<span lang="{lang}">{E(text)}</span>'
+    return E(text)
+
+
 def card(r, level=3, up=''):
     h = f'h{level}'
     access = ACCESS[r['access']]
@@ -321,8 +352,8 @@ def card(r, level=3, up=''):
     if r.get('place'):
         tags += f' <span class="tag place">{E(r["place"])}</span>'
     parts = [f'<article class="card" id="r-{r["id"]}" data-access="{r["access"]}">',
-             f'<{h}>{E(r["name"])}</{h}>', f'<p class="tags">{tags}</p>', f'<p>{E(r["what"])}</p>', '<dl>',
-             f'<dt>Who it is for</dt><dd>{E(r["who"])}</dd>', f'<dt>How to start</dt><dd>{E(r["start"])}</dd>']
+             f'<{h}>{L(r["name"], r.get("area"))}</{h}>', f'<p class="tags">{tags}</p>', f'<p>{L(r["what"], r.get("area"))}</p>', '<dl>',
+             f'<dt>Who it is for</dt><dd>{L(r["who"], r.get("area"))}</dd>', f'<dt>How to start</dt><dd>{L(r["start"], r.get("area"))}</dd>']
     if r.get('address'):
         parts.append(f'<dt>Address</dt><dd>{E(r["address"])}</dd>')
     if r.get('ein'):
@@ -613,7 +644,7 @@ def page(path, title, description, body, head='', noindex=False):
 <meta property="og:image" content="{E(SITE['base_url'])}assets/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{E(SITE['name'])}: a map of Nation government offices across the United States">
 <meta name="twitter:card" content="summary_large_image">
 {structured_data(path, title, description, canonical)}
-<link rel="icon" href="{up}assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="{up}assets/site.css?v=20261130">
+<link rel="icon" href="{up}assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="{up}assets/site.css?v=20261219">
 <script>window.goatcounter={{path:function(p){{return "/"+location.hostname.replace(/^www\\./,"")+p.replace(/[?#].*$/,"")}},referrer:function(){{try{{var u=new URL(document.referrer);return u.origin+u.pathname}}catch(e){{return ""}}}}}};</script><script data-goatcounter="{E(SITE['counter'])}" async src="https://gc.zgo.at/count.js"></script>
 <script src="{up}assets/site.js" defer></script>{head}</head>
 <body><a class="skip" href="#main">Skip to main content</a>
@@ -2236,6 +2267,19 @@ def who_panels():
     return f'<section class="who-sec" aria-labelledby="paths-h"><h2 id="paths-h">Start where you are</h2><div class="paths who">{out}</div></section>'
 
 
+def spanish_home():
+    """A short Spanish door on the home page for Indigenous visitors from Latin America (Search Console showed
+    Spanish searches such as "indigenas colombia" reaching the site, December 2026)."""
+    es = [c for c in COUNTRIES if c.get('lang') == 'es' and c.get('slug')]
+    items = ''.join(f'<li><a href="world/{c["slug"]}.html"><strong>{E(c["name"])}</strong><span>{E(c["peoples"])}</span></a></li>' for c in es)
+    return (f'<section class="es-home" lang="es" aria-labelledby="es-home-h"><h2 id="es-home-h">En español: pueblos indígenas de América Latina</h2>'
+            '<p>Si usted es indígena en México, Centroamérica o Sudamérica, elija su país. Cada página empieza con un resumen en español '
+            'y la ayuda que pudimos confirmar, con su fuente: líneas de crisis, organizaciones de los pueblos y su gobierno, y números de emergencia.</p>'
+            f'<ul class="needs world-cards es-countries">{items}</ul>'
+            '<p>¿Vive en Estados Unidos? El mapa de arriba muestra naciones, clínicas y centros comunitarios cerca de usted; '
+            'muchos servicios no piden credencial tribal.</p></section>')
+
+
 def build_home():
     data = finder_data()
     country_opts = ''.join(f'<option value="{c["code"]}">{E(c["name"])}</option>' for c in COUNTRIES)
@@ -2248,7 +2292,8 @@ def build_home():
     world_cards = country_cards('world/', lines=False)
     body = f'''<section class="finder" aria-labelledby="find-h">
 <div class="finder-head"><h1 id="find-h">Find help, your Nation and your people</h1>
-<p class="lede">A free map for First Peoples: Nations, clinics, community centers, tribal colleges, tribal lands and historic sites. Tap a place to call, get directions or open its website. <span class="dedication">{E(SITE['dedication'])}</span></p></div>
+<p class="lede">A free map for First Peoples: Nations, clinics, community centers, tribal colleges, tribal lands and historic sites. Tap a place to call, get directions or open its website. <span class="dedication">{E(SITE['dedication'])}</span></p>
+<p class="es-line"><span lang="es">¿Habla español? <a href="#es-home-h">Pueblos indígenas de América Latina, país por país</a></span> · <span lang="pt">Em português: <a href="world/brazil.html">Brasil</a></span></p></div>
 {who_chooser()}
 <form class="finder-controls" role="search" onsubmit="return false">
 <p class="ctl"><label for="f-country">Where</label> <select id="f-country">{country_opts}</select></p>
@@ -2272,6 +2317,7 @@ def build_home():
 </div></div>
 <noscript><p class="panel">The map needs JavaScript. Everything on it is also on the <a href="states/index.html">state pages</a>, the <a href="nations.html">Nations directory</a> and the <a href="world/index.html">country pages</a>.</p></noscript>
 </section>
+{spanish_home()}
 {who_panels()}
 {topics_panel(level=2)}
 <section aria-labelledby="world-h"><h2 id="world-h">First Peoples around the world</h2>
@@ -2292,6 +2338,40 @@ EARTH_PLACES = {slug: slug for slug in ('argentina', 'australia', 'brazil', 'can
 EARTH_PLACES['aotearoa-new-zealand'] = 'new-zealand'
 
 
+# Section names in Spanish, for the "En español" summary at the top of each Spanish-speaking country page.
+NEED_ES = {'safety': 'Crisis y seguridad', 'health': 'Salud', 'recovery': 'Recuperación y bienestar',
+           'family': 'Niñez, juventud y familia', 'school': 'Escuela y becas', 'housing': 'Vivienda',
+           'money': 'Comida, dinero y cuentas', 'work': 'Trabajo y capacitación', 'legal': 'Ayuda legal y derechos',
+           'nation': 'Pueblos, naciones y sus gobiernos', 'elders': 'Personas mayores', 'veterans': 'Veteranos',
+           'community': 'Comunidad y cultura'}
+
+
+def emergency_line(c):
+    line = f'<p>In immediate danger, call {E(c["emergency"])}.'
+    if c.get('emergency_source'):
+        src = c['emergency_source']
+        line += f' <span class="meta">Source: <a href="{E(src["url"])}">{E(src["label"])}</a>, checked {nice_date(src["checked"])}.</span>'
+    return line + '</p>'
+
+
+def spanish_summary(c, recs):
+    es = c.get('es')
+    if not es:
+        return ''
+    have = [n['key'] for n in NEED_LIST if any(r['need'] == n['key'] for r in recs)]
+    jump = ' · '.join(f'<a href="#{k}">{E(NEED_ES[k])}</a>' for k in have)
+    out = (f'<section class="panel es" lang="es" aria-labelledby="es-h"><h2 id="es-h">En español</h2>'
+           f'<p>{E(es["welcome"])}</p><p>{E(es["intro"])}</p>')
+    if es.get('emergency'):
+        out += f'<p><strong>En una emergencia, llame al {E(es["emergency"])}.</strong></p>'
+    if jump:
+        out += f'<p>En esta página: {jump}.</p>'
+    out += ('<p class="meta">El resto de la página está en inglés. Cada servicio aparece con su nombre oficial, '
+            'su fuente y la fecha en que lo revisamos. Si conoce un programa o una corrección, '
+            f'escríbanos a <a href="mailto:{E(SITE["email"])}">{E(SITE["email"])}</a>.</p></section>')
+    return out
+
+
 def build_world():
     up = '../'
     cards = ''
@@ -2302,6 +2382,7 @@ def build_world():
         h1 = (f'{c["name"]}: help and community for {c["peoples"]}' if recs else f'{c["peoples"]} in {c["name"]}: where to start')
         body = (f'<p class="crumb"><a href="index.html">All countries</a></p><h1>{E(h1)}</h1>'
                 + (f'<p class="lede">{E(c["welcome"])}</p><p>{E(c["intro"])}</p>' if c.get('welcome') else f'<p class="lede">{E(c["intro"])}</p>'))
+        body += spanish_summary(c, recs)
         if c.get('intro_sources'):
             body += '<p class="meta">Sources: ' + ' · '.join(f'<a href="{E(s["url"])}">{E(s["label"])}</a>' for s in c['intro_sources']) + '.</p>'
         if c.get('report'):
@@ -2314,7 +2395,7 @@ def build_world():
                 label = 'Peoples, Nations and their governments' if need['key'] == 'nation' else need['label']
                 body += (f'<section class="need" id="{need["key"]}" aria-labelledby="h-{need["key"]}"><h2 id="h-{need["key"]}">{need_icon(need["key"], up, "ico hico")}{E(label)}</h2>'
                          '<div class="cards">' + ''.join(card(r, 3, up) for r in here) + '</div>'
-                         + (f'<p>In immediate danger, call {E(c["emergency"])}.</p>' if need['key'] == 'safety' and c.get('emergency') else '')
+                         + (emergency_line(c) if need['key'] == 'safety' and c.get('emergency') else '')
                          + '</section>')
         if c['code'] == 'CAN':
             fns = CA_PLACES['first_nations']
@@ -2337,7 +2418,7 @@ def build_world():
                     + f' <span class="where">{E(n.get("province", ""))}</span></li>' for n in regions[region]) + '</ul>'
             body += f'<p class="meta">From <a href="{E(inuit["source_page"])}">Inuit Communities Location</a>, {E(inuit["publisher"])}, retrieved {nice_date(CA_PLACES["retrieved"])}.</p></section>'
         if c.get('emergency') and not any(r['need'] == 'safety' for r in recs):
-            body += f'<p>In immediate danger, call {E(c["emergency"])}.</p>'
+            body += emergency_line(c)
         if c['slug'] in EARTH_PLACES:
             body += (f'<p>Everyday life in {E(c["name"])}: <a href="https://earthrules.org/places/{EARTH_PLACES[c["slug"]]}.html">Earth Rules: {E(c["name"])}</a> '
                      'gives the country at a glance, with its emergency numbers and help lines.</p>')

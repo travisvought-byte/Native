@@ -363,3 +363,7 @@ ol.steps .ico{width:1.3em;height:1.3em;vertical-align:-.28em}
 /* Step-by-step guides (guides/): buttons outside a card still wrap with room between them, one per row on a phone. */
 .guide .actions{display:flex;flex-wrap:wrap;gap:8px}
 @media (max-width:640px){.guide .actions .btn{flex:1 1 100%}}
+/* Spanish doors (December 19, 2026): the home page line and section, and the summary on each Spanish-speaking country page */
+.es-line{margin:6px 0 0;font-size:17px}
+.panel.es{border-left:6px solid var(--leaf)}
+.es-home{margin-top:28px}

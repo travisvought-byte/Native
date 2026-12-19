@@ -92,7 +92,14 @@
      "tel": "+528009112000"
     }
    ],
-   "region": "North America"
+   "region": "North America",
+   "lang": "es",
+   "es": {
+    "welcome": "Si usted pertenece a uno de los pueblos indígenas de México o al pueblo afromexicano, empiece por el Instituto Nacional de los Pueblos Indígenas (INPI), la autoridad federal para sus pueblos, con oficinas en los estados y Centros Coordinadores en las regiones indígenas.",
+    "intro": "El INPI cuenta 68 pueblos indígenas y el pueblo afromexicano. Unos 25.7 millones de personas en México se reconocen como indígenas, y 7.4 millones hablan una lengua indígena.",
+    "note": "Spanish summary of the welcome and intro above, translated for this site from the same sources, December 19, 2026.",
+    "emergency": "911"
+   }
   },
   {
    "code": "AUS",
@@ -197,7 +204,7 @@
     -52
    ],
    "zoom": 4,
-   "emergency": null,
+   "emergency": "190 or 911 for police, 192 for an ambulance, 193 for fire",
    "welcome": "If you are Indigenous in Brazil, this page starts with the agency responsible for your people's rights, including land demarcation and legal assistance.",
    "intro": "The Fundação Nacional dos Povos Indígenas (Funai) is the Brazilian state's official Indigenous agency. Its mission is to protect and promote the rights of Indigenous peoples in Brazil, and its headquarters are in Brasília.",
    "intro_sources": [
@@ -214,7 +221,13 @@
     }
    ],
    "region": "Latin America",
-   "report": "https://iwgia.org/en/brazil/5981-iw-2026-brazil.html"
+   "report": "https://iwgia.org/en/brazil/5981-iw-2026-brazil.html",
+   "emergency_source": {
+    "label": "UK government travel advice: getting help in Brasil",
+    "url": "https://www.gov.uk/foreign-travel-advice/brazil/getting-help",
+    "checked": "2026-12-19"
+   },
+   "lang": "pt"
   },
   {
    "code": "PER",
@@ -226,7 +239,7 @@
     -75
    ],
    "zoom": 5,
-   "emergency": null,
+   "emergency": "105 for police, 106 for an ambulance, 116 for fire",
    "welcome": "If you are Quechua, Aymara or from another of Peru's Indigenous peoples, this page is a start: background on land, rights and recent events from The Indigenous World, and a free mental health line.",
    "intro": "Peru officially recognizes 47 Indigenous languages, spoken by 55 peoples. In the 2017 census almost six million people, just over a quarter of the population, identified as Indigenous; most identified as Quechua or Aymara.",
    "intro_sources": [
@@ -243,7 +256,19 @@
     }
    ],
    "region": "Latin America",
-   "report": "https://iwgia.org/en/peru/5994-iw-2026-peru.html"
+   "report": "https://iwgia.org/en/peru/5994-iw-2026-peru.html",
+   "lang": "es",
+   "es": {
+    "welcome": "Si usted es quechua, aimara o de otro de los pueblos indígenas del Perú, esta página es un comienzo: información sobre tierras, derechos y hechos recientes de El Mundo Indígena (IWGIA) y una línea gratuita de salud mental.",
+    "intro": "El Perú reconoce oficialmente 47 lenguas indígenas, habladas por 55 pueblos. En el censo de 2017 casi seis millones de personas, poco más de una cuarta parte de la población, se identificaron como indígenas; la mayoría como quechuas o aimaras.",
+    "note": "Spanish summary of the welcome and intro above, translated for this site from the same sources, December 19, 2026.",
+    "emergency": "105 para policía, 106 para ambulancia, 116 para bomberos"
+   },
+   "emergency_source": {
+    "label": "UK government travel advice: getting help in Perú",
+    "url": "https://www.gov.uk/foreign-travel-advice/peru/getting-help",
+    "checked": "2026-12-19"
+   }
   },
   {
    "code": "GTM",
@@ -266,7 +291,13 @@
    ],
    "urgent": [],
    "region": "Latin America",
-   "report": "https://iwgia.org/en/guatemala/5987-iw-2026-guatemala.html"
+   "report": "https://iwgia.org/en/guatemala/5987-iw-2026-guatemala.html",
+   "lang": "es",
+   "es": {
+    "welcome": "Si usted es k'iche', kaqchikel, mam, q'eqchi' o de otro de los pueblos indígenas de Guatemala, esta página apenas comienza: tiene información sobre tierras, derechos y hechos recientes de El Mundo Indígena (IWGIA).",
+    "intro": "Más de cuatro de cada diez personas en Guatemala son indígenas, la mayoría de los pueblos mayas, entre ellos los k'iche', kaqchikel, mam y q'eqchi'. La población proyectada para 2025 era de 18.8 millones, el 43.75 % indígena.",
+    "note": "Spanish summary of the welcome and intro above, translated for this site from the same sources, December 19, 2026."
+   }
   },
   {
    "code": "CHL",
@@ -278,7 +309,7 @@
     -71.5
    ],
    "zoom": 5,
-   "emergency": null,
+   "emergency": "133 for police, 131 for an ambulance, 132 for fire",
    "welcome": "If you belong to one of Chile's Indigenous peoples, start with CONADI, the state body for Indigenous development and land programs, which takes questions online and in its offices.",
    "intro": "Chile's Indigenous Law (Ley 19.253) of 1993 recognizes nine Indigenous peoples and created the National Corporation for Indigenous Development (CONADI), which runs Indigenous development programs and has its national office in Temuco.",
    "intro_sources": [
@@ -294,7 +325,19 @@
      "tel": "*4141"
     }
    ],
-   "region": "Latin America"
+   "region": "Latin America",
+   "lang": "es",
+   "es": {
+    "welcome": "Si usted pertenece a uno de los pueblos indígenas de Chile, empiece por la CONADI, el organismo del Estado para el desarrollo indígena y los programas de tierras, que atiende consultas en línea y en sus oficinas.",
+    "intro": "La Ley Indígena de Chile (Ley 19.253) de 1993 reconoce nueve pueblos indígenas y creó la Corporación Nacional de Desarrollo Indígena (CONADI), que administra programas de desarrollo indígena y tiene su oficina nacional en Temuco.",
+    "note": "Spanish summary of the welcome and intro above, translated for this site from the same sources, December 19, 2026.",
+    "emergency": "133 para policía (Carabineros), 131 para ambulancia, 132 para bomberos"
+   },
+   "emergency_source": {
+    "label": "UK government travel advice: getting help in Chile",
+    "url": "https://www.gov.uk/foreign-travel-advice/chile/getting-help",
+    "checked": "2026-12-19"
+   }
   },
   {
    "code": "GRL",
@@ -489,7 +532,7 @@
     -73.5
    ],
    "zoom": 5,
-   "emergency": null,
+   "emergency": "123 for police or an ambulance, 119 for fire",
    "welcome": "If you belong to one of Colombia's Indigenous peoples, on the coasts, in the Amazon, on the Orinoco plains or in the Andes, start with ONIC, the national organization of Indigenous peoples.",
    "intro": "Colombia is home to some 115 Indigenous peoples, living on the Caribbean and Pacific coasts, in the Amazon, on the Orinoco plains and in the Andes. In 2025 a decree created Indigenous Territorial Entities, Indigenous governments with powers over health, education, justice and land.",
    "intro_sources": [
@@ -510,7 +553,19 @@
     }
    ],
    "region": "Latin America",
-   "report": "https://iwgia.org/en/colombia/5983-iw-2026-colombia.html"
+   "report": "https://iwgia.org/en/colombia/5983-iw-2026-colombia.html",
+   "lang": "es",
+   "es": {
+    "welcome": "Si usted pertenece a uno de los pueblos indígenas de Colombia, en las costas, la Amazonía, la Orinoquía o los Andes, empiece por la ONIC, la organización nacional de los pueblos indígenas.",
+    "intro": "En Colombia viven unos 115 pueblos indígenas, en las costas del Caribe y del Pacífico, la Amazonía, la Orinoquía y los Andes. En 2025 un decreto creó las Entidades Territoriales Indígenas, gobiernos indígenas con competencias en salud, educación, justicia y tierras.",
+    "note": "Spanish summary of the welcome and intro above, translated for this site from the same sources, December 19, 2026.",
+    "emergency": "123 para policía o ambulancia, 119 para bomberos"
+   },
+   "emergency_source": {
+    "label": "UK government travel advice: getting help in Colombia",
+    "url": "https://www.gov.uk/foreign-travel-advice/colombia/getting-help",
+    "checked": "2026-12-19"
+   }
   },
   {
    "code": "ECU",
@@ -539,7 +594,13 @@
     }
    ],
    "region": "Latin America",
-   "report": "https://www.iwgia.org/en/news/iw-2026-ecuador?lang=en"
+   "report": "https://www.iwgia.org/en/news/iw-2026-ecuador?lang=en",
+   "lang": "es",
+   "es": {
+    "welcome": "Si usted pertenece a una de las nacionalidades indígenas del Ecuador, en la Sierra, la Amazonía o la Costa, empiece por la CONAIE y sus organizaciones regionales: Ecuarunari, Confeniae y Conaice.",
+    "intro": "El Ecuador tiene 14 nacionalidades indígenas: 1.301.887 personas, el 7,7 % de la población. Cerca de dos de cada tres viven en la Sierra, una cuarta parte en la Amazonía y el resto en la Costa.",
+    "note": "Spanish summary of the welcome and intro above, translated for this site from the same sources, December 19, 2026."
+   }
   },
   {
    "code": "BOL",
@@ -562,7 +623,13 @@
    ],
    "urgent": [],
    "region": "Latin America",
-   "report": "https://iwgia.org/en/bolivia/5980-iw-2026-bolivia.html"
+   "report": "https://iwgia.org/en/bolivia/5980-iw-2026-bolivia.html",
+   "lang": "es",
+   "es": {
+    "welcome": "Si usted es quechua, aimara o de otro de los pueblos indígenas de Bolivia, esta página apenas comienza: tiene información sobre tierras, derechos y hechos recientes de El Mundo Indígena (IWGIA).",
+    "intro": "Bolivia reconoce 36 pueblos indígenas y se define como un Estado plurinacional. En el censo de 2012, el 41 % de las personas mayores de 15 años era de origen indígena, y el instituto nacional de estadística proyectó un 48 % para 2017. La mayoría de los indígenas de los Andes son quechuas o aimaras.",
+    "note": "Spanish summary of the welcome and intro above, translated for this site from the same sources, December 19, 2026."
+   }
   },
   {
    "code": "IND",
@@ -729,7 +796,7 @@
     -63.6
    ],
    "zoom": 4,
-   "emergency": null,
+   "emergency": "911 or 101 for police, 107 for an ambulance, 100 for fire",
    "welcome": "If you belong to one of Argentina's pueblos originarios, start with INAI, the national institute for Indigenous affairs.",
    "intro": "Argentina's 2022 census counted 1,306,730 people who identify as Indigenous, 2.9% of the population, belonging to 58 peoples.",
    "intro_sources": [
@@ -746,7 +813,19 @@
     }
    ],
    "region": "Latin America",
-   "report": "https://www.iwgia.org/en/news/iw-2026-argentina"
+   "report": "https://www.iwgia.org/en/news/iw-2026-argentina",
+   "lang": "es",
+   "es": {
+    "welcome": "Si usted pertenece a uno de los pueblos originarios de la Argentina, empiece por el INAI, el Instituto Nacional de Asuntos Indígenas.",
+    "intro": "El censo 2022 de la Argentina contó 1.306.730 personas que se reconocen indígenas, el 2,9 % de la población, pertenecientes a 58 pueblos.",
+    "note": "Spanish summary of the welcome and intro above, translated for this site from the same sources, December 19, 2026.",
+    "emergency": "911 o 101 para policía, 107 para ambulancia, 100 para bomberos"
+   },
+   "emergency_source": {
+    "label": "UK government travel advice: getting help in Argentina",
+    "url": "https://www.gov.uk/foreign-travel-advice/argentina/getting-help",
+    "checked": "2026-12-19"
+   }
   },
   {
    "code": "PRY",
@@ -775,7 +854,14 @@
     }
    ],
    "region": "Latin America",
-   "report": "https://iwgia.org/en/paraguay/5993-iw-2026-paraguay.html"
+   "report": "https://iwgia.org/en/paraguay/5993-iw-2026-paraguay.html",
+   "lang": "es",
+   "es": {
+    "welcome": "Si usted pertenece a uno de los pueblos indígenas del Paraguay, esta página es un comienzo: información sobre tierras, derechos y hechos recientes de El Mundo Indígena (IWGIA) y una línea gratuita de salud mental.",
+    "intro": "El censo 2022 del Paraguay contó 140.206 personas indígenas, el 2,29 % de la población, pertenecientes a 19 pueblos.",
+    "note": "Spanish summary of the welcome and intro above, translated for this site from the same sources, December 19, 2026.",
+    "emergency": "911"
+   }
   },
   {
    "code": "PAN",
@@ -804,7 +890,13 @@
     }
    ],
    "region": "Latin America",
-   "report": "https://iwgia.org/es/panama/6080-mi-2026-panama.html"
+   "report": "https://iwgia.org/es/panama/6080-mi-2026-panama.html",
+   "lang": "es",
+   "es": {
+    "welcome": "Si usted es ngäbe, buglé, gunadule, emberá, wounaan, naso tjër di, bribri o bokota, esta página es un comienzo: información sobre tierras, derechos y hechos recientes de El Mundo Indígena (IWGIA) y una línea gratuita de apoyo.",
+    "intro": "El censo de 2023 de Panamá registró ocho pueblos indígenas: ngäbe, buglé, gunadule, emberá, wounaan, naso tjër di, bribri y bokota. Juntos son el 17.2 % de la población, 698,114 personas.",
+    "note": "Spanish summary of the welcome and intro above, translated for this site from the same sources, December 19, 2026."
+   }
   },
   {
    "code": "THA",
@@ -933,7 +1025,14 @@
     }
    ],
    "region": "Latin America",
-   "report": null
+   "report": null,
+   "lang": "es",
+   "es": {
+    "welcome": "Si usted es bribri, cabécar, maleku, ngöbe, huetar, brunca, térraba o chorotega, esta página apenas comienza, con una línea de apoyo psicológico que atiende las 24 horas.",
+    "intro": "Costa Rica reconoce ocho pueblos indígenas: bribri, cabécar, maleku, ngöbe, huetar, brunca (boruca), térraba (teribe) y chorotega. Viven en 24 territorios indígenas en todo el país.",
+    "note": "Spanish summary of the welcome and intro above, translated for this site from the same sources, December 19, 2026.",
+    "emergency": "911"
+   }
   },
   {
    "code": "TZA",
