@@ -42,6 +42,27 @@
    "lon": -74.0708,
    "pin": "town",
    "checked": "2026-11-20"
+  },
+  {
+   "id": "col-mininterior-asuntos-indigenas",
+   "name": "Dirección de Asuntos Indígenas, Rom y Minorías (Ministerio del Interior)",
+   "place": "Bogotá",
+   "need": "nation",
+   "also": [
+    "legal"
+   ],
+   "access": "indigenous",
+   "what": "La oficina del Ministerio del Interior que propone la política pública para los pueblos indígenas y Rom, coordina el diálogo político con ellos, lleva el registro de comunidades, resguardos y autoridades tradicionales, y apoya la consulta previa. (The Interior Ministry office for Indigenous and Rom peoples: policy, dialogue, the register of communities, reserves and traditional authorities, and prior consultation.)",
+   "who": "Pueblos, comunidades y autoridades indígenas y Rom de Colombia. (Indigenous and Rom peoples, communities and authorities in Colombia.)",
+   "start": "Llame o escriba al servicio al ciudadano del Ministerio del Interior y pida la Dirección de Asuntos Indígenas, Rom y Minorías.",
+   "phone": "+57 601 242 74 00",
+   "tel": "+576012427400",
+   "email": "servicioalciudadano@mininterior.gov.co",
+   "address": "Carrera 8 No. 7-83, Bogotá, D.C. (Sede Principal, La Giralda)",
+   "url": "https://www.mininterior.gov.co/direccion-de-asuntos-indigenas-rom-y-minorias/",
+   "url_label": "mininterior.gov.co: Asuntos Indígenas, Rom y Minorías",
+   "source": "https://www.mininterior.gov.co/direccion-de-asuntos-indigenas-rom-y-minorias/",
+   "checked": "2026-12-19"
   }
  ]
 }
