@@ -1,0 +1,27 @@
+{
+ "area": "GTM",
+ "records": [
+  {
+   "id": "gtm-demi",
+   "name": "Defensoría de la Mujer Indígena (DEMI)",
+   "place": "Guatemala",
+   "need": "safety",
+   "also": [
+    "legal",
+    "family"
+   ],
+   "access": "indigenous",
+   "urgent": 1,
+   "what": "Dependencia de la Presidencia de la República para las mujeres y niñas mayas, garífunas y xinkas. Atiende casos con sus unidades social, psicológica y jurídica, y tiene oficinas regionales. La línea 1529 es gratuita para denunciar violencia contra la mujer indígena, con atención en mam, q'eqchi', kaqchikel y k'iche'. (The Presidency's office for Maya, Garífuna and Xinka women and girls: social, psychological and legal help with cases, regional offices, and a free line, 1529, to report violence, answered in Mam, Q'eqchi', Kaqchikel and K'iche'.)",
+   "who": "Mujeres y niñas mayas, garífunas y xinkas en Guatemala. (Maya, Garífuna and Xinka women and girls in Guatemala.)",
+   "start": "Llame gratis al 1529 para denunciar violencia, o a la oficina central al (502) 2315-8610. En una emergencia, llame al 110 o 120 (Policía Nacional Civil).",
+   "phone": "1529",
+   "tel": "1529",
+   "url": "https://www.demi.gob.gt/",
+   "url_label": "demi.gob.gt",
+   "source": "https://www.demi.gob.gt/",
+   "source_also": "https://agn.gt/habilitan-el-1529-para-prevencion-de-violencia-contra-la-mujer-indigena/",
+   "checked": "2026-12-19"
+  }
+ ]
+}

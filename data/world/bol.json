@@ -1,0 +1,28 @@
+{
+ "area": "BOL",
+ "records": [
+  {
+   "id": "bol-defensoria-del-pueblo",
+   "name": "Defensoría del Pueblo del Estado Plurinacional de Bolivia",
+   "place": "La Paz",
+   "need": "legal",
+   "also": [
+    "nation",
+    "safety"
+   ],
+   "access": "anyone",
+   "what": "La institución del Estado que vela por los derechos humanos. Por ley debe promover la defensa de los derechos de las naciones y pueblos indígena originario campesinos, y puede actuar cuando una decisión del Estado afecta sus formas de organización, usos y costumbres. Recibir una denuncia es gratuito y no hace falta abogado. (Bolivia's human rights ombudsman. By law it defends the rights of Indigenous nations and peoples; complaints are free and need no lawyer.)",
+   "who": "Cualquier persona en Bolivia, y las naciones y pueblos indígena originario campesinos. (Anyone in Bolivia, and Indigenous nations and peoples.)",
+   "start": "Llame a la oficina central al +591 2 211 3600, o gratis desde Bolivia al 800 10 8004. Puede presentar una denuncia por carta o de palabra; no puede ser anónima y, salvo excepciones, debe hacerse dentro de un año del hecho.",
+   "phone": "+591 2 211 3600",
+   "tel": "+59122113600",
+   "email": "correspondencia@defensoria.gob.bo",
+   "address": "Calle Colombia N° 440, Zona San Pedro, La Paz (Oficina Central)",
+   "url": "https://www.defensoria.gob.bo/",
+   "url_label": "defensoria.gob.bo",
+   "source": "https://www.defensoria.gob.bo/",
+   "source_also": "https://www.defensoria.gob.bo/uploads/files/cartilla-defensoria-del-pueblo.pdf",
+   "checked": "2026-12-19"
+  }
+ ]
+}

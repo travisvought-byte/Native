@@ -280,8 +280,8 @@
     -90.3
    ],
    "zoom": 7,
-   "emergency": null,
-   "welcome": "If you are K'iche', Kaqchikel, Mam, Q'eqchi' or from another of Guatemala's Indigenous peoples, this page is just beginning: it has background on land, rights and recent events from The Indigenous World.",
+   "emergency": "110 or 120 for police, 122 or 123 for firefighters, 125 for the Red Cross",
+   "welcome": "If you are K'iche', Kaqchikel, Mam, Q'eqchi' or from another of Guatemala's Indigenous peoples, this page is just beginning. Maya, Garífuna and Xinka women and girls can call the Defensoría de la Mujer Indígena (DEMI) free at 1529. The page also has background on land, rights and recent events from The Indigenous World.",
    "intro": "More than four in ten people in Guatemala are Indigenous, most of them from the Maya peoples, among them the K'iche', Kaqchikel, Mam and Q'eqchi'. Guatemala's population was projected at 18.8 million for 2025, 43.75% of them Indigenous.",
    "intro_sources": [
     {
@@ -294,9 +294,15 @@
    "report": "https://iwgia.org/en/guatemala/5987-iw-2026-guatemala.html",
    "lang": "es",
    "es": {
-    "welcome": "Si usted es k'iche', kaqchikel, mam, q'eqchi' o de otro de los pueblos indígenas de Guatemala, esta página apenas comienza: tiene información sobre tierras, derechos y hechos recientes de El Mundo Indígena (IWGIA).",
+    "welcome": "Si usted es k'iche', kaqchikel, mam, q'eqchi' o de otro de los pueblos indígenas de Guatemala, esta página apenas comienza. Las mujeres y niñas mayas, garífunas y xinkas pueden llamar gratis a la Defensoría de la Mujer Indígena (DEMI) al 1529. También tiene información sobre tierras, derechos y hechos recientes de El Mundo Indígena (IWGIA).",
     "intro": "Más de cuatro de cada diez personas en Guatemala son indígenas, la mayoría de los pueblos mayas, entre ellos los k'iche', kaqchikel, mam y q'eqchi'. La población proyectada para 2025 era de 18.8 millones, el 43.75 % indígena.",
-    "note": "Spanish summary of the welcome and intro above, translated for this site from the same sources, December 19, 2026."
+    "note": "Spanish summary of the welcome and intro above, translated for this site from the same sources, December 19, 2026.",
+    "emergency": "110 o 120 para la policía, 122 o 123 para bomberos, 125 para la Cruz Roja"
+   },
+   "emergency_source": {
+    "label": "Agencia Guatemalteca de Noticias (Government of Guatemala): emergency numbers, December 24, 2024",
+    "url": "https://agn.gt/conred-y-autoridades-activan-numeros-de-emergencia-para-fiestas-de-fin-de-ano",
+    "checked": "2026-12-19"
    }
   },
   {
@@ -612,8 +618,8 @@
     -64.5
    ],
    "zoom": 5,
-   "emergency": null,
-   "welcome": "If you are Quechua, Aymara or from another of Bolivia's Indigenous peoples, this page is just beginning: it has background on land, rights and recent events from The Indigenous World.",
+   "emergency": "110 for police, 118 for an ambulance, 119 for fire",
+   "welcome": "If you are Quechua, Aymara or from another of Bolivia's Indigenous peoples, this page is just beginning. The Defensoría del Pueblo, which by law defends the rights of Indigenous nations and peoples, takes complaints free at 800 10 8004. The page also has background on land, rights and recent events from The Indigenous World.",
    "intro": "Bolivia recognizes 36 Indigenous peoples and calls itself a plurinational state. In the 2012 census 41% of people over 15 were of Indigenous origin, and the national statistics office projected 48% by 2017. Most Indigenous people in the Andes are Quechua or Aymara.",
    "intro_sources": [
     {
@@ -626,9 +632,15 @@
    "report": "https://iwgia.org/en/bolivia/5980-iw-2026-bolivia.html",
    "lang": "es",
    "es": {
-    "welcome": "Si usted es quechua, aimara o de otro de los pueblos indígenas de Bolivia, esta página apenas comienza: tiene información sobre tierras, derechos y hechos recientes de El Mundo Indígena (IWGIA).",
+    "welcome": "Si usted es quechua, aimara o de otro de los pueblos indígenas de Bolivia, esta página apenas comienza. La Defensoría del Pueblo, que por ley defiende los derechos de las naciones y pueblos indígena originario campesinos, recibe denuncias gratis al 800 10 8004. También tiene información sobre tierras, derechos y hechos recientes de El Mundo Indígena (IWGIA).",
     "intro": "Bolivia reconoce 36 pueblos indígenas y se define como un Estado plurinacional. En el censo de 2012, el 41 % de las personas mayores de 15 años era de origen indígena, y el instituto nacional de estadística proyectó un 48 % para 2017. La mayoría de los indígenas de los Andes son quechuas o aimaras.",
-    "note": "Spanish summary of the welcome and intro above, translated for this site from the same sources, December 19, 2026."
+    "note": "Spanish summary of the welcome and intro above, translated for this site from the same sources, December 19, 2026.",
+    "emergency": "110 para la policía, 118 para una ambulancia, 119 para bomberos"
+   },
+   "emergency_source": {
+    "label": "UK government travel advice: getting help in Bolivia",
+    "url": "https://www.gov.uk/foreign-travel-advice/bolivia/getting-help",
+    "checked": "2026-12-19"
    }
   },
   {
