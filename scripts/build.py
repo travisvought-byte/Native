@@ -644,9 +644,9 @@ def page(path, title, description, body, head='', noindex=False):
 <meta property="og:image" content="{E(SITE['base_url'])}assets/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{E(SITE['name'])}: a map of Nation government offices across the United States">
 <meta name="twitter:card" content="summary_large_image">
 {structured_data(path, title, description, canonical)}
-<link rel="icon" href="{up}assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="{up}assets/site.css?v=20261219">
+<link rel="icon" href="{up}assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="{up}assets/site.css?v=20261219b">
 <script>window.goatcounter={{path:function(p){{return "/"+location.hostname.replace(/^www\\./,"")+p.replace(/[?#].*$/,"")}},referrer:function(){{try{{var u=new URL(document.referrer);return u.origin+u.pathname}}catch(e){{return ""}}}}}};</script><script data-goatcounter="{E(SITE['counter'])}" async src="https://gc.zgo.at/count.js"></script>
-<script src="{up}assets/site.js" defer></script>{head}</head>
+<script src="{up}assets/site.js?v=20261219b" defer></script>{head}</head>
 <body><a class="skip" href="#main">Skip to main content</a>
 <header class="top"><a class="brand" href="{up}index.html">{E(SITE['name'])}</a><nav aria-label="Main"><ul>{nav}</ul></nav></header>
 <main id="main">
@@ -1506,7 +1506,7 @@ def build_about():
 <p>This site does not publish ceremonial knowledge, the locations of sacred places, or anything else a Nation has not chosen to make public.</p></section>
 
 <section aria-labelledby="a6"><h2 id="a6">Your privacy</h2>
-<p>There are no accounts and no forms, and the site stores nothing about you. One counter (GoatCounter) counts page views without cookies. Phone and text links open your own phone's apps.</p>
+<p>There are no accounts and no forms, and the site keeps nothing about you. If you tap Save on a place in the map, it is kept only in your own browser for <a href="saved.html">My saved list</a>, and never sent to us; clearing your browser's data clears it. One counter (GoatCounter) counts page views without cookies. Phone and text links open your own phone's apps.</p>
 <p>The map on the home page can use your location to show what is near you, but only if you press "Use my location" and your browser asks you first. Your location stays on your device and is never sent to this site. The map pictures are loaded from OpenStreetMap's servers, which, like any website, can see which part of the map is being looked at. Directions open in the maps app you choose.</p></section>
 
 <section aria-labelledby="a7"><h2 id="a7">Limits</h2>
@@ -1516,6 +1516,21 @@ def build_about():
 <p>The site's data and code are public at <a href="{E(SITE['repo'])}">{E(SITE['repo'].replace('https://', ''))}</a>. The compiled data is licensed CC BY 4.0 and the code under the MIT License. Tribal programs and Native organizations are welcome to copy, adapt and republish it.</p></section>'''
     page('about.html', f'About {SITE["name"]}: who made it and the sources',
          'Who built this guide for Native people, where its listings come from, what the labels mean, how Nations and organizations can correct or remove a listing, and how your privacy is handled.', body)
+
+
+def build_saved():
+    """My saved list: the places someone tapped Save on in the map (assets/finder.js), kept only in their own browser's
+    storage and drawn here by assets/site.js. Nothing is sent anywhere, so the page is not indexed."""
+    body = f'''<h1>My saved list</h1>
+<p class="lede">The places you tapped Save on in the <a href="index.html">map</a>, with their phone numbers, directions and websites, ready to share with family or print.</p>
+<div class="saved" data-saved>
+<p class="saved-tools" data-saved-tools hidden><button type="button" class="btn" data-saved-share>Share my list</button> <button type="button" class="btn line" data-print>Print my list</button></p>
+<ol class="saved-list" data-saved-list></ol>
+<p class="panel" data-saved-empty>Nothing saved yet. Open the <a href="index.html">map</a>, choose what you need or search for a place, and tap <strong>Save</strong> on any place in the list or on the map.</p>
+<noscript><p class="panel">Your saved list needs JavaScript. Everything on the map is also on the <a href="states/index.html">state pages</a>, the <a href="nations.html">Nations directory</a> and the <a href="world/index.html">country pages</a>.</p></noscript>
+</div>
+<p class="meta">This list lives only in this browser, on this phone or computer. Nothing is sent to {E(SITE['name'])} or anyone else, and clearing your browser's data clears the list. Check with a place before you go: hours and services change.</p>'''
+    page('saved.html', f'My saved list | {SITE["name"]}', 'The places you saved on the map, kept only in your own browser, ready to share or print.', body, noindex=True)
 
 
 def build_404():
@@ -2311,6 +2326,7 @@ def build_home():
 <div class="results" id="f-results" hidden>
 <h2 id="near-h">Closest to the middle of the map</h2>
 <ol id="f-list" class="hits"></ol>
+<p class="saved-link"><a href="saved.html">My saved list <span id="f-saved-n"></span></a> <span class="sub">Tap Save on any place to keep it on this phone or computer, then share or print the list.</span></p>
 <h2 id="wide-h">Help anywhere in <span id="f-cname">the United States</span></h2>
 <ul id="f-wide" class="wide"></ul>
 <p><a id="f-more" href="help.html">All help for this country</a></p>
@@ -2328,7 +2344,7 @@ def build_home():
 <p>It needs Indigenous people to look it over. If you work for a Nation, a tribal program or an Indigenous organization, or you know something here is wrong or missing, <a href="mailto:{E(SITE['email'])}">write to us</a>. <a href="about.html">Read how the site is put together</a>.</p></section>'''
     head = ('<link rel="stylesheet" href="assets/vendor/leaflet.css"><link rel="stylesheet" href="assets/vendor/markercluster.css">'
             '<script src="assets/vendor/leaflet.js" defer></script><script src="assets/vendor/leaflet.markercluster.js" defer></script>'
-            '<script src="assets/finder.js" defer></script>')
+            '<script src="assets/finder.js?v=20261219b" defer></script>')
     page('index.html', f'{SITE["name"]}: help, Nations and community for First Peoples', SITE['description'], body, head)
 
 
@@ -2730,6 +2746,7 @@ def main():
     build_community_pages()
     build_offer()
     build_support()
+    build_saved()
     build_404()
     build_sitemap()
     print(f'{len(PAGES)} pages, {len(RES) + len(WORLD)} listings, {len(NATIONS)} Nation offices')

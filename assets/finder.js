@@ -1,7 +1,8 @@
 // Nina's Map: the map finder on the home page.
 // Loads assets/finder/data.json (built by scripts/build.py) and shows every place on a map you can zoom,
 // with a list of the closest places and the help that works anywhere in the country you are looking at.
-// Your location, if you share it, stays in this page. Nothing is stored and nothing is sent anywhere.
+// Your location, if you share it, stays in this page and is never sent anywhere. A place someone taps Save on is kept
+// in this browser's own storage (localStorage) for My saved list (saved.html, assets/site.js), and nowhere else.
 (function () {
   'use strict';
   var mapEl = document.getElementById('map');
@@ -58,13 +59,62 @@
   function directions(p) {
     return 'https://www.google.com/maps/dir/?api=1&destination=' + p.lat + ',' + p.lon;
   }
+  // Save and Share on each place in the list and in its popup.
+  var KEY = 'ninasmap-saved';
+  var live = document.createElement('p');
+  live.className = 'sr';
+  live.setAttribute('role', 'status');
+  document.body.appendChild(live);
+  function say(t) { live.textContent = ''; setTimeout(function () { live.textContent = t; }, 50); }
+  function readSaved() { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { return []; } }
+  function writeSaved(l) { try { localStorage.setItem(KEY, JSON.stringify(l)); return true; } catch (e) { return false; } }
+  function sid(p) { return p.name + '|' + p.lat + ',' + p.lon; }
+  function isSaved(p) { var id = sid(p); return readSaved().some(function (x) { return x.id === id; }); }
+  function abs(u) { try { return new URL(u, location.href).href; } catch (e) { return u; } }
+  function savedCount() {
+    var n = readSaved().length, el = $('f-saved-n');
+    if (el) el.textContent = n ? '(' + n + ')' : '';
+  }
+  function tools(p) {
+    if (p.kind === 'guide') return '';
+    var on = isSaved(p), nm = '<span class="sr"> ' + esc(p.name) + '</span>';
+    return '<button type="button" class="btn sm line tool" data-save="' + p.i + '" aria-pressed="' + on + '"><span class="tl">' + (on ? 'Saved' : 'Save') + '</span>' + nm + '</button>' +
+      '<button type="button" class="btn sm line tool" data-share="' + p.i + '">Share' + nm + '</button>';
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-save], [data-share]') : null;
+    if (!b || !pts.length) return;
+    var p = pts[+(b.getAttribute('data-save') || b.getAttribute('data-share'))];
+    if (!p) return;
+    var link = p.page ? abs(p.page) : (p.url || (p.kind !== 'land' ? directions(p) : abs('index.html')));
+    if (b.hasAttribute('data-share')) {
+      var text = p.name + (p.sub ? ', ' + p.sub : '') + (p.phone ? '. ' + p.phone : '');
+      if (navigator.share) { navigator.share({ title: p.name + " | Nina's Map", text: text, url: link }).catch(function () {}); return; }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text + ' ' + link).then(function () { say('Copied ' + p.name + ' and its link.'); }, function () { window.prompt('Copy this:', text + ' ' + link); });
+      } else window.prompt('Copy this:', text + ' ' + link);
+      return;
+    }
+    var id = sid(p), list = readSaved().filter(function (x) { return x.id !== id; });
+    var on = b.getAttribute('aria-pressed') !== 'true';
+    if (on) list.unshift({ id: id, name: p.name, kind: data.kinds[p.kind] || '', sub: p.sub || '', phone: p.phone || '', tel: p.tel || '',
+      url: p.url || '', page: p.page ? abs(p.page) : '', dir: p.kind !== 'land' ? directions(p) : '', town: p.pin === 'town' });
+    if (!writeSaved(list)) { say('This browser is not letting the page save anything, so the list cannot be kept.'); return; }
+    document.querySelectorAll('[data-save="' + p.i + '"]').forEach(function (x) {
+      x.setAttribute('aria-pressed', on ? 'true' : 'false');
+      x.querySelector('.tl').textContent = on ? 'Saved' : 'Save';
+    });
+    savedCount();
+    say(on ? p.name + ' saved to My saved list. ' + list.length + ' saved.' : p.name + ' taken off My saved list.');
+  });
+
   function buttons(p) {
     var b = '';
     if (p.tel) b += '<a class="btn sm call" href="tel:' + esc(p.tel) + '">Call</a>';
     if (p.kind !== 'land' && p.kind !== 'guide') b += '<a class="btn sm line" href="' + directions(p) + '" rel="noopener">Directions</a>';
     if (p.url) b += '<a class="btn sm line" href="' + esc(p.url) + '" rel="noopener">' + (p.kind === 'fn' ? 'Profile' : 'Website') + '</a>';
     if (p.page) b += '<a class="btn sm ' + (p.kind === 'guide' ? '' : 'line') + '" href="' + esc(p.page) + '">' + (p.kind === 'guide' ? 'Open the guide' : 'More') + '</a>';
-    return b;
+    return b + tools(p);
   }
   function popup(p) {
     var note = p.pin === 'town' ? '<br><span class="meta">Shown at the town center; check the address.</span>' : '';
@@ -288,6 +338,7 @@
       return p;
     });
     redrawMarkers();
+    savedCount();
     var slug = (location.hash || '').replace('#', '');
     var start = null;
     d.countries.forEach(function (c) { if (c.page === 'world/' + slug + '.html') start = c.code; });
