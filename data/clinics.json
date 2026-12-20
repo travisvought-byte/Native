@@ -2018,7 +2018,7 @@
 "Primary Care",
 "Women's & Maternal Child Health Care"
 ],
-"trauma_care": "Level lV",
+"trauma_care": "Level IV",
 "beds": 34,
 "accreditation": "TJC",
 "programs": [
@@ -6994,7 +6994,6 @@
 "Physical Therapy",
 "Guardian Flight Services"
 ],
-"trauma_care": "No Designation",
 "beds": 17,
 "accreditation": "TJC",
 "photo": "https://maps.ihs.gov/portal/sharing/rest/content/items/466bfad475704b108d64b6fd67649324/data",
@@ -8660,7 +8659,6 @@
 "Respiratory Therapy",
 "Tribal Healing"
 ],
-"trauma_care": "No Designation",
 "beds": 18,
 "accreditation": "TJC",
 "photo": "https://maps.ihs.gov/portal/sharing/rest/content/items/87b9b7e35fe840b8983aea425fbcd45d/data",
@@ -8742,7 +8740,6 @@
 "services": [
 "First class health care & living assistance for elders from the Bering Strait region with a homelike environment where traditional ways of living are incorporated into daily life"
 ],
-"trauma_care": "0",
 "beds": 18,
 "programs": [
 "ad"
@@ -9384,7 +9381,6 @@
 "Pediatric Care",
 "Wound Care"
 ],
-"trauma_care": "No Designation",
 "beds": 12,
 "accreditation": "CMS",
 "comments": "This hospital contracts with SEARHC to provide health care to beneficiaries through Purchased/Referred Care",
@@ -12963,7 +12959,6 @@
 "Social Services",
 "Transitional Care"
 ],
-"trauma_care": "No Designation",
 "beds": 22,
 "accreditation": "TJC",
 "photo": "https://maps.ihs.gov/portal/sharing/rest/content/items/31ffdf80ca36445ab773e83a157f4a65/data",
@@ -13492,7 +13487,6 @@
 "Anesthesiologists",
 "and Psychiatrists"
 ],
-"trauma_care": "No Designation",
 "beds": 60,
 "accreditation": "TJC",
 "photo": "https://maps.ihs.gov/portal/sharing/rest/content/items/d88798a0c7674a6c9b0401d14393a61f/data",
@@ -13860,7 +13854,6 @@
 "Surgical Clinic",
 "Women's Health Clinic"
 ],
-"trauma_care": "No Designation",
 "beds": 56,
 "accreditation": "TJC, CMS",
 "photo": "https://maps.ihs.gov/portal/sharing/rest/content/items/b38d068ad76a426499b0e9650906f989/data",
@@ -13957,7 +13950,6 @@
 "Rehabilitation Therapy",
 "Urgent Care"
 ],
-"trauma_care": "No Designation",
 "beds": 25,
 "accreditation": "TJC",
 "programs": [
@@ -14802,7 +14794,6 @@
 "Physical Therapy",
 "Wound Care"
 ],
-"trauma_care": "No Designation",
 "beds": 17,
 "accreditation": "TJC, CMS",
 "programs": [
@@ -15258,7 +15249,6 @@
 "Surgical Unit",
 "Ultrasound"
 ],
-"trauma_care": "No Designation",
 "beds": 127,
 "accreditation": "TJC, CMS",
 "photo": "https://maps.ihs.gov/portal/sharing/rest/content/items/b07d57dddac645a7848528dacdd51e0f/data",
@@ -15376,7 +15366,6 @@
 "Postpartum Care",
 "WIC"
 ],
-"trauma_care": "No Designation",
 "accreditation": "TJC, CMS",
 "photo": "https://maps.ihs.gov/portal/sharing/rest/content/items/699370f90641423f96307428fedd90a1/data",
 "url": "https://www.ihs.gov/phoenix/healthcarefacilities/phoenix/pediatrics/",
@@ -15407,7 +15396,6 @@
 "services": [
 "Comprehensive Patient-Centered Primary Care Medical Home Services"
 ],
-"trauma_care": "No Designation",
 "accreditation": "TJC, CMS",
 "photo": "https://maps.ihs.gov/portal/sharing/rest/content/items/b8a0f7c7f9ef40afa1c96686fbef1f29/data",
 "url": "https://www.ihs.gov/phoenix/healthcarefacilities/phoenix/primary-care-medical-clinic-pcmc/",
@@ -15580,7 +15568,6 @@
 "Pharmacy",
 "Physical Therapy"
 ],
-"trauma_care": "No Designation",
 "beds": 6,
 "accreditation": "TJC, CMS",
 "photo": "https://maps.ihs.gov/portal/sharing/rest/content/items/dd3a9768b0aa4135b3f379b6bad30dd8/data",
@@ -15737,7 +15724,6 @@
 "Radiology",
 "Rheumatology"
 ],
-"trauma_care": "No Designation",
 "beds": 12,
 "accreditation": "TJC",
 "photo": "https://maps.ihs.gov/portal/sharing/rest/content/items/04de0c1a024e4eb1821050e329923917/data",
@@ -16072,7 +16058,6 @@
 "Shoe Clinic",
 "Tuberculosis Clinic"
 ],
-"trauma_care": "No Designation",
 "beds": 14,
 "accreditation": "TJC",
 "photo": "https://maps.ihs.gov/portal/sharing/rest/content/items/601baa76a6c9451f8455097eb0b15b65/data",
@@ -16780,7 +16765,7 @@
 "Spine Center",
 "Specialized Surgery Services"
 ],
-"trauma_care": "Level 1",
+"trauma_care": "Level I",
 "beds": 486,
 "accreditation": "TJC",
 "url": "https://www.carondelet.org/locations/detail/st-josephs-hospital",
@@ -17220,7 +17205,6 @@
 "Rheumatology",
 "Women's Health"
 ],
-"trauma_care": "No Designation",
 "beds": 40,
 "accreditation": "TJC, CMS",
 "photo": "https://maps.ihs.gov/portal/sharing/rest/content/items/4d54ce28f1784fdba0aa46e10493c10f/data",
@@ -25723,7 +25707,6 @@
 "Pediatrics",
 "Primary Care"
 ],
-"trauma_care": "0",
 "photo": "https://maps.ihs.gov/portal/sharing/rest/content/items/f681f7159bed4e4c811335ac5069766e/data",
 "url": "https://ctwc.health/",
 "lat": 45.3743,
@@ -26128,7 +26111,6 @@
 "Physical & Occupational Therapy",
 "Podiatry"
 ],
-"trauma_care": "No Designation",
 "beds": 13,
 "accreditation": "TJC",
 "programs": [
@@ -27349,7 +27331,6 @@
 "Physical Therapy",
 "Podiatry"
 ],
-"trauma_care": "No Designation",
 "beds": 23,
 "accreditation": "TJC",
 "programs": [
@@ -28363,7 +28344,6 @@
 "Optometry",
 "Physical Therapy"
 ],
-"trauma_care": "No Designation",
 "beds": 28,
 "accreditation": "TJC, CMS",
 "photo": "https://maps.ihs.gov/portal/sharing/rest/content/items/004fb8d4a220464b93e1c0c5b13db3de/data",
@@ -28545,7 +28525,6 @@
 "Radiology",
 "Surgery"
 ],
-"trauma_care": "No Designation",
 "beds": 24,
 "accreditation": "TJC, CMS",
 "programs": [
@@ -28724,7 +28703,6 @@
 "Radiology",
 "Social Services"
 ],
-"trauma_care": "No Designation",
 "beds": 6,
 "accreditation": "TJC",
 "photo": "https://maps.ihs.gov/portal/sharing/rest/content/items/7184364cba144364bba57e3e0d705872/data",
@@ -29881,7 +29859,6 @@
 "Surgery",
 "Wound Care"
 ],
-"trauma_care": "No Designation",
 "beds": 20,
 "accreditation": "TJC, CMS, NCQA",
 "photo": "https://maps.ihs.gov/portal/sharing/rest/content/items/bc7c09a712c548dc971c14553b2ddd0b/data",
@@ -30366,7 +30343,6 @@
 "Podiatry",
 "Sleep Lab"
 ],
-"trauma_care": "No Designation",
 "beds": 27,
 "accreditation": "TJC",
 "programs": [
@@ -31252,7 +31228,6 @@
 "Radiology",
 "Wound Healing Clinic"
 ],
-"trauma_care": "No Designation",
 "beds": 13,
 "accreditation": "CMS, ACR",
 "photo": "https://maps.ihs.gov/portal/sharing/rest/content/items/201729704b084a68b9718d5bd6732575/data",
@@ -32062,7 +32037,6 @@
 "Physical Therapy",
 "& Radiology"
 ],
-"trauma_care": "No Designation",
 "beds": 20,
 "accreditation": "TJC, CMS",
 "photo": "https://maps.ihs.gov/portal/sharing/rest/content/items/6bb66f8d2ec6428eb45f47db90b4ddc5/data",
@@ -33300,7 +33274,6 @@
 "Radiology",
 "Substance Use Disorder Treatment"
 ],
-"trauma_care": "No Designation",
 "beds": 27,
 "accreditation": "TJC",
 "photo": "https://maps.ihs.gov/portal/sharing/rest/content/items/f9415aedb62d43b08fcfbbe907a28c52/data",
@@ -35013,7 +34986,6 @@
 "Radiology",
 "Women's Clinic"
 ],
-"trauma_care": "No Designation",
 "accreditation": "DNV",
 "programs": [
 "paced"
@@ -36524,7 +36496,6 @@
 "Ultrasound",
 "X-Ray"
 ],
-"trauma_care": "No Designation",
 "beds": 66,
 "accreditation": "DNV",
 "comments": "Recipient of $500,000 award through the IHS Produce Prescription Pilot Program to reduce food insecurity and improve health care out comes among AI/AN",
@@ -36560,7 +36531,6 @@
 "Comprehensive Adult & Pediatric Care",
 "Occupational & Speech Therapy"
 ],
-"trauma_care": "No Designation",
 "beds": 39,
 "accreditation": "CMS, State of OK",
 "photo": "https://maps.ihs.gov/portal/sharing/rest/content/items/12c0d6ae9b57493f9f68854584da4f82/data",
@@ -37619,7 +37589,6 @@
 "Radiology",
 "Urgent Care"
 ],
-"trauma_care": "No Designation",
 "beds": 52,
 "accreditation": "TJC",
 "photo": "https://maps.ihs.gov/portal/sharing/rest/content/items/7c14c322d6874fde9621f2f68399898d/data",
@@ -38064,7 +38033,6 @@
 "Primary Care",
 "Stroke Care"
 ],
-"trauma_care": "No Designation",
 "beds": 27,
 "accreditation": "DNV",
 "photo": "https://maps.ihs.gov/portal/sharing/rest/content/items/a42c8e71593444c89e94b6f43b5e7223/data",
@@ -39679,7 +39647,6 @@
 "Radiology",
 "Physical Therapy"
 ],
-"trauma_care": "No Designation",
 "beds": 10,
 "accreditation": "TJC",
 "photo": "https://maps.ihs.gov/portal/sharing/rest/content/items/a53ece2070cb4a1794e9083489837e9a/data",
@@ -40279,7 +40246,6 @@
 "Obstetrical Ward",
 "Pediatrics"
 ],
-"trauma_care": "No Designation",
 "beds": 45,
 "accreditation": "TJC",
 "programs": [
@@ -40498,7 +40464,6 @@
 "Physical Therapy",
 "Women's Health"
 ],
-"trauma_care": "No Designation",
 "beds": 35,
 "accreditation": "TJC, CMS",
 "programs": [
@@ -42400,7 +42365,6 @@
 "Primary Care",
 "Youth Services"
 ],
-"trauma_care": "0",
 "accreditation": "CMS",
 "photo": "https://maps.ihs.gov/portal/sharing/rest/content/items/31edacde920044dd990ab38808d301a0/data",
 "url": "https://www.stillaguamish.com/",
@@ -45149,7 +45113,6 @@
 "Car Seat Distribution",
 "WIC"
 ],
-"trauma_care": "<Null>",
 "photo": "https://maps.ihs.gov/portal/sharing/rest/content/items/af67bc6e920341d8959cf5c27f10ff45/data",
 "url": "https://redcliffhealth.org/",
 "lat": 46.8523,
