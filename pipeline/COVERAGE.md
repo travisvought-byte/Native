@@ -1,18 +1,18 @@
 # Coverage report
 
-As of 2026-12-19 (the newest check date in the data). Regenerate with `python3 scripts/mine.py report`; do not edit by hand.
+As of 2026-12-20 (the newest check date in the data). Regenerate with `python3 scripts/mine.py report`; do not edit by hand.
 
-223 hand-checked listings, 602 federally recognized Nation offices, 48 state-recognized Nations, 1144 clinics and 33 tribal colleges. Listing evidence: 139 from a government page, 67 from the organization's own site, 17 from another site (some are foreign government sites the check cannot tell apart; re-read these first).
+223 hand-checked listings, 602 federally recognized Nation offices, 48 state-recognized Nations, 1143 clinics and 33 tribal colleges. Listing evidence: 139 from a government page, 67 from the organization's own site, 17 from another site (some are foreign government sites the check cannot tell apart; re-read these first).
 
 ## Datasets
 
 | Layer | Retrieved | Due | Refresh |
 | --- | --- | --- | --- |
-| Nation offices (BIA) | 2026-12-07 | 2027-03-07 | `python3 scripts/import_bia.py` |
-| Clinics (IHS) | 2026-12-07 | 2027-03-07 | `python3 scripts/import_clinics.py` |
-| Tribal colleges (BIA) | 2026-12-07 | 2027-03-07 | `python3 scripts/import_colleges.py` |
-| Tribal lands (Census) | 2026-12-07 | 2027-03-07 | `npm run lands && python3 scripts/import_lands.py` |
-| Canada communities (ISC) | 2026-12-07 | 2027-03-07 | `python3 scripts/import_canada.py` |
+| Nation offices (BIA) | 2026-12-20 | 2027-03-20 | `python3 scripts/import_bia.py` |
+| Clinics (IHS) | 2026-12-20 | 2027-03-20 | `python3 scripts/import_clinics.py` |
+| Tribal colleges (BIA) | 2026-12-20 | 2027-03-20 | `python3 scripts/import_colleges.py` |
+| Tribal lands (Census) | 2026-12-20 | 2027-03-20 | `npm run lands && python3 scripts/import_lands.py` |
+| Canada communities (ISC) | 2026-12-20 | 2027-03-20 | `python3 scripts/import_canada.py` |
 
 ## States, thinnest first
 
@@ -64,7 +64,7 @@ Work down this table. "Local" is hand-checked listings on the state page; "Offic
 | South Dakota | 3 | 39 | published | safety, recovery, family, housing, money, legal, elders, veterans, community |
 | North Carolina | 4 | 24 | published | health, recovery, legal, elders |
 | Nevada | 4 | 50 | published | safety, recovery, school, housing, money, legal, veterans |
-| Arizona | 4 | 123 | todo | safety, family, school, housing, money, work, legal, nation, elders, veterans, community |
+| Arizona | 4 | 122 | todo | safety, family, school, housing, money, work, legal, nation, elders, veterans, community |
 | Montana | 5 | 48 | todo | safety, recovery, family, school, housing, money, work, legal, nation, elders, veterans, community |
 | New Mexico | 5 | 69 | published | safety, recovery, school, housing, legal, elders, veterans, community |
 | Alaska | 5 | 558 | todo | housing, nation, elders, veterans, community |

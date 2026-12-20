@@ -2,7 +2,7 @@
  "source": "Bureau of Indian Affairs, Tribal Leaders Directory (open dataset)",
  "source_page": "https://www.bia.gov/service/tribal-leaders-directory",
  "dataset": "https://opendata-1-bia-geospatial.hub.arcgis.com/datasets/3c6ae1b6fa9f414cbd36758905b196c3_0/explore",
- "retrieved": "2026-12-07",
+ "retrieved": "2026-12-20",
  "note": "The BIA says this directory is not the official list of federally recognized tribes; the official list is the notice it publishes in the Federal Register. The directory may contain errors.",
  "nations": [
   {
@@ -921,7 +921,7 @@
    "id": "ketchikan-indian-community",
    "name": "Ketchikan Indian Community",
    "listed_as": "Ketchikan Indian Community",
-   "also": "Ketchikan Indian Community, KIC",
+   "also": "KIC",
    "kind": "nation",
    "city": "Ketchikan",
    "state": "AK",
@@ -1075,12 +1075,12 @@
    "listed_as": "Lime Village",
    "also": null,
    "kind": "nation",
-   "city": null,
+   "city": "Lime Village",
    "state": "AK",
    "state_from": "bia",
    "phone": {
-    "display": "(907) 526-5236",
-    "tel": "+19075265236"
+    "display": "(907) 717-3859",
+    "tel": "+19077173859"
    },
    "url": null,
    "lat": 61.3543,
@@ -5380,7 +5380,7 @@
    "id": "federated-indians-of-graton-rancheria-california",
    "name": "Federated Indians of Graton Rancheria, California",
    "listed_as": "Federated Indians of Graton Rancheria, California",
-   "also": "Graton Rancheria",
+   "also": "Graton",
    "kind": "nation",
    "city": "Rohnert Park",
    "state": "CA",
@@ -8005,8 +8005,8 @@
    "state": "ND",
    "state_from": "bia",
    "phone": {
-    "display": "(701) 627-4781",
-    "tel": "+17016274781"
+    "display": "(701) 627-8118",
+    "tel": "+17016278118"
    },
    "url": "https://www.mhanation.com/",
    "lat": 47.9792,
@@ -9910,7 +9910,7 @@
    "id": "confederated-tribes-of-the-coos-lower-umpqua-and-siuslaw-indians",
    "name": "Confederated Tribes of the Coos, Lower Umpqua and Siuslaw Indians",
    "listed_as": "Confederated Tribes of the Coos, Lower Umpqua and Siuslaw Indians",
-   "also": null,
+   "also": "CTCLUSI",
    "kind": "nation",
    "city": "Coos Bay",
    "state": "OR",
@@ -9948,7 +9948,7 @@
    "id": "confederated-tribes-of-the-umatilla-indian-reservation",
    "name": "Confederated Tribes of the Umatilla Indian Reservation",
    "listed_as": "Confederated Tribes of the Umatilla Indian Reservation",
-   "also": null,
+   "also": "CTUIR",
    "kind": "nation",
    "city": "Pendleton",
    "state": "OR",
