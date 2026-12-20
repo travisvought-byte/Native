@@ -35,7 +35,8 @@ def kind(x):
 
 
 def clean(s):
-    return ' '.join(str(s).split()) if s not in (None, '') else None
+    s = ' '.join(str(s).split()) if s not in (None, '') else None
+    return None if s in ('<Null>', 'Null', 'N/A') else s
 
 
 def yes(v):
@@ -48,6 +49,13 @@ MORE_FLAGS = (('Sexual assault forensic exams', 'Forensic_Flag'), ('Labor and de
 # Program flags about how the building was funded or which IHS program it belongs to, kept as data, not shown.
 PROGRAM_FLAGS = (('ad', 'AD_FLAG'), ('joint_venture', 'JOINT_VENTURE_FLAG'), ('small_ambulatory', 'Small_Ambulatory'),
                  ('paced', 'PACED'))
+
+
+def trauma(v):
+    v = clean(v)
+    if not v or v in ('0', 'No Designation'):
+        return None
+    return v.replace('Level lV', 'Level IV').replace('Level 1', 'Level I')
 
 
 def services(s):
@@ -86,7 +94,7 @@ def main():
                'owned_by': clean(x.get('OWNED_BY')), 'org_type': clean(x.get('ORG_TYPE')),
                'provider_type': clean(x.get('PROVIDER_TYPE')), 'ihs_area': clean(x.get('IHS_AREA')),
                'service_unit': clean(x.get('SERVICE_UNIT')), 'offers': flags, 'services': services(x.get('SERVICES')),
-               'trauma_care': clean(x.get('TRAUMA_CARE')), 'beds': int(beds) if isinstance(beds, (int, float)) and beds > 0 else None,
+               'trauma_care': trauma(x.get('TRAUMA_CARE')), 'beds': int(beds) if isinstance(beds, (int, float)) and beds > 0 else None,
                'accreditation': clean(x.get('ACCREDITATION')), 'programs': [k for k, f in PROGRAM_FLAGS if yes(x.get(f))],
                'comments': clean(x.get('COMMENTS')), 'photo': clean(x.get('PHOTO')), 'url': clean(x.get('WEBSITE_URL'))}
         if (rec.get('accreditation') or '').lower() == 'none':

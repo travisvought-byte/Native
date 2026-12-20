@@ -908,7 +908,8 @@ def no_phone_contact(code, c):
 
 
 GOVERNANCE = [(re.compile(r'title\s*(5|v)\b.*tribal|tribal.*title\s*(5|v)\b', re.I), 'under a self-governance compact (Title V)'),
-              (re.compile(r'title\s*(1|i)\b.*tribal|tribal.*title\s*(1|i)\b', re.I), 'under a self-determination contract (Title I)')]
+              (re.compile(r'title\s*(1|i)\b.*tribal|tribal.*title\s*(1|i)\b', re.I), 'under a self-determination contract (Title I)'),
+              (re.compile(r'self[- ]governance', re.I), 'under a self-governance compact (Title V)')]
 
 
 def governance_words(c):
@@ -973,6 +974,8 @@ def clinic_item(c, code):
         detail.append('Care listed by the IHS: ' + E(', '.join(c['services'])))
     if c.get('hours'):
         detail.append(E(c['hours']))
+    if (c.get('trauma_care') or '').startswith('Level'):
+        detail.append('Trauma center: ' + E(c['trauma_care']))
     if c.get('beds'):
         detail.append(f'{c["beds"]} beds')
     if c.get('accreditation'):
