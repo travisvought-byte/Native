@@ -30,6 +30,10 @@ NATIONS = NATIONS_FILE['nations']
 STATE_NATIONS = load('data/state-nations.json')['states']
 LANDS_FILE = load('data/lands.json')
 CLINICS_FILE = load('data/clinics.json')
+# Who can use each kind of clinic (federal rules) and what some health organizations say about themselves.
+ELIG_FILE = load('data/health-eligibility.json')
+ELIG_RULES = ELIG_FILE['rules']
+ELIG_BY = {(o['state'], o['by']): o for o in ELIG_FILE['operators']}
 COLLEGES_FILE = load('data/colleges.json')
 COLLEGES = COLLEGES_FILE['states']
 CLINICS = CLINICS_FILE['states']
@@ -903,20 +907,91 @@ def no_phone_contact(code, c):
     return '<span class="contact noph">No phone listed by the Indian Health Service. To reach it, ' + ', or '.join(ways) + '.</span>'
 
 
+GOVERNANCE = [(re.compile(r'title\s*(5|v)\b.*tribal|tribal.*title\s*(5|v)\b', re.I), 'under a self-governance compact (Title V)'),
+              (re.compile(r'title\s*(1|i)\b.*tribal|tribal.*title\s*(1|i)\b', re.I), 'under a self-determination contract (Title I)')]
+
+
+def governance_words(c):
+    """How the IHS says a tribal clinic is run, in plain words: a 638 compact or contract."""
+    g = c.get('governance') or ''
+    for pat, words in GOVERNANCE:
+        if pat.search(g):
+            return words
+    return None
+
+
+def clinic_address(c, code):
+    parts = [c.get('street'), c.get('city'), ' '.join(x for x in [code, c.get('zip')] if x)]
+    return ', '.join(x for x in parts if x)
+
+
+def directions_url(c, code):
+    """Directions to the street address the IHS gives, or to its map point when it gives no street."""
+    if c.get('street'):
+        dest = clinic_address(c, code)
+    elif 'lat' in c:
+        dest = f'{c["lat"]},{c["lon"]}'
+    else:
+        return None
+    return 'https://www.google.com/maps/dir/?api=1&destination=' + urllib.parse.quote(dest, safe=',')
+
+
+def who_can_use(c, code):
+    """Who can use it: the organization's own words when we have them, otherwise the federal rule for its kind."""
+    own = ELIG_BY.get((code, c.get('by')))
+    if own:
+        more = f' {E(own["more"])}' if own.get('more') else ''
+        return (f'Who can use it, in its own words: \u201c{E(own["says"])}\u201d{more} '
+                f'(<a href="{E(own["source"])}">source</a>, read {nice_date(own["checked"])})')
+    if c['run'] == 'ihs':
+        return 'Who can use it: Native people of the community it serves, under the <a href="#clinic-elig">Indian Health Service rule</a>'
+    if c['run'] == 'tribal':
+        who = f'{E(c["by"])} sets the rules' if c.get('by') else 'The tribe that runs it sets the rules'
+        return f'Who can use it: {who}, starting from the <a href="#clinic-elig">Indian Health Service rule</a>; ask'
+    if c['run'] == 'urban':
+        return 'Who can use it: Native people living in the city it serves, under the <a href="#clinic-elig">urban Indian rule</a>; some see others too, so ask'
+    return 'Who can use it: ask whether you can be seen and how Indian Health Service or tribal coverage applies'
+
+
 def clinic_item(c, code):
     name = E(c['name']) + (f' <span class="where">({E(c["alias"])})</span>' if c.get('alias') else '')
     if c.get('url', '').startswith('http'):
         name = f'<a href="{E(c["url"])}">{name}</a>'
-    bits = [E(c['city'])] if c.get('city') else []
+    addr = clinic_address(c, code) if c.get('street') else (c.get('city') or '')
+    bits = [E(addr)] if addr else []
     if c.get('phone'):
         bits.append(phone_links(c['phone']))
-    detail = [RUN_LABEL[c['run']] + (f': {E(c["by"])}' if c.get('by') and c['run'] in ('tribal', 'partner') else '')]
+    d = directions_url(c, code)
+    if d:
+        bits.append(f'<a href="{E(d)}" rel="noopener">Directions<span class="sr"> to {E(c["name"])}</span></a>')
+    run = RUN_LABEL[c['run']] + (f': {E(c["by"])}' if c.get('by') and c['run'] in ('tribal', 'partner') else '')
+    g = governance_words(c) if c['run'] == 'tribal' else None
+    detail = [run + (f', {g}' if g else '')]
     if c.get('offers'):
         detail.append('Services: ' + ', '.join(E(o if i == 0 else o[0].lower() + o[1:]) for i, o in enumerate(c['offers'])))
+    if c.get('services'):
+        detail.append('Care listed by the IHS: ' + E(', '.join(c['services'])))
     if c.get('hours'):
         detail.append(E(c['hours']))
+    if c.get('beds'):
+        detail.append(f'{c["beds"]} beds')
+    if c.get('accreditation'):
+        detail.append('Accredited: ' + E(c['accreditation']))
+    detail.append(who_can_use(c, code))
     return (f'<li><span class="nm">{name}</span> <span class="where">{" · ".join(bits)}</span>'
-            f'<span class="contact">{". ".join(detail)}</span>{"" if c.get("phone") else no_phone_contact(code, c)}</li>')
+            f'<span class="contact">{". ".join(detail)}.</span>{"" if c.get("phone") else no_phone_contact(code, c)}</li>')
+
+
+def eligibility_box():
+    r = ELIG_RULES
+    return ('<details id="clinic-elig"><summary>Who can use these clinics</summary><ul>'
+            f'<li><strong>{E(r["ihs"]["title"])}:</strong> {E(r["ihs"]["plain"])} {E(r["ihs"]["also"])} '
+            f'(<a href="{E(r["ihs"]["source"])}">{E(r["ihs"]["cite"])}</a>, read {nice_date(r["ihs"]["checked"])})</li>'
+            f'<li><strong>{E(r["tribal"]["title"])}:</strong> {E(r["tribal"]["plain"])} ({E(r["tribal"]["cite"])})</li>'
+            f'<li><strong>{E(r["urban"]["title"])}:</strong> {E(r["urban"]["plain"])} '
+            f'(<a href="{E(r["urban"]["source"])}">{E(r["urban"]["cite"])}</a>; <a href="{E(r["urban"]["also_source"])}">who counts as an urban Indian</a>, read {nice_date(r["urban"]["checked"])})</li>'
+            f'<li><strong>{E(r["partner"]["title"])}:</strong> {E(r["partner"]["plain"])}</li>'
+            '</ul><p>Bring a tribal ID, CDIB card or other proof of descent if you have one, and any insurance card.</p></details>')
 
 
 def clinics_section(code):
@@ -924,10 +999,12 @@ def clinics_section(code):
     if not items:
         return ''
     name = STATE_NAME[code]
+    runs = {k: sum(1 for c in items if c['run'] == k) for k in ('ihs', 'tribal', 'urban', 'partner')}
+    count = ', '.join(f'{n} {w}' for n, w in ((runs['ihs'], 'run by the Indian Health Service'), (runs['tribal'], 'run by tribes'),
+                                               (runs['urban'], 'urban Indian'), (runs['partner'], 'partner')) if n)
     out = (f'<section aria-labelledby="clinics-h"><h2 id="clinics-h">Indian health clinics and hospitals in {E(name)}</h2>'
-           f'<p>{len(items)} places listed by the Indian Health Service. Clinics run by the Indian Health Service or a tribe mostly serve '
-           'members and descendants of federally recognized tribes; some serve everyone in the area. Urban Indian programs often serve any Native person. '
-           'Call first and ask whether you can be seen and what to bring.</p>')
+           f'<p>{len(items)} places listed by the Indian Health Service: {count}. Each shows its address, phone, hours, the care it offers, '
+           'who can use it and a Directions link. Call first and ask whether you can be seen and what to bring.</p>' + eligibility_box())
     for kind, label in CLINIC_KINDS:
         group = [c for c in items if c['kind'] == kind]
         if not group:
@@ -937,7 +1014,7 @@ def clinics_section(code):
                 else f'<h3>{E(label)}</h3>{lst}')
     return out + (f'<p class="meta">From the <a href="{E(CLINICS_FILE["source_page"])}">{E(CLINICS_FILE["publisher"])} Find Health Care map</a>, '
                   f'retrieved {nice_date(CLINICS_FILE["retrieved"])}. Hours and services change; call before you go. '
-                  'The <a href="https://www.ihs.gov/findhealthcaremap/">map</a> also gives directions.</p></section>')
+                  'Directions go to the street address the Indian Health Service gives, or to its map point where it gives none.</p></section>')
 
 
 def lands_section(code):
@@ -2107,7 +2184,8 @@ def finder_data():
                 continue
             m = PHONE_RE.search(c.get('phone') or '')
             sub = ' · '.join(x for x in [RUN_LABEL[c['run']].replace('Run by the ', '').replace('Run by a ', ''),
-                                          f'{c["city"]}, {STATE_NAME[code]}' if c.get('city') else STATE_NAME[code]] if x)
+                                          (f'{c["street"]}, ' if c.get('street') else '') +
+                                          (f'{c["city"]}, {STATE_NAME[code]}' if c.get('city') else STATE_NAME[code])] if x)
             add(c['lat'], c['lon'], 'clinic', c['name'], sub, CLINIC_NEED[c['kind']], 'US',
                 m.group(0).strip() if m else None, ('+1' + ''.join(m.group(1, 2, 3))) if m else None,
                 c.get('url') if (c.get('url') or '').startswith('http') else None, f'states/{STATE_SLUG[code]}.html#clinics-h',

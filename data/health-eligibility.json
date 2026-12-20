@@ -1,0 +1,57 @@
+{
+"about": "Who can use the Indian health clinics and hospitals in data/clinics.json, as each source states it. 'rules' are the federal rules, one per kind of operator. 'operators' are what a tribal or urban Indian health organization says about itself on its own site, matched to data/clinics.json by state and the IHS operator name ('by'). 'says' is quoted from the source; 'checked' is the day the page was read.",
+"rules": {
+"ihs": {
+"title": "Indian Health Service rule",
+"says": "Services will be made available, as medically indicated, to persons of Indian descent belonging to the Indian community served by the local facilities and program.",
+"plain": "American Indian and Alaska Native people who belong to the Native community the clinic serves. Tribal membership, enrollment, living on tribal land or taking part in tribal life all count as signs of that.",
+"also": "Non-Native women pregnant with an eligible Indian's child are seen through pregnancy and about six weeks after; non-Native members of an eligible Indian's household can be seen when the medical officer decides it is needed to control an infectious disease or public health hazard.",
+"cite": "42 CFR 136.12",
+"source": "https://www.ihs.gov/prc/resources/resources-regulations-136-12/",
+"checked": "2026-12-20"
+},
+"tribal": {
+"title": "Tribal health programs (638 contracts and compacts)",
+"plain": "A clinic that a Nation or tribal health organization runs under a self-determination contract (Title I) or a self-governance compact (Title V) serves people eligible under the same Indian Health Service rule. Federal law lets a tribal program choose to see other people as well, so ask the clinic.",
+"cite": "42 CFR 136.12; 25 U.S.C. 1680c",
+"source": "https://www.ihs.gov/prc/resources/resources-regulations-136-12/",
+"checked": "2026-12-20"
+},
+"urban": {
+"title": "Urban Indian health programs",
+"says": "UIOs are authorized to provide services to urban Indians residing in the urban centers in which such organizations are situated.",
+"plain": "American Indian and Alaska Native people living in the city the program serves. An urban Indian is a member of a tribe, band or other organized group of Indians, a first- or second-degree descendant of a member, an Alaska Native, a California Indian, or someone the Interior Department considers an Indian. You do not have to live on or near a reservation.",
+"cite": "25 U.S.C. 1603 and 1653",
+"source": "https://www.ihs.gov/urban/aboutus/about-urban-indian-organizations/",
+"also_source": "https://www.ihs.gov/california/index.cfm/health-programs/eligibility/urban-indian-eligibility/",
+"checked": "2026-12-20"
+},
+"partner": {
+"title": "Partner facilities",
+"plain": "A hospital or clinic that is not run by the Indian Health Service, a tribe or an urban Indian program but works with them. Ask whether you can be seen and how Indian Health Service or tribal coverage applies.",
+"source": "https://www.ihs.gov/findhealthcaremap/",
+"checked": "2026-12-20"
+}
+},
+"operators": [
+{"state": "AK", "by": "Southcentral Foundation", "says": "We offer a wide range of health and wellness services for Alaska Native and American Indian peoples", "more": "Mainly people living in the Indian Health Service's Anchorage Service Unit; some programs have their own rules.", "source": "https://www.southcentralfoundation.com/who-we-serve/", "checked": "2026-12-20"},
+{"state": "AZ", "by": "Native Americans for Community Action", "says": "We provide holistic healthcare services and resources to the Flagstaff community.", "source": "https://nacainc.org/", "checked": "2026-12-20"},
+{"state": "AZ", "by": "Native Health", "says": "Comprehensive, culturally sensitive care for American Indians, Alaska Natives, and the greater Phoenix community.", "source": "https://www.nativehealthphoenix.org/", "checked": "2026-12-20"},
+{"state": "CA", "by": "Native American Health Center", "says": "We are open to everyone in the community regardless of tribal affiliations or ethnicity.", "source": "https://www.nativehealth.org/", "checked": "2026-12-20"},
+{"state": "CA", "by": "San Diego American Indian Health Center", "says": "providing comprehensive medical, dental, behavioral health, and wellness services for all people since 1979.", "source": "https://sdaihc.org/", "checked": "2026-12-20"},
+{"state": "CO", "by": "Denver Indian Health & Family Services", "says": "culturally appropriate care for American Indian and Alaska Native adults, children, and families", "more": "Mainly the Denver metro counties, for American Indian and Alaska Native people across Colorado.", "source": "https://www.dihfs.org/", "checked": "2026-12-20"},
+{"state": "MI", "by": "American Indian Health & Family Services", "says": "American Indian/Alaska Native individuals, families and other underserved populations in SE MI", "source": "https://aihfs.org/", "checked": "2026-12-20"},
+{"state": "MN", "by": "Indian Health Board", "says": "At the Indian Health Board of Minneapolis, we embrace everyone with open arms.", "more": "Help with costs based on income; Medicare and Medicaid accepted.", "source": "https://www.indianhealthboard.com/", "checked": "2026-12-20"},
+{"state": "NE", "by": "Nebraska Urban Indian Health Coalition", "says": "to elevate the health status of Urban Indians and other underserved populations", "source": "https://www.nuihc.org/", "checked": "2026-12-20"},
+{"state": "NM", "by": "First Nations Community HealthSource", "says": "American Indian and Alaska Native individuals", "more": "Also serves other underserved people in Albuquerque and nearby.", "source": "https://www.fnch.org/", "checked": "2026-12-20"},
+{"state": "OK", "by": "Cherokee Nation of OK", "says": "CNHS will provide services to those who are determined to be eligible for services under the current Indian Health Service (IHS) regulations", "more": "Register ahead with proof of eligibility; the consent form must be notarized.", "source": "https://health.cherokee.gov/patient-registration", "checked": "2026-12-18"},
+{"state": "OK", "by": "Choctaw Nation of OK", "says": "CDIB, letter of descendancy, or tribal membership card from a federally recognized tribe", "more": "One of these is among the papers to bring to open a chart.", "source": "https://www.choctawnation.com/services/family-medicine/", "checked": "2026-12-20"},
+{"state": "OK", "by": "Indian Health Care Resource Center of Tulsa", "says": "Whether you have private insurance, Medicare, Medicaid, or no insurance, you can become a patient at IHCRC.", "more": "Health and behavioral health care for American Indians in the greater Tulsa area.", "source": "https://www.ihcrc.org/", "checked": "2026-12-19"},
+{"state": "OK", "by": "OK City Indian Clinic", "says": "OKCIC's mission is to provide excellent health care to American Indians.", "source": "https://okcic.com/", "checked": "2026-12-20"},
+{"state": "OR", "by": "Native American Rehabilitation Association of the NW", "says": "This practice serves all patients regardless of inability to pay.", "more": "Discounts based on family size and income.", "source": "https://www.naranorthwest.org/", "checked": "2026-12-20"},
+{"state": "TX", "by": "Urban Inter-Tribal Center of TX", "says": "to address the various needs of Native Americans in Texas.", "source": "https://texasnativehealth.org/", "checked": "2026-12-13"},
+{"state": "UT", "by": "Urban Indian Center of Salt Lake", "says": "Our primary focus is on serving members of the AIAN community within this region.", "source": "https://uicsl.org/", "checked": "2026-12-20"},
+{"state": "WA", "by": "Seattle Indian Health Board", "says": "targeting the urban American Indian and Alaska Native population in the greater Seattle/King County area", "source": "https://www.sihb.org/", "checked": "2026-12-20"},
+{"state": "WA", "by": "The Native Project", "says": "services for both Natives and Non-Natives in the Spokane area", "source": "https://nativeproject.org/", "checked": "2026-12-20"}
+]
+}
