@@ -8,11 +8,11 @@ As of 2026-12-21 (the newest check date in the data). Regenerate with `python3 s
 
 | Layer | Retrieved | Due | Refresh |
 | --- | --- | --- | --- |
-| Nation offices (BIA) | 2026-12-20 | 2027-03-20 | `python3 scripts/import_bia.py` |
-| Clinics (IHS) | 2026-12-20 | 2027-03-20 | `python3 scripts/import_clinics.py` |
-| Tribal colleges (BIA) | 2026-12-20 | 2027-03-20 | `python3 scripts/import_colleges.py` |
-| Tribal lands (Census) | 2026-12-20 | 2027-03-20 | `npm run lands && python3 scripts/import_lands.py` |
-| Canada communities (ISC) | 2026-12-20 | 2027-03-20 | `python3 scripts/import_canada.py` |
+| Nation offices (BIA) | 2026-12-21 | 2027-03-21 | `python3 scripts/import_bia.py` |
+| Clinics (IHS) | 2026-12-21 | 2027-03-21 | `python3 scripts/import_clinics.py` |
+| Tribal colleges (BIA) | 2026-12-21 | 2027-03-21 | `python3 scripts/import_colleges.py` |
+| Tribal lands (Census) | 2026-12-21 | 2027-03-21 | `npm run lands && python3 scripts/import_lands.py` |
+| Canada communities (ISC) | 2026-12-21 | 2027-03-21 | `python3 scripts/import_canada.py` |
 
 ## States, thinnest first
 
