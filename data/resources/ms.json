@@ -20,6 +20,31 @@
    "lat": 32.78387,
    "lon": -89.21034,
    "pin": "address"
+  },
+  {
+   "id": "ms-choctaw-housing",
+   "name": "Choctaw Housing Development (Mississippi Band of Choctaw Indians)",
+   "place": "Choctaw",
+   "need": "housing",
+   "also": [
+    "money"
+   ],
+   "access": "ask",
+   "what": "The Tribe's housing programs: home-buying pre-qualification for tribal members, the BIA Housing Improvement Program to fix homes on reservation land for low-income families, a housing and land mortgage program, a tribal rental program for adults not yet ready to own, and a relending fund with 2% USDA loans for low-income families buying new homes in tribal subdivisions.",
+   "who": "Tribal members; some programs are for low-income families on reservation land.",
+   "start": "Call (601) 656-5496, Monday to Friday, 8 a.m. to 4:30 p.m. HUD lists the Choctaw Housing Authority at (601) 656-5251, PO Box 6088, Choctaw, MS 39350.",
+   "hours": "Mon-Fri 08:00-16:30",
+   "phone": "601-656-5496",
+   "url": "https://www.choctaw.org/government/development/housing.html",
+   "url_label": "choctaw.org",
+   "source": "https://www.choctaw.org/government/development/housing.html",
+   "checked": "2026-12-21",
+   "more": [
+    {
+     "label": "HUD Eastern/Woodlands ONAP tribal contact list (January 2025)",
+     "url": "https://www.hud.gov/sites/dfiles/PIH/documents/EWONAP_Tribal_Contact_List.pdf"
+    }
+   ]
   }
  ]
 }

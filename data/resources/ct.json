@@ -1,0 +1,66 @@
+{
+ "area": "CT",
+ "records": [
+  {
+   "id": "ct-iais",
+   "name": "Institute for American Indian Studies Museum and Research Center",
+   "place": "Washington",
+   "need": "community",
+   "also": [
+    "school",
+    "family"
+   ],
+   "access": "anyone",
+   "what": "A museum and research center in the Litchfield Hills with exhibits, a traveling exhibit program, events, a virtual book club, school and outreach programs, a summer camp, teacher and research resources, and a Hall of Elders.",
+   "who": "Anyone.",
+   "start": "Visit Thursday to Sunday, 11 a.m. to 4 p.m. (closed Monday to Wednesday), or call (860) 868-0518.",
+   "hours": "Thu-Sun 11:00-16:00",
+   "phone": "860-868-0518",
+   "fax": "860-868-1649",
+   "email": "general@iaismuseum.org",
+   "address": "38 Curtis Road, Washington, CT 06793",
+   "url": "https://www.iaismuseum.org/",
+   "url_label": "iaismuseum.org",
+   "source": "https://www.iaismuseum.org/1/",
+   "checked": "2026-12-21"
+  },
+  {
+   "id": "ct-yale-nacc",
+   "name": "Native American Cultural Center at Yale",
+   "place": "New Haven",
+   "need": "school",
+   "also": [
+    "community"
+   ],
+   "access": "anyone",
+   "what": "A house at 26 High Street set aside for Native and Indigenous students at Yale, with a library and study room, a kitchen used for student cooking events, a computer lab with free printing, an accessible first-floor classroom, a lounge, an Indigenous art gallery, a Three Sisters Garden and a Wall of Nations for the nations represented at Yale.",
+   "who": "Yale students. The center is for student use.",
+   "start": "Open weekdays, Monday to Friday, 10 a.m. to 10 p.m.",
+   "hours": "Mon-Fri 10:00-22:00",
+   "address": "26 High Street, New Haven, CT",
+   "url": "https://nacc.yale.edu/",
+   "url_label": "nacc.yale.edu",
+   "source": "https://nacc.yale.edu/about-the-space",
+   "checked": "2026-12-21"
+  },
+  {
+   "id": "ct-uconn-nacp",
+   "name": "Native American Cultural Programs, University of Connecticut",
+   "place": "Storrs",
+   "need": "school",
+   "also": [
+    "community"
+   ],
+   "access": "anyone",
+   "what": "UConn's Native American Cultural Programs office runs the UConn Spring Pow Wow, Indigenous Peoples' Week and Native heritage month events, two mentorship programs, the Native American and Indigenous Studies Initiative and a Native student association, and lends space for events.",
+   "who": "Native and Indigenous students, faculty, staff, community members and allies.",
+   "start": "Go to Student Union Room 103, Monday to Friday, 10 a.m. to 5 p.m., or email nacp@uconn.edu.",
+   "hours": "Mon-Fri 10:00-17:00",
+   "email": "nacp@uconn.edu",
+   "url": "https://www.nacp.uconn.edu",
+   "url_label": "nacp.uconn.edu",
+   "source": "https://www.nacp.uconn.edu",
+   "checked": "2026-12-21"
+  }
+ ]
+}

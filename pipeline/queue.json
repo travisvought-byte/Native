@@ -66,14 +66,6 @@
    "next": "Find a general contact for the commission on vcnaa.vermont.gov, then add data/resources/vt.json."
   },
   {
-   "area": "ID",
-   "name": "Nez Perce Tribe and Shoshone-Bannock Tribes WIOA Section 166 programs",
-   "lead": "https://www.dol.gov/sites/dolgov/files/ETA/dinap/WIOA%20Sec%20166%20Grantees.pdf",
-   "tried": "2026-12-13",
-   "missing": "Both appear on the Labor Department's 2019 directory and on an undated grantee list, but not on its October 2023 list, so it is not clear they still hold the grant.",
-   "next": "Confirm on each tribe's own site that it runs a WIOA employment program, then add data/resources/id.json."
-  },
-  {
    "area": "ME",
    "name": "Maine Indian Tribal-State Commission (listing)",
    "lead": "https://maine.gov/ethics/sites/maine.gov.ethics/files/inline-files/Maine%20Indian%20Tribal-State%20Commission.pdf",
@@ -88,6 +80,62 @@
    "tried": "2026-12-13",
    "missing": "ACL publishes Title VI programs only as a weekly spreadsheet of named directors and tribal leaders; the grantees are the tribes whose offices are already on each state page.",
    "next": "If elder-program listings are wanted, read the spreadsheet for program-level phone numbers only (no staff names) and add one listing per program."
+  },
+  {
+   "area": "NJ",
+   "name": "Nanticoke Lenni-Lenape Tribal Nation: street address",
+   "lead": "https://njedl.rutgers.edu/organization/nanticoke-lenni-lenape-tribal-nation",
+   "tried": "2026-12-21",
+   "missing": "The Nation's own site gives a phone but no street address; a Rutgers library directory gives 75 Westcott Station Road, Bridgeton, NJ 08302 with a different phone, (609) 693-1900.",
+   "next": "Confirm the headquarters address on nlltribalnation.org, then add address and a map pin to nj-nanticoke-lenni-lenape."
+  },
+  {
+   "area": "KY",
+   "name": "Kentucky American Indian Resource and Community Center",
+   "lead": "https://www.givegab.com/nonprofits/kentucky-american-indian-resource-and-community-center-50331c38-2c63-4670-ba00-2a06dd7c1bfc",
+   "tried": "2026-12-21",
+   "missing": "Found only on a fundraising platform and in Secretary of State filings; no site of its own with services, address or phone.",
+   "next": "Find the organization's own site or a state page describing it before listing."
+  },
+  {
+   "area": "AR",
+   "name": "University of Arkansas Native American Student Services",
+   "lead": "https://news.uark.edu/articles/66598/u-of-a-establishes-native-american-student-services-director-through-grant-funded-initiative",
+   "tried": "2026-12-21",
+   "missing": "Only a 2023 news article about the new director position; no office page with location, phone or services.",
+   "next": "Find the office's own page on uark.edu, then add data/resources/ar.json."
+  },
+  {
+   "area": "MS",
+   "name": "Choctaw Housing Authority page",
+   "lead": "https://www.choctaw.org/government/tribalServices/housing/cha.html",
+   "tried": "2026-12-21",
+   "missing": "The page did not load (site error). The Housing Development page and HUD's contact list were used instead; neither gives a street address.",
+   "next": "Read the Housing Authority page for its street address and add a pin to ms-choctaw-housing."
+  },
+  {
+   "area": "ID",
+   "name": "Idaho Council on Indian Affairs",
+   "lead": "https://legislature.idaho.gov/sessioninfo/2023/interim/icia/icia-materials/",
+   "tried": "2026-12-21",
+   "missing": "A legislative council of lawmakers and tribal chairs; its pages are meeting minutes and agendas with no public office or contact.",
+   "next": "None unless the council publishes a public contact; Idaho's state page already lists the five Nations' offices."
+  },
+  {
+   "area": "DC",
+   "name": "Washington, D.C.: local Native community organization",
+   "lead": "https://ihs.gov/urban/urban-indian-organizations/nashville",
+   "tried": "2026-12-21",
+   "missing": "IHS lists no urban Indian organization in D.C. (Native American LifeLines serves only Baltimore and Boston); no D.C. government Indian affairs office found.",
+   "next": "Look for a D.C. Native community group with its own site and a public contact."
+  },
+  {
+   "area": "WV",
+   "name": "West Virginia: Native community organization",
+   "lead": "https://nas.wvu.edu/about/nas-partner-list",
+   "tried": "2026-12-21",
+   "missing": "West Virginia has no federally or state-recognized tribe, no IHS site and no WIOA Section 166 grantee; WVU's partner list names only university units.",
+   "next": "Look for a West Virginia Native community group with its own site and a public contact."
   }
  ]
 }

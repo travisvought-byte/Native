@@ -1,0 +1,49 @@
+{
+ "area": "DE",
+ "records": [
+  {
+   "id": "de-nanticoke-indian-center",
+   "name": "Nanticoke Indian Center (tribal office)",
+   "place": "Millsboro",
+   "need": "nation",
+   "also": [
+    "community"
+   ],
+   "access": "anyone",
+   "what": "Home of the Nanticoke tribal office, which answers questions and concerns from tribal members and the public, writes the monthly newsletter, and hosts the Nanticoke Indian Association meeting on the first Tuesday of each month. The hall also hosts youth group meetings, dance practices and community events, and can be rented for dinners and gatherings.",
+   "who": "Nanticoke tribal members and the public.",
+   "start": "Call (302) 945-3400. The office is open Monday to Thursday, 10 a.m. to 3 p.m., and Friday, noon to 3 p.m.",
+   "hours": "Mon-Thu 10:00-15:00, Fri 12:00-15:00",
+   "phone": "302-945-3400",
+   "fax": "302-947-9400",
+   "address": "27073 John J. Williams Hwy, Millsboro, DE 19966",
+   "url": "https://www.nanticokeindians.org/locations/nanticoke-indian-center/",
+   "url_label": "nanticokeindians.org",
+   "source": "https://www.nanticokeindians.org/locations/nanticoke-indian-center/",
+   "checked": "2026-12-21",
+   "lat": 38.6066,
+   "lon": -75.2112,
+   "pin": "address"
+  },
+  {
+   "id": "de-nanticoke-museum",
+   "name": "Nanticoke Indian Museum",
+   "place": "Millsboro",
+   "need": "community",
+   "also": [
+    "school"
+   ],
+   "access": "anyone",
+   "what": "A tribal museum of handmade Nanticoke objects: arrowheads, pottery and tools, a model village showing how the Nanticoke lived, artifacts dating to 8000 B.C., traditional clothing and a wooden canoe. The gift shop sells Nanticoke crafts and powwow books, and the museum gives school and group tours by appointment.",
+   "who": "Anyone. Adults $5; children under 5 free.",
+   "start": "Visit Tuesday to Saturday, 10 a.m. to 4 p.m., from March 2 to December 29; Thursday to Saturday, 10 a.m. to 3 p.m., from December 30 to March 1. Call (302) 945-7022 to book a tour.",
+   "hours": "Mar 2-Dec 29: Tue-Sat 10:00-16:00; Dec 30-Mar 1: Thu-Sat 10:00-15:00",
+   "phone": "302-945-7022",
+   "address": "26673 John J. Williams Hwy, Millsboro, DE 19966",
+   "url": "https://www.nanticokeindians.org/locations/nanticoke-indian-museum/",
+   "url_label": "nanticokeindians.org",
+   "source": "https://www.nanticokeindians.org/locations/nanticoke-indian-museum/",
+   "checked": "2026-12-21"
+  }
+ ]
+}

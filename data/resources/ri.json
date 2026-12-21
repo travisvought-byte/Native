@@ -26,6 +26,26 @@
    "lon": -71.41854,
    "pin": "address",
    "ein": "05-0365099"
+  },
+  {
+   "id": "ri-tomaquag",
+   "name": "Tomaquag Museum",
+   "place": "Exeter",
+   "need": "community",
+   "also": [
+    "school"
+   ],
+   "access": "anyone",
+   "what": "Rhode Island's Indigenous museum, with drop-in visits, private and group tours, education programs, archival research, an Indigenous Empowerment Center, events and an annual honoring. Staff arrange accommodations for mobility, vision, hearing, sensory and learning needs.",
+   "who": "Anyone. Adults $6, elders and college students $5, children $3, ages 5 and under free.",
+   "start": "Drop in Wednesday 10 a.m. to 5 p.m. or Saturday 10 a.m. to 2 p.m. Call (401) 491-9063 to book a tour on Monday, Tuesday, Thursday or Friday.",
+   "hours": "Wed 10:00-17:00, Sat 10:00-14:00; tours by appointment Mon, Tue, Thu, Fri",
+   "phone": "401-491-9063",
+   "address": "390 A Summit Road, Exeter, RI 02822",
+   "url": "https://www.tomaquagmuseum.org/visit",
+   "url_label": "tomaquagmuseum.org",
+   "source": "https://www.tomaquagmuseum.org/visit",
+   "checked": "2026-12-21"
   }
  ]
 }

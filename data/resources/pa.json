@@ -31,6 +31,26 @@
    "lat": 40.57848,
    "lon": -79.89225,
    "pin": "address"
+  },
+  {
+   "id": "pa-lenape-cultural-center",
+   "name": "Lenape Nation of Pennsylvania Cultural Center",
+   "place": "Easton",
+   "need": "community",
+   "also": [
+    "school"
+   ],
+   "access": "anyone",
+   "what": "A street-level cultural center in the Bachmann Publick House where you can see artifacts and talk with curators, tour the Fulfilling a Prophecy exhibit made with the Penn Museum, and buy beadwork, crafts and books by Lenape artists. It offers private tours, educational programs, discussion groups and storytelling circles on request.",
+   "who": "Anyone. The entrance has two steps, so the center is not fully wheelchair accessible.",
+   "start": "Visit Thursday to Sunday, 11 a.m. to 3 p.m., or email Info@Lenape-Nation.org. It may close in bad winter weather.",
+   "hours": "Thu-Sun 11:00-15:00",
+   "email": "Info@Lenape-Nation.org",
+   "address": "169 Northampton St., Easton, PA 18042",
+   "url": "https://www.lenape-nation.org/culturalcenter",
+   "url_label": "lenape-nation.org",
+   "source": "https://www.lenape-nation.org/culturalcenter",
+   "checked": "2026-12-21"
   }
  ]
 }
