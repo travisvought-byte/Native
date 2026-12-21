@@ -1,0 +1,108 @@
+{
+ "area": "IA",
+ "records": [
+  {
+   "id": "ia-meskwaki-housing",
+   "name": "Meskwaki Housing Program",
+   "place": "Tama",
+   "need": "housing",
+   "access": "enrolled",
+   "what": "The Meskwaki Nation's housing office. It takes applications for single-family homes, builds new homes for qualified tribal members, repairs, rehabilitates and reassigns existing homes, runs low-income apartments for tribally enrolled tenants and a tenant-based rental assistance program, and teaches home maintenance.",
+   "who": "Enrolled members of the Meskwaki Nation (Sac and Fox Tribe of the Mississippi in Iowa). Each program sets its own rules.",
+   "start": "Call (641) 484-4972 or (641) 481-1729, Monday to Friday, 8 a.m. to 4:30 p.m., or go to 100 East Village Road, Tama.",
+   "hours": "Mon-Fri 08:00-16:30",
+   "phone": "641-484-4972",
+   "fax": "641-484-6413",
+   "address": "100 East Village Road, Tama, IA 52339",
+   "url": "https://www.meskwaki.org/housing/",
+   "url_label": "meskwaki.org",
+   "source": "https://www.meskwaki.org/housing/",
+   "checked": "2026-12-21",
+   "lat": 41.9995,
+   "lon": -92.6393,
+   "pin": "address"
+  },
+  {
+   "id": "ia-meskwaki-senior-services",
+   "name": "Meskwaki Senior Services",
+   "place": "Tama",
+   "need": "elders",
+   "also": [
+    "money"
+   ],
+   "access": "ask",
+   "what": "Meals, a food pantry, nutrition information, transportation help and activities for elders, with a birthday meal on the last Thursday of each month and food boxes for seniors 55 and over. The program is funded in part by the Older Americans Act Title VI grant.",
+   "who": "People 55 and over with an elder intake form on file. A spouse can qualify too. Some benefits, such as casino coupons, are for enrolled Meskwaki seniors only.",
+   "start": "Call (641) 484-9224, Monday to Friday, 8 a.m. to 4:30 p.m., and ask for an elder intake form.",
+   "hours": "Mon-Fri 08:00-16:30",
+   "phone": "641-484-9224",
+   "fax": "641-484-9396",
+   "address": "301 Meskwaki Road, Tama, IA 52339",
+   "mailing": "349 Meskwaki Road, Tama, IA 52339",
+   "url": "https://www.meskwaki.org/senior-services/",
+   "url_label": "meskwaki.org",
+   "source": "https://www.meskwaki.org/senior-services/",
+   "checked": "2026-12-21",
+   "lat": 41.9882,
+   "lon": -92.6529,
+   "pin": "address"
+  },
+  {
+   "id": "ia-meskwaki-settlement-school",
+   "name": "Meskwaki Settlement School",
+   "place": "Tama",
+   "need": "school",
+   "also": [
+    "family"
+   ],
+   "access": "ask",
+   "what": "The Meskwaki community's own school: a bilingual, bicultural, community-based school that teaches Meskwaki language and culture alongside academics, with counseling and special education services.",
+   "who": "Indian youth of the Meskwaki community. Ask the school about enrollment.",
+   "start": "Call (641) 484-9000.",
+   "phone": "641-484-9000",
+   "address": "1610 305th Street, Tama, IA 52339",
+   "url": "https://www.meskwaki.org/settlement-school/",
+   "url_label": "meskwaki.org",
+   "source": "https://www.meskwaki.org/settlement-school/",
+   "checked": "2026-12-21",
+   "lat": 41.9936,
+   "lon": -92.6531,
+   "pin": "address"
+  },
+  {
+   "id": "ia-meskwaki-behavioral-health",
+   "name": "Meskwaki Behavioral Health",
+   "place": "Tama",
+   "need": "recovery",
+   "also": [
+    "health"
+   ],
+   "access": "ask",
+   "what": "The Meskwaki Nation's behavioral health office, listed by Iowa Health and Human Services as a provider serving Tama.",
+   "who": "The Tama area. Ask the office who it serves and what it offers.",
+   "start": "Call (641) 484-4094.",
+   "phone": "641-484-4094",
+   "address": "1646 305th Street, Tama, IA 52339",
+   "url": "https://hhs.iowa.gov/locations/meskwaki-behavioral-health",
+   "url_label": "Iowa HHS listing",
+   "source": "https://hhs.iowa.gov/locations/meskwaki-behavioral-health",
+   "checked": "2026-12-21",
+   "lat": 41.9938,
+   "lon": -92.6519,
+   "pin": "address"
+  },
+  {
+   "id": "ia-regents-tribal-tuition",
+   "name": "In-state tuition for tribes with ties to Iowa",
+   "need": "school",
+   "access": "enrolled",
+   "what": "In 1997 the Iowa Board of Regents approved in-state tuition at its universities for members of tribes with a historical connection to Iowa, including the Meskwaki (Sac and Fox), Omaha and Winnebago (Ho-Chunk), whether or not they live in Iowa. Iowa State University also has an American Indian Studies Program, a United Native American Student Organization and a chapter of the American Indian Science and Engineering Society.",
+   "who": "Enrolled members of tribes with a historical tie to Iowa. Ask the university admissions office which tribes are covered and what proof it needs.",
+   "start": "Ask the admissions office at Iowa State, the University of Iowa or the University of Northern Iowa about the Regents' tribal tuition rule when you apply.",
+   "url": "https://amin.las.iastate.edu/about",
+   "url_label": "Iowa State American Indian Studies",
+   "source": "https://amin.las.iastate.edu/about",
+   "checked": "2026-12-21"
+  }
+ ]
+}

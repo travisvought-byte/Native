@@ -1,0 +1,27 @@
+{
+ "area": "WV",
+ "records": [
+  {
+   "id": "wv-wvu-nas",
+   "name": "Native American Studies Program, West Virginia University",
+   "place": "Morgantown",
+   "need": "school",
+   "also": [
+    "community"
+   ],
+   "access": "anyone",
+   "what": "West Virginia University's Native American Studies Program, in Hodges Hall on the Morgantown campus. West Virginia has no tribal nation offices or clinics on this site, so this is a place to start for Native students and families in the state.",
+   "who": "Students, and anyone with a question about the program.",
+   "start": "Call (304) 293-4626 or email Native_American_Studies@mail.wvu.edu.",
+   "phone": "304-293-4626",
+   "fax": "304-293-3041",
+   "email": "Native_American_Studies@mail.wvu.edu",
+   "address": "414W Hodges Hall, 127 Hough Street, Morgantown, WV 26506",
+   "mailing": "PO Box 6284, Morgantown, WV 26506-6284",
+   "url": "https://nas.wvu.edu/",
+   "url_label": "nas.wvu.edu",
+   "source": "https://nas.wvu.edu/about/contact-and-directions",
+   "checked": "2026-12-21"
+  }
+ ]
+}

@@ -1,0 +1,131 @@
+{
+ "area": "ID",
+ "records": [
+  {
+   "id": "id-nez-perce-housing",
+   "name": "Nez Perce Tribal Housing Authority",
+   "place": "Lapwai and Kamiah",
+   "need": "housing",
+   "also": [
+    "elders",
+    "money"
+   ],
+   "access": "enrolled",
+   "what": "The Nez Perce Tribe's housing authority. It runs a Senior Rehab Program that pays up to $6,000 for essential repairs for low-income senior homeowners, a residential energy program, and classes on home buying, money basics, renter rights, and home maintenance.",
+   "who": "Enrolled members of the Nez Perce Tribe. The Senior Rehab Program is for low-income senior homeowners.",
+   "start": "Call the Lapwai office at (208) 843-2229 or the Kamiah office at (208) 948-1130, or email nptha@nezperce.org. Applications are at both offices.",
+   "phone": "208-843-2229",
+   "phone_note": "Lapwai office; Kamiah (208) 948-1130; main line (208) 843-2253",
+   "email": "nptha@nezperce.org",
+   "address": "125 Veterans Drive, Lapwai, ID 83540",
+   "mailing": "PO Box 188, Lapwai, ID 83540",
+   "url": "https://nezperce.org/government/housing/",
+   "url_label": "nezperce.org",
+   "source": "https://nezperce.org/government/housing/",
+   "checked": "2026-12-21",
+   "more": [
+    {
+     "label": "HUD Northwest ONAP grantee list (January 2025)",
+     "url": "https://www.hud.gov/sites/dfiles/PIH/documents/NWONAP_Grantee_Contact_List.pdf"
+    }
+   ],
+   "lat": 46.3992,
+   "lon": -116.8054,
+   "pin": "address"
+  },
+  {
+   "id": "id-cda-housing",
+   "name": "Coeur d'Alene Tribal Housing Authority",
+   "place": "Plummer",
+   "need": "housing",
+   "also": [
+    "money"
+   ],
+   "access": "enrolled",
+   "what": "The Coeur d'Alene Tribe's housing authority: rental housing (admissions, inspections, recertification, tenant counseling) and housing counseling with homebuyer education, prequalifying help, budgeting, credit counseling and help with loan applications.",
+   "who": "Enrolled members of the Coeur d'Alene Tribe. Ask about each program's rules.",
+   "start": "Call (208) 686-1927, Monday to Friday, 8 a.m. to 4:30 p.m., or go to 1005 8th Street, Plummer.",
+   "hours": "Mon-Fri 08:00-16:30",
+   "phone": "208-686-1927",
+   "fax": "208-686-7051",
+   "address": "1005 8th Street, Plummer, ID 83851",
+   "mailing": "PO Box 267, Plummer, ID 83851",
+   "url": "https://www.cdatribe-nsn.gov/ss/coeur-d-alene-tribal-housing-authority/",
+   "url_label": "cdatribe-nsn.gov",
+   "source": "https://www.cdatribe-nsn.gov/ss/coeur-d-alene-tribal-housing-authority/",
+   "checked": "2026-12-21",
+   "lat": 47.3257,
+   "lon": -116.8854,
+   "pin": "address"
+  },
+  {
+   "id": "id-fort-hall-housing",
+   "name": "Fort Hall Housing Authority (Shoshone-Bannock Tribes)",
+   "place": "Fort Hall",
+   "need": "housing",
+   "access": "ask",
+   "what": "The housing authority of the Shoshone-Bannock Tribes of the Fort Hall Reservation, listed by the U.S. Department of Housing and Urban Development as the Tribes' Indian Housing Block Grant recipient.",
+   "who": "Ask the housing authority who qualifies.",
+   "start": "Call (208) 237-1174.",
+   "phone": "208-237-1174",
+   "phone_note": "as HUD lists it",
+   "mailing": "PO Box 306, Fort Hall, ID 83203",
+   "url": "https://www.hud.gov/sites/dfiles/PIH/documents/NWONAP_Grantee_Contact_List.pdf",
+   "url_label": "HUD grantee list (January 2025)",
+   "source": "https://www.hud.gov/sites/dfiles/PIH/documents/NWONAP_Grantee_Contact_List.pdf",
+   "checked": "2026-12-21"
+  },
+  {
+   "id": "id-job-grantees",
+   "name": "Native job training grantees in Idaho (WIOA Section 166)",
+   "need": "work",
+   "access": "ask",
+   "what": "For program year 2025 the U.S. Department of Labor lists two Idaho grantees for its Native adult job and training program: the Nez Perce Tribe and the Shoshone-Bannock Tribes. The program pays for job training, job search help and support while you train.",
+   "who": "Native people in each grantee's service area. Each grantee sets its own rules.",
+   "start": "Call the Nez Perce Tribe or the Shoshone-Bannock Tribes (both listed on this page under Nation offices) and ask for the WIOA or employment and training program.",
+   "url": "https://www.dol.gov/sites/dolgov/files/ETA/dinap/pdfs/TEGL%2012-24%20PY%202025%20Funding%20Allotments.pdf",
+   "url_label": "Labor Department allotments, PY 2025 (PDF)",
+   "source": "https://www.dol.gov/sites/dolgov/files/ETA/dinap/pdfs/TEGL%2012-24%20PY%202025%20Funding%20Allotments.pdf",
+   "checked": "2026-12-21"
+  },
+  {
+   "id": "id-uidaho-nasc",
+   "name": "Native American Student Center, University of Idaho",
+   "place": "Moscow",
+   "need": "school",
+   "also": [
+    "community"
+   ],
+   "access": "anyone",
+   "what": "The University of Idaho's Native American Student Center, home of the campus powwow and the university's Native student programs.",
+   "who": "Native students and anyone with a question for the center.",
+   "start": "Call (208) 885-4237 or email natives@uidaho.edu.",
+   "phone": "208-885-4237",
+   "email": "natives@uidaho.edu",
+   "address": "865 W. Seventh Street, Moscow, ID 83844",
+   "mailing": "875 Perimeter Drive MS 3030, Moscow, ID 83844-3030",
+   "url": "https://uidaho.edu/diversity/edu/native-american-student-center/about-uidaho",
+   "url_label": "uidaho.edu",
+   "source": "https://uidaho.edu/diversity/edu/native-american-student-center/about-uidaho",
+   "checked": "2026-12-21"
+  },
+  {
+   "id": "id-isu-nass",
+   "name": "Native American Student Services, Idaho State University",
+   "place": "Pocatello",
+   "need": "school",
+   "also": [
+    "community"
+   ],
+   "access": "anyone",
+   "what": "Idaho State University's office for current, incoming and prospective Native students. It leads Indigenous Peoples' Day and Native American Heritage Month events, works with K-12 programs and community events serving Native people, and is a welcoming space for the whole campus.",
+   "who": "Native students, future students and anyone at ISU.",
+   "start": "Go to Rendezvous Room 301 or call (208) 282-3382.",
+   "phone": "208-282-3382",
+   "url": "https://www.isu.edu/nass/meet-your-nass-coordinator",
+   "url_label": "isu.edu",
+   "source": "https://www.isu.edu/nass/meet-your-nass-coordinator",
+   "checked": "2026-12-21"
+  }
+ ]
+}

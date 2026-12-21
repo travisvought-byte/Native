@@ -19,6 +19,25 @@
    "url_label": "nj.gov",
    "source": "https://www.nj.gov/state/njcaia-about.shtml",
    "checked": "2026-11-23"
+  },
+  {
+   "id": "nj-nanticoke-lenni-lenape",
+   "name": "Nanticoke Lenni-Lenape Tribal Nation",
+   "place": "Bridgeton area",
+   "need": "community",
+   "also": [
+    "nation",
+    "family"
+   ],
+   "access": "ask",
+   "what": "A Lenape and Nanticoke tribal nation in southern New Jersey. Its site lists tribal enrollment, a member portal with health and wellness applications, a youth group called Little Acorns, a community health and wellness day, and a tribal store.",
+   "who": "Tribal citizens, people seeking enrollment, and the public for the store and events.",
+   "start": "Call (856) 455-6910 or use the contact form on the Nation's site.",
+   "phone": "856-455-6910",
+   "url": "https://www.nlltribalnation.org/",
+   "url_label": "nlltribalnation.org",
+   "source": "https://www.nlltribalnation.org/contact-us",
+   "checked": "2026-12-21"
   }
  ]
 }

@@ -1,0 +1,47 @@
+{
+ "area": "DC",
+ "records": [
+  {
+   "id": "dc-nmai",
+   "name": "National Museum of the American Indian (Washington, D.C.)",
+   "place": "Washington",
+   "need": "community",
+   "also": [
+    "school",
+    "family"
+   ],
+   "access": "anyone",
+   "what": "The Smithsonian's museum of Native peoples of the Western Hemisphere, on the National Mall at Third Street and Maryland Avenue SW. Long-term exhibitions include Americans, Nation to Nation, Our Universes and Return to a Native Place. The Mitsitam Cafe serves Native foods from five regions, the imagiNATIONS Activity Center is a hands-on space for children 10 and younger, and the museum runs free music, dance, theater, film, craft and talk programs.",
+   "who": "Anyone. Admission is free.",
+   "start": "Walk in: open 10 a.m. to 5:30 p.m. every day except December 25. The imagiNATIONS Activity Center is open 10 a.m. to 4:30 p.m., Tuesday through Sunday.",
+   "hours": "Daily 10:00-17:30, closed December 25",
+   "url": "https://si.edu/es/newsdesk/factsheets/national-museum-american-indian-national-mall",
+   "url_label": "Smithsonian fact sheet",
+   "source": "https://si.edu/es/newsdesk/factsheets/national-museum-american-indian-national-mall",
+   "checked": "2026-12-21"
+  },
+  {
+   "id": "dc-narf-office",
+   "name": "Native American Rights Fund, Washington, D.C. office",
+   "place": "Washington",
+   "need": "legal",
+   "also": [
+    "nation"
+   ],
+   "access": "ask",
+   "what": "The D.C. office of the Native American Rights Fund, the nonprofit Native legal organization whose main office is in Boulder, Colorado.",
+   "who": "Tribes, Native organizations and Native people. NARF chooses the cases it takes; ask.",
+   "start": "Read NARF's help page first: it answers the requests NARF gets most often. Then call the D.C. office at (202) 785-4166.",
+   "phone": "202-785-4166",
+   "fax": "202-822-0068",
+   "address": "950 F Street NW, Suite 1050, Washington, DC 20004",
+   "url": "https://narf.org/help/",
+   "url_label": "NARF's help page",
+   "source": "https://narf.org/contact-us/",
+   "checked": "2026-12-21",
+   "lat": 38.8973,
+   "lon": -77.025,
+   "pin": "address"
+  }
+ ]
+}

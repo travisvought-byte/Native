@@ -1,0 +1,28 @@
+{
+ "area": "VT",
+ "records": [
+  {
+   "id": "vt-missisquoi-pantry-education",
+   "name": "Abenaki Nation of Missisquoi: food pantry, Indian education and youth programs",
+   "place": "Swanton",
+   "need": "money",
+   "also": [
+    "school",
+    "family",
+    "community"
+   ],
+   "access": "ask",
+   "what": "The Abenaki Nation of Missisquoi runs a food pantry for elders, children and families, an Indian Education Program for students, the Abenaki Circle of Courage after-school and summer camp program, and a scholarship program, from its tribal headquarters on Grand Avenue in Swanton.",
+   "who": "Elders, children and families. Ask the office about each program's rules.",
+   "start": "The food pantry is open Monday, Wednesday and Friday, 9 a.m. to 2 p.m. Call (802) 868-6255 or email info@abenakination.com.",
+   "hours": "Food pantry Mon, Wed, Fri 09:00-14:00",
+   "phone": "802-868-6255",
+   "email": "info@abenakination.com",
+   "address": "100 Grand Ave, Swanton, VT 05488",
+   "url": "https://abenakination.com",
+   "url_label": "abenakination.com",
+   "source": "https://abenakination.com",
+   "checked": "2026-12-21"
+  }
+ ]
+}

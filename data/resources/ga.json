@@ -19,6 +19,29 @@
    "url_label": "georgiaindiancouncil.com",
    "source": "https://georgia.gov/organization/georgia-council-american-indian-concerns",
    "checked": "2026-11-23"
+  },
+  {
+   "id": "ga-uga-inas",
+   "name": "Institute of Native American Studies, University of Georgia",
+   "place": "Athens",
+   "need": "school",
+   "also": [
+    "community"
+   ],
+   "access": "anyone",
+   "what": "UGA's institute for Native American Studies, in the Yellow House (Casa Amarilla) on South Hull Street. It offers undergraduate and graduate certificates, supports student research, works with tribal nations and community groups on projects they ask for, and holds free public lectures, the annual AIR Talks and conferences.",
+   "who": "Students, tribal nations, community organizations and the public.",
+   "start": "Call (580) 272-8197 or email nams-web@franklin.uga.edu.",
+   "phone": "580-272-8197",
+   "email": "nams-web@franklin.uga.edu",
+   "address": "290 S Hull St, Athens, GA 30602",
+   "url": "https://inas.uga.edu/about-inas",
+   "url_label": "inas.uga.edu",
+   "source": "https://inas.uga.edu/about-inas",
+   "checked": "2026-12-21",
+   "lat": 33.9552,
+   "lon": -83.3777,
+   "pin": "address"
   }
  ]
 }

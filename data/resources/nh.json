@@ -16,6 +16,26 @@
    "url_label": "dncr.nh.gov",
    "source": "https://www.dncr.nh.gov/commission-native-american-affairs",
    "checked": "2026-11-23"
+  },
+  {
+   "id": "nh-dartmouth-nap",
+   "name": "Native American Program at Dartmouth",
+   "place": "Hanover",
+   "need": "school",
+   "also": [
+    "community"
+   ],
+   "access": "anyone",
+   "what": "Dartmouth College's Native American Program. It runs a student lounge in Robinson Hall and the Native American House.",
+   "who": "Native students at Dartmouth. Ask the office who else can use its spaces.",
+   "start": "Go to Collis Suite 303C, Monday to Friday, 9 a.m. to 5 p.m., call (603) 646-2110, or email NAP@dartmouth.edu.",
+   "hours": "Mon-Fri 09:00-17:00",
+   "phone": "603-646-2110",
+   "email": "NAP@dartmouth.edu",
+   "url": "https://nap.dartmouth.edu/about/locations-hours",
+   "url_label": "nap.dartmouth.edu",
+   "source": "https://nap.dartmouth.edu/about/locations-hours",
+   "checked": "2026-12-21"
   }
  ]
 }

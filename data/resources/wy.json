@@ -21,6 +21,54 @@
    "url_label": "DFS tribal services",
    "source": "https://dfs.wyo.gov/services/tribal-services",
    "checked": "2026-12-13"
+  },
+  {
+   "id": "wy-tribal-housing",
+   "name": "Tribal housing on the Wind River Reservation",
+   "place": "Fort Washakie",
+   "need": "housing",
+   "access": "ask",
+   "what": "The two tribal housing offices that HUD lists as Indian Housing Block Grant recipients on the Wind River Reservation: the Eastern Shoshone Housing Authority and Northern Arapaho Tribal Housing.",
+   "who": "Members of each Tribe. Ask the office for your Tribe who qualifies.",
+   "start": "Eastern Shoshone Housing Authority: (307) 332-5832, PO Box 538, Fort Washakie. Northern Arapaho Tribal Housing: (307) 332-5318, PO Box 396, Fort Washakie.",
+   "phone": "307-332-5832",
+   "phone_note": "Eastern Shoshone Housing Authority; Northern Arapaho Tribal Housing is (307) 332-5318",
+   "url": "https://www.hud.gov/sites/default/files/PIH/documents/NP-Grantee-Website-Contact-List.pdf",
+   "url_label": "HUD grantee list (February 2025)",
+   "source": "https://www.hud.gov/sites/default/files/PIH/documents/NP-Grantee-Website-Contact-List.pdf",
+   "checked": "2026-12-21"
+  },
+  {
+   "id": "wy-job-grantees",
+   "name": "Native job training grantees in Wyoming (WIOA Section 166)",
+   "need": "work",
+   "access": "ask",
+   "what": "For program year 2025 the U.S. Department of Labor lists two Wyoming grantees for its Native adult job and training program: the Eastern Shoshone Tribe and the Northern Arapaho Business Council. The program pays for job training, job search help and support while you train.",
+   "who": "Native people in each grantee's service area. Each grantee sets its own rules.",
+   "start": "Call the Eastern Shoshone Tribe or the Northern Arapaho Tribe (both listed on this page under Nation offices) and ask for the WIOA or employment and training program.",
+   "url": "https://www.dol.gov/sites/dolgov/files/ETA/dinap/pdfs/TEGL%2012-24%20PY%202025%20Funding%20Allotments.pdf",
+   "url_label": "Labor Department allotments, PY 2025 (PDF)",
+   "source": "https://www.dol.gov/sites/dolgov/files/ETA/dinap/pdfs/TEGL%2012-24%20PY%202025%20Funding%20Allotments.pdf",
+   "checked": "2026-12-21"
+  },
+  {
+   "id": "wy-cwc-wind-river",
+   "name": "Central Wyoming College, Wind River campus",
+   "place": "Fort Washakie",
+   "need": "school",
+   "also": [
+    "work"
+   ],
+   "access": "anyone",
+   "what": "Central Wyoming College's campus on the Wind River Reservation, in the Frank B. Wise Business Center. Staff help with admissions, class registration and scholarship applications, and offer tutoring, success coaching, workshops, a computer lab with internet and printing, and referrals to programs for American Indian students and families. The college's Institute of Tribal Learning coordinates American Indian services.",
+   "who": "Anyone, with support aimed at tribal students.",
+   "start": "Call (307) 332-3394 or go to 3 Ethete Road, Fort Washakie.",
+   "phone": "307-332-3394",
+   "address": "3 Ethete Rd., Fort Washakie, WY 82514",
+   "url": "https://www.cwc.edu/windriver/",
+   "url_label": "cwc.edu",
+   "source": "https://www.cwc.edu/windriver/",
+   "checked": "2026-12-21"
   }
  ]
 }
