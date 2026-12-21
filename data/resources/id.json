@@ -28,7 +28,10 @@
      "label": "HUD Northwest ONAP grantee list (January 2025)",
      "url": "https://www.hud.gov/sites/dfiles/PIH/documents/NWONAP_Grantee_Contact_List.pdf"
     }
-   ]
+   ],
+   "lat": 46.3992,
+   "lon": -116.8054,
+   "pin": "address"
   },
   {
    "id": "id-cda-housing",
@@ -50,7 +53,10 @@
    "url": "https://www.cdatribe-nsn.gov/ss/coeur-d-alene-tribal-housing-authority/",
    "url_label": "cdatribe-nsn.gov",
    "source": "https://www.cdatribe-nsn.gov/ss/coeur-d-alene-tribal-housing-authority/",
-   "checked": "2026-12-21"
+   "checked": "2026-12-21",
+   "lat": 47.3257,
+   "lon": -116.8854,
+   "pin": "address"
   },
   {
    "id": "id-fort-hall-housing",

@@ -50,7 +50,10 @@
    "url": "https://www.lenape-nation.org/culturalcenter",
    "url_label": "lenape-nation.org",
    "source": "https://www.lenape-nation.org/culturalcenter",
-   "checked": "2026-12-21"
+   "checked": "2026-12-21",
+   "lat": 40.6914,
+   "lon": -75.2067,
+   "pin": "address"
   }
  ]
 }

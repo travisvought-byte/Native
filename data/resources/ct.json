@@ -22,7 +22,10 @@
    "url": "https://www.iaismuseum.org/",
    "url_label": "iaismuseum.org",
    "source": "https://www.iaismuseum.org/1/",
-   "checked": "2026-12-21"
+   "checked": "2026-12-21",
+   "lat": 41.6105,
+   "lon": -73.3223,
+   "pin": "address"
   },
   {
    "id": "ct-yale-nacc",
@@ -37,11 +40,14 @@
    "who": "Yale students. The center is for student use.",
    "start": "Open weekdays, Monday to Friday, 10 a.m. to 10 p.m.",
    "hours": "Mon-Fri 10:00-22:00",
-   "address": "26 High Street, New Haven, CT",
+   "address": "26 High Street, New Haven, CT 06510",
    "url": "https://nacc.yale.edu/",
    "url_label": "nacc.yale.edu",
    "source": "https://nacc.yale.edu/about-the-space",
-   "checked": "2026-12-21"
+   "checked": "2026-12-21",
+   "lat": 41.3072,
+   "lon": -72.9309,
+   "pin": "address"
   },
   {
    "id": "ct-uconn-nacp",

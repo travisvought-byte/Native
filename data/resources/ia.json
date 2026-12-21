@@ -17,7 +17,10 @@
    "url": "https://www.meskwaki.org/housing/",
    "url_label": "meskwaki.org",
    "source": "https://www.meskwaki.org/housing/",
-   "checked": "2026-12-21"
+   "checked": "2026-12-21",
+   "lat": 41.9995,
+   "lon": -92.6393,
+   "pin": "address"
   },
   {
    "id": "ia-meskwaki-senior-services",
@@ -39,7 +42,10 @@
    "url": "https://www.meskwaki.org/senior-services/",
    "url_label": "meskwaki.org",
    "source": "https://www.meskwaki.org/senior-services/",
-   "checked": "2026-12-21"
+   "checked": "2026-12-21",
+   "lat": 41.9882,
+   "lon": -92.6529,
+   "pin": "address"
   },
   {
    "id": "ia-meskwaki-settlement-school",
@@ -58,7 +64,10 @@
    "url": "https://www.meskwaki.org/settlement-school/",
    "url_label": "meskwaki.org",
    "source": "https://www.meskwaki.org/settlement-school/",
-   "checked": "2026-12-21"
+   "checked": "2026-12-21",
+   "lat": 41.9936,
+   "lon": -92.6531,
+   "pin": "address"
   },
   {
    "id": "ia-meskwaki-behavioral-health",
@@ -77,7 +86,10 @@
    "url": "https://hhs.iowa.gov/locations/meskwaki-behavioral-health",
    "url_label": "Iowa HHS listing",
    "source": "https://hhs.iowa.gov/locations/meskwaki-behavioral-health",
-   "checked": "2026-12-21"
+   "checked": "2026-12-21",
+   "lat": 41.9938,
+   "lon": -92.6519,
+   "pin": "address"
   },
   {
    "id": "ia-regents-tribal-tuition",

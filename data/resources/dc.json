@@ -38,7 +38,10 @@
    "url": "https://narf.org/help/",
    "url_label": "NARF's help page",
    "source": "https://narf.org/contact-us/",
-   "checked": "2026-12-21"
+   "checked": "2026-12-21",
+   "lat": 38.8973,
+   "lon": -77.025,
+   "pin": "address"
   }
  ]
 }

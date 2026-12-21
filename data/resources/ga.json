@@ -38,7 +38,10 @@
    "url": "https://inas.uga.edu/about-inas",
    "url_label": "inas.uga.edu",
    "source": "https://inas.uga.edu/about-inas",
-   "checked": "2026-12-21"
+   "checked": "2026-12-21",
+   "lat": 33.9552,
+   "lon": -83.3777,
+   "pin": "address"
   }
  ]
 }

@@ -45,7 +45,10 @@
    "url": "https://www.tomaquagmuseum.org/visit",
    "url_label": "tomaquagmuseum.org",
    "source": "https://www.tomaquagmuseum.org/visit",
-   "checked": "2026-12-21"
+   "checked": "2026-12-21",
+   "lat": 41.5572,
+   "lon": -71.6984,
+   "pin": "address"
   }
  ]
 }

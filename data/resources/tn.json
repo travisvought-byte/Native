@@ -41,11 +41,14 @@
    "what": "A museum run by the Eastern Band of Cherokee Indians about a mile east of Vonore, near the birthplace of Sequoyah, who created the Cherokee syllabary. It has history exhibits, a shop with books and gifts, and special events.",
    "who": "Anyone.",
    "start": "Go to 576 State Highway 360, about a mile east of Vonore. Check the museum before you go for hours and prices.",
-   "address": "576 State Highway 360, Vonore, TN",
+   "address": "576 State Highway 360, Vonore, TN 37885",
    "url": "https://www.nps.gov/places/sequoyah-birthplace-museum.htm",
    "url_label": "National Park Service listing",
    "source": "https://www.nps.gov/places/sequoyah-birthplace-museum.htm",
-   "checked": "2026-12-21"
+   "checked": "2026-12-21",
+   "lat": 35.5799,
+   "lon": -84.2154,
+   "pin": "address"
   }
  ]
 }
