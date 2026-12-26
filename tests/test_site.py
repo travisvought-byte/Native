@@ -283,8 +283,9 @@ if len(build.NATIONS) < 550:
 # 6. The state map covers every state and shows every office that could be placed.
 statemap = pages['states/index.html']
 for code, _ in build.STATES:
-    if f'href="../states/{build.STATE_SLUG[code]}.html"><title>' not in statemap.text:
-        fail(f'states/index.html: map has no link for {code}')
+    # each state shape is a link named by aria-label as well as <title>, since some screen readers skip SVG titles
+    if not re.search(rf'href="\.\./states/{build.STATE_SLUG[code]}\.html" aria-label="[^"]+"><title>', statemap.text):
+        fail(f'states/index.html: map has no named link for {code}')
 if statemap.circles != len(build.MAP['points']):
     fail(f'states/index.html: {statemap.circles} dots on the map, expected {len(build.MAP["points"])}')
 
