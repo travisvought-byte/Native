@@ -432,7 +432,7 @@ def map_svg(up=''):
     for s in MAP['states']:
         n = counts.get(s['code'], 0)
         label = f'{s["name"]}: ' + (f'{n} government office{"s" if n != 1 else ""} listed' if n else 'national help')
-        shapes.append(f'<a href="{up}states/{STATE_SLUG[s["code"]]}.html"><title>{E(label)}</title><path d="{s["d"]}"/></a>')
+        shapes.append(f'<a href="{up}states/{STATE_SLUG[s["code"]]}.html" aria-label="{E(label)}"><title>{E(label)}</title><path d="{s["d"]}"/></a>')
     dots = ''.join(f'<circle cx="{p["x"]}" cy="{p["y"]}" r="2.3"/>' for p in MAP['points'])
     return (f'<svg class="usmap" viewBox="0 0 {MAP["width"]} {MAP["height"]}" role="group" aria-labelledby="map-t map-d">'
             '<title id="map-t">Map of the United States</title>'
@@ -1630,7 +1630,7 @@ def build_404():
 
 
 WORKS = [
-    {'title': 'Diabetes care run by tribes and clinics: the Special Diabetes Program for Indians',
+    {'icon': 'health', 'title': 'Diabetes care run by tribes and clinics: the Special Diabetes Program for Indians',
      'what': 'Since 1997 Congress has funded diabetes prevention and treatment that tribes, urban Indian programs and Indian Health Service clinics run themselves. The Indian Health Service counts 301 program sites in 35 states.',
      'results': ['New cases of diabetes-related kidney failure in Native adults fell 54 percent from 1996 to 2013.',
                  'Hospital stays for uncontrolled diabetes fell 84 percent from 2000 to 2015.',
@@ -1643,13 +1643,13 @@ WORKS = [
      'use': 'Ask your tribal or urban Indian clinic whether it runs a diabetes program under this funding. Most do.',
      'sources': [('Indian Health Service: Special Diabetes Program for Indians fact sheet, 2020', 'https://www.ihs.gov/sites/sdpi/themes/responsive2017/display_objects/documents/factsheets/SDPIFactSheet2020.pdf'),
                  ('Indian Health Service: reports to Congress', 'https://www.ihs.gov/sdpi/reports-to-congress/')]},
-    {'title': 'Home visits for young families by local Native health workers: Family Spirit',
+    {'icon': 'family', 'title': 'Home visits for young families by local Native health workers: Family Spirit',
      'what': 'Trained home visitors from the community meet with mothers from pregnancy until the child is three. Johns Hopkins designed and tested it together with the Navajo, White Mountain Apache and San Carlos Apache communities.',
      'results': ['The U.S. Department of Health and Human Services reviewed the research and rates Family Spirit an evidence-based home visiting model, including for Indigenous communities.',
                  'Four of the studies it reviewed were rated high or moderate quality.'],
      'use': 'Ask your tribal health department or urban Indian program whether it offers Family Spirit or another home visiting program.',
      'sources': [('U.S. Department of Health and Human Services: Home Visiting Evidence of Effectiveness, Family Spirit', 'https://homvee.acf.gov/models/family-spiritr')]},
-    {'title': 'Nations running their own programs: self-governance',
+    {'icon': 'nation', 'title': 'Nations running their own programs: self-governance',
      'what': 'Since the 1970s federal law has let Nations take over programs the federal government used to run for them, such as clinics, schools, police and land management.',
      'results': ['Researchers at Harvard who have studied Native nations since the 1980s find that when Nations make their own decisions they consistently do better than outside decision-makers.',
                  'Their awards program has documented 148 tribal government programs from more than 100 Nations that solved a problem at home, from school health centers to air quality.'],
@@ -2110,11 +2110,11 @@ def build_works():
             '<p>This page lists only programs whose results were measured and published by the agency or university named in each entry. It is short on purpose and will grow one sourced entry at a time. '
             f'If you know a program with results to show, <a href="mailto:{E(SITE["email"])}">tell us</a>.</p>')
     for i, w in enumerate(WORKS):
-        body += (f'<section aria-labelledby="w{i}"><h2 id="w{i}">{E(w["title"])}</h2><p>{E(w["what"])}</p>'
-                 '<h3>What the results show</h3><ul>' + ''.join(f'<li>{E(r)}</li>' for r in w['results']) + '</ul>'
+        body += (f'<section aria-labelledby="w{i}"><h2 id="w{i}">{icon(w.get("icon"), cls="ico hico")}{E(w["title"])}</h2><p>{E(w["what"])}</p>'
+                 f'<h3>{icon("check")}What the results show</h3><ul>' + ''.join(f'<li>{E(r)}</li>' for r in w['results']) + '</ul>'
                  + (bar_chart('<strong>How much each fell</strong> The results above, in percent. A full bar would be 100 percent.',
                               [(E(label), v, f'fell {v}%') for label, v in w['chart']], scale=100) if w.get('chart') else '')
-                 + f'<p><strong>How to use this:</strong> {E(w["use"])}</p>'
+                 + f'<p>{icon("notes")}<strong>How to use this:</strong> {E(w["use"])}</p>'
                  '<p class="meta">Sources: ' + ' · '.join(f'<a href="{E(u)}">{E(l)}</a>' for l, u in w['sources'])
                  + f'. Checked {nice_date(WORKS_CHECKED)}.</p></section>')
     page('what-works.html', f'Programs that worked in Native communities | {SITE["name"]}',
@@ -2150,9 +2150,9 @@ def country_cards(prefix='', lines=True, level=3):
         cards = ''
         for c in here:
             first = c['urgent'][0] if c['urgent'] and lines else None
-            line = f'<span class="meta">{E(first["label"])}: {E(first["phone"])}</span>' if first else ''
+            line = f'<span class="meta">{icon("phone", ("" if prefix else "../"))}{E(first["label"])}: {E(first["phone"])}</span>' if first else ''
             cards += f'<li id="{c["slug"]}"><a href="{prefix}{c["slug"]}.html"><strong>{E(c["name"])}</strong><span>{E(c["peoples"])}</span>{line}</a></li>'
-        out += f'<h{level} class="region">{E(region)}</h{level}><ul class="needs world-cards">{cards}</ul>'
+        out += f'<h{level} class="region">{icon("globe", ("" if prefix else "../"), "ico hico")}{E(region)}</h{level}><ul class="needs world-cards">{cards}</ul>'
     return out
 
 
