@@ -46,6 +46,56 @@
    "lat": 44.9489,
    "lon": -93.1041,
    "pin": "town"
+  },
+  {
+   "id": "mn-anishinabe-legal-services",
+   "name": "Anishinabe Legal Services",
+   "place": "Cass Lake",
+   "need": "legal",
+   "also": [
+    "housing",
+    "family"
+   ],
+   "access": "ask",
+   "what": "A Legal Services Corporation grantee and nonprofit that gives free legal help to people with low incomes and helps them protect their rights in tribal courts, state courts and before agencies. Offices in Cass Lake, Red Lake and White Earth.",
+   "who": "People with low incomes living on or near the Leech Lake, Red Lake and White Earth Reservations.",
+   "start": "Call 1-800-422-1335 or 218-335-2223 to apply by phone, or apply online through the Get Services page.",
+   "phone": "800-422-1335",
+   "fax": "218-335-7988",
+   "email": "info@alslegal.org",
+   "address": "411 1st St NW, Cass Lake, MN 56633",
+   "mailing": "P.O. Box 157, Cass Lake, MN 56633",
+   "note": "Other offices: Red Lake, 24195 Council St., Ste. 28, Red Lake, MN 56671 (218-335-2223 ext. 113); White Earth, White Earth Judicial Complex, 35500 Eagle View Rd, White Earth, MN 56591 (218-335-2223 ext. 114). Main office line 218-335-2223.",
+   "url": "https://alslegal.org/intake/",
+   "url_label": "Apply online (alslegal.org)",
+   "source": "https://www.alslegal.org/",
+   "checked": "2026-12-26",
+   "lat": 47.378253,
+   "lon": -94.609297,
+   "pin": "address"
+  },
+  {
+   "id": "mn-maic",
+   "name": "Minneapolis American Indian Center",
+   "place": "Minneapolis",
+   "need": "community",
+   "also": [
+    "elders",
+    "family",
+    "work",
+    "school"
+   ],
+   "access": "anyone",
+   "what": "A community hub for the Twin Cities urban Native community, with more than 28,000 program participants a year: a daily meal and activities for Elders (Native Elders Support Team), a Boys and Girls Club, Family Services with Indian Child Welfare Act help, case management and advocacy for Native women, mothers and families, a WIOA employment and job training program, online Dakota and Ojibwe classes, a fitness center, Gatherings Cafe, Two Rivers Gallery and the Woodland Indian Craft Shop.",
+   "who": "Open to all. The employment and training program serves Native Americans living in 71 Minnesota counties.",
+   "start": "Call (612) 879-1700 or stop by, Monday to Friday, 8 a.m. to 4 p.m.",
+   "phone": "612-879-1700",
+   "address": "1530 East Franklin Ave., Minneapolis, MN 55404",
+   "hours": "Monday to Friday, 8 a.m. to 4 p.m.",
+   "url": "https://www.maicnet.org/",
+   "url_label": "maicnet.org",
+   "source": "https://www.maicnet.org/",
+   "checked": "2026-12-26"
   }
  ]
 }

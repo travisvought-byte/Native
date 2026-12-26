@@ -41,6 +41,28 @@
    "url_label": "aicchicago.org",
    "source": "https://aicchicago.org/",
    "checked": "2026-12-13"
+  },
+  {
+   "id": "il-uiuc-native-american-house",
+   "name": "Native American House, University of Illinois Urbana-Champaign",
+   "place": "Urbana",
+   "need": "school",
+   "also": [
+    "community"
+   ],
+   "access": "anyone",
+   "what": "The university's Native student center: an Indigenous Scholars Orientation, ambassador program, book club, shared dinners, the MMIR Red Regalia Project, scholarships, the kinSTEM conference, Indigenous Peoples' Day and Native American Heritage Month events, and a graduation ceremony.",
+   "who": "Native and Indigenous students at Illinois; many events are open to the whole campus.",
+   "start": "Call (217) 265-0632, email nah@illinois.edu or stop by, Monday to Friday, 8:30 a.m. to 5 p.m.",
+   "phone": "217-265-0632",
+   "email": "nah@illinois.edu",
+   "address": "1206 West Nevada Street, Urbana, IL 61801",
+   "hours": "Monday to Friday, 8:30 a.m. to 5 p.m. (fall 2026; may change with the campus holiday schedule)",
+   "note": "Mailing address: 1206 West Nevada Street, Mail Code 139, Urbana, IL 61801.",
+   "url": "https://nah.illinois.edu/",
+   "url_label": "nah.illinois.edu",
+   "source": "https://nah.illinois.edu/",
+   "checked": "2026-12-26"
   }
  ]
 }

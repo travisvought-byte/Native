@@ -31,6 +31,31 @@
    "url_label": "Labor Department grantee list (PDF)",
    "source": "https://dol.gov/sites/dolgov/files/ETA/dinap/Grantees/Final%20166%20Grantees%2010.27.2023.pdf",
    "checked": "2026-12-13"
+  },
+  {
+   "id": "nd-dakota-plains-legal-fort-yates",
+   "name": "Dakota Plains Legal Services, Fort Yates office",
+   "place": "Fort Yates",
+   "need": "legal",
+   "also": [
+    "housing",
+    "family",
+    "elders",
+    "veterans"
+   ],
+   "access": "anyone",
+   "what": "The North Dakota office of Dakota Plains Legal Services, a nonprofit that gives free civil legal help with housing, family, health, wills and consumer problems to Native and non-Native clients, including on tribal lands.",
+   "who": "People with low incomes, older people and veterans who qualify.",
+   "start": "Call 701-854-7204, Monday to Thursday, or apply online at sdlawhelp.org.",
+   "phone": "701-854-7204",
+   "fax": "701-854-3686",
+   "address": "104 Carignan St., Fort Yates, ND 58538",
+   "mailing": "P.O. Box 507, Fort Yates, ND 58538",
+   "hours": "Monday to Thursday, 8 a.m. to 4:30 p.m.; closed Fridays",
+   "url": "https://www.dpls.org/contact-us",
+   "url_label": "dpls.org: offices",
+   "source": "https://www.dpls.org/contact-us",
+   "checked": "2026-12-26"
   }
  ]
 }

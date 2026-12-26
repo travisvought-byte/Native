@@ -23,6 +23,24 @@
    "url_label": "abenakination.com",
    "source": "https://abenakination.com",
    "checked": "2026-12-21"
+  },
+  {
+   "id": "vt-nulhegan-food-pantry",
+   "name": "Nulhegan Abenaki Tribe food pantry, Nulhegan Educational and Cultural Center",
+   "place": "Derby Line",
+   "need": "money",
+   "also": [
+    "community"
+   ],
+   "access": "anyone",
+   "what": "A food pantry the Nulhegan Abenaki Tribe runs at its Educational and Cultural Center in Derby Line, near Newport.",
+   "who": "Open to all; tribal citizenship is not required.",
+   "start": "Go to the cultural center at 26 School Rd, Derby Line. The tribe's assistance page lists its pantries; it gives no phone or hours for this one.",
+   "address": "26 School Rd, Derby Line, VT 05830",
+   "url": "https://abenakitribe.org/resources/assistance/",
+   "url_label": "abenakitribe.org: food pantries",
+   "source": "https://abenakitribe.org/resources/assistance/",
+   "checked": "2026-12-26"
   }
  ]
 }

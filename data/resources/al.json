@@ -56,6 +56,65 @@
    "lat": 32.36675,
    "lon": -86.30572,
    "pin": "address"
+  },
+  {
+   "id": "al-poarch-family-services",
+   "name": "Poarch Band of Creek Indians Family Services",
+   "place": "Atmore",
+   "need": "family",
+   "access": "ask",
+   "what": "Supports the health, social and emotional well-being of individuals and families, with day care assistance and child protection under the Indian Child Welfare Act.",
+   "who": "Poarch Creek Tribal Citizens and their families, and members of other federally recognized tribes living in the Poarch Creek service area.",
+   "start": "Call (251) 368-9136, extension 2600.",
+   "phone": "251-368-9136",
+   "phone_note": "Ask for extension 2600",
+   "url": "https://pci-nsn.gov/our-government/community-services/",
+   "url_label": "pci-nsn.gov: Community Services",
+   "source": "https://pci-nsn.gov/our-government/community-services/",
+   "checked": "2026-12-26"
+  },
+  {
+   "id": "al-poarch-senior-services",
+   "name": "Poarch Band of Creek Indians Senior Services",
+   "place": "Atmore",
+   "need": "elders",
+   "access": "ask",
+   "what": "Social and physical activities for Tribal and community seniors, and rides to medical appointments.",
+   "who": "Activities: Tribal and community seniors. Rides: Poarch Creek Tribal Citizens living in the five-county service area, first for those 55 and older, disabled or with a chronic condition that needs frequent treatment.",
+   "start": "Call (251) 368-9136, extension 2617. Ask for a ride at least 72 hours ahead except in an emergency; pickup is within 30 miles of the Poarch Creek Health Department.",
+   "phone": "251-368-9136",
+   "phone_note": "Ask for extension 2617",
+   "url": "https://pci-nsn.gov/our-government/community-services/",
+   "url_label": "pci-nsn.gov: Community Services",
+   "source": "https://pci-nsn.gov/our-government/community-services/",
+   "checked": "2026-12-26"
+  },
+  {
+   "id": "al-poarch-education",
+   "name": "Poarch Band of Creek Indians Education Department",
+   "place": "Atmore",
+   "need": "school",
+   "also": [
+    "work"
+   ],
+   "access": "ask",
+   "what": "The Tribe's education, employment and training programs: adult basic education, academic support for Indian children, on-site work experience and technical training. It runs the Johnson O'Malley, Adult Education, Tribal Prep and Basic Library grants. The Tribe is also on the U.S. Department of Labor's list of Native employment and training (WIOA Section 166) grantees.",
+   "who": "Adult Tribal Citizens, eligible Indian children and eligible training participants; each program has its own rules.",
+   "start": "Call (251) 368-9136, extension 2021. For job training, the Labor Department lists extension 2266.",
+   "phone": "251-368-9136",
+   "phone_note": "Ask for extension 2021 (education) or 2266 (employment and training)",
+   "address": "5811 Jack Springs Road, Atmore, AL 36502",
+   "note": "The address is the one the Labor Department gives for the Tribe's employment and training program.",
+   "url": "https://pci-nsn.gov/our-government/community-services/",
+   "url_label": "pci-nsn.gov: Community Services",
+   "source": "https://pci-nsn.gov/our-government/community-services/",
+   "checked": "2026-12-26",
+   "more": [
+    {
+     "label": "U.S. Department of Labor list of Native employment and training (WIOA Section 166) grantees, October 2023 (PDF)",
+     "url": "https://dol.gov/sites/dolgov/files/ETA/dinap/Grantees/Final%20166%20Grantees%2010.27.2023.pdf"
+    }
+   ]
   }
  ]
 }

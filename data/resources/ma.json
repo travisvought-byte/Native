@@ -43,6 +43,47 @@
    "url_label": "mass.gov",
    "source": "https://www.mass.gov/info-details/indian-affairs",
    "checked": "2026-11-23"
+  },
+  {
+   "id": "ma-hunap",
+   "name": "Harvard University Native American Program",
+   "place": "Cambridge",
+   "need": "school",
+   "also": [
+    "community"
+   ],
+   "access": "anyone",
+   "what": "A program across Harvard's schools for the study of Native American Nations and communities: courses, travel and research grants, an Indigenous health seminar, a library, lectures, a residence, a symposium and a powwow, plus recruitment pages for prospective students.",
+   "who": "Native students and anyone interested in studying Native Nations and communities.",
+   "start": "Call (617) 495-4923 or email hunap@harvard.edu.",
+   "phone": "617-495-4923",
+   "email": "hunap@harvard.edu",
+   "address": "14 Story Street, 4th Floor, Cambridge, MA 02138",
+   "url": "https://hunap.harvard.edu/",
+   "url_label": "hunap.harvard.edu",
+   "source": "https://hunap.harvard.edu/",
+   "checked": "2026-12-26"
+  },
+  {
+   "id": "ma-naicob",
+   "name": "North American Indian Center of Boston",
+   "place": "Jamaica Plain",
+   "need": "community",
+   "also": [
+    "work",
+    "family",
+    "recovery"
+   ],
+   "access": "native",
+   "what": "A Native community center with an employment and training department, a social worker who offers mental health support, Indian Child Welfare Act help, referrals and advocacy, youth programs, and cultural, social and educational programs through the year.",
+   "who": "American Indian, Alaska Native and Native Hawaiian people in Massachusetts.",
+   "start": "Call (617) 232-0343 or use the center's contact page.",
+   "phone": "617-232-0343",
+   "address": "105 South Huntington Avenue, Jamaica Plain, MA 02130",
+   "url": "https://www.naicob.org/contact-us.html",
+   "url_label": "naicob.org: contact",
+   "source": "https://www.naicob.org/",
+   "checked": "2026-12-26"
   }
  ]
 }

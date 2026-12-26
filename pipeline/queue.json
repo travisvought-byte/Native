@@ -60,33 +60,25 @@
   {
    "area": "VT",
    "name": "Vermont Commission on Native American Affairs (listing)",
-   "lead": "https://vcnaa.vermont.gov/commissioners",
-   "tried": "2026-12-13",
-   "missing": "Neither the Governor's boards page nor the commission's own site gives a general address, phone or email (only commissioner biographies). Maquam Bay of Missisquoi is on the Labor Department's 2019 grantee list but not the October 2023 list.",
+   "lead": "https://vcnaa.vermont.gov/",
+   "tried": "2026-12-26",
+   "missing": "The commission's own home page (read 2026-12-26) says four Vermont tribes are state-recognized but gives no address, phone, email or contact form; its Abenaki page names the four bands without contacts.",
    "next": "Find a general contact for the commission on vcnaa.vermont.gov, then add data/resources/vt.json."
-  },
-  {
-   "area": "ME",
-   "name": "Maine Indian Tribal-State Commission (listing)",
-   "lead": "https://maine.gov/ethics/sites/maine.gov.ethics/files/inline-files/Maine%20Indian%20Tribal-State%20Commission.pdf",
-   "tried": "2026-12-13",
-   "missing": "The state ethics page about the commission could not be read (the site returned an error).",
-   "next": "Find the commission's own page and contact, then add it to data/resources/me.json."
   },
   {
    "area": "US",
    "name": "Older Americans Act Title VI (Native elder) programs by state",
    "lead": "https://olderindians.acl.gov/findadirector",
-   "tried": "2026-12-13",
-   "missing": "ACL publishes Title VI programs only as a weekly spreadsheet of named directors and tribal leaders; the grantees are the tribes whose offices are already on each state page.",
-   "next": "If elder-program listings are wanted, read the spreadsheet for program-level phone numbers only (no staff names) and add one listing per program."
+   "tried": "2026-12-26",
+   "missing": "ACL's director list names staff. Round 13 added elder programs from tribes' own pages instead (Mississippi Choctaw, Poarch Creek, Catawba, Seneca Nation, Saint Regis Mohawk); most states still have no elder listing.",
+   "next": "Keep adding elder programs from each tribe's own department page, thinnest states first; use the ACL list only to find which tribes have a Title VI program."
   },
   {
    "area": "NJ",
    "name": "Nanticoke Lenni-Lenape Tribal Nation: street address",
    "lead": "https://njedl.rutgers.edu/organization/nanticoke-lenni-lenape-tribal-nation",
-   "tried": "2026-12-21",
-   "missing": "The Nation's own site gives a phone but no street address; a Rutgers library directory gives 75 Westcott Station Road, Bridgeton, NJ 08302 with a different phone, (609) 693-1900.",
+   "tried": "2026-12-26",
+   "missing": "The Nation's own home page (read 2026-12-26) gives the phone (856) 455-6910 but no street address or hours; a Rutgers library directory gives 75 Westcott Station Road, Bridgeton, NJ 08302 with a different phone, (609) 693-1900.",
    "next": "Confirm the headquarters address on nlltribalnation.org, then add address and a map pin to nj-nanticoke-lenni-lenape."
   },
   {
@@ -108,10 +100,10 @@
   {
    "area": "MS",
    "name": "Choctaw Housing Authority page",
-   "lead": "https://www.choctaw.org/government/tribalServices/housing/cha.html",
-   "tried": "2026-12-21",
-   "missing": "The page did not load (site error). The Housing Development page and HUD's contact list were used instead; neither gives a street address.",
-   "next": "Read the Housing Authority page for its street address and add a pin to ms-choctaw-housing."
+   "lead": "https://www.choctaw.org/wp-content/uploads/2026/02/MBCI_Directory_2026_JANupdate-copy-feb.20-combined.pdf",
+   "tried": "2026-12-26",
+   "missing": "The Tribe's January 2026 directory lists the Choctaw Housing Authority at 601-656-6617 (fax 601-656-5246) but prints no street address; HUD's list gives (601) 656-5251 and a P.O. box.",
+   "next": "Find a street address for the Housing Authority on choctaw.org, then add a pin to ms-choctaw-housing."
   },
   {
    "area": "ID",
@@ -136,6 +128,70 @@
    "tried": "2026-12-21",
    "missing": "West Virginia has no federally or state-recognized tribe, no IHS site and no WIOA Section 166 grantee; WVU's partner list names only university units.",
    "next": "Look for a West Virginia Native community group with its own site and a public contact."
+  },
+  {
+   "area": "MN",
+   "name": "Minnesota Indian Affairs Council",
+   "lead": "https://mn.gov/indianaffairs/",
+   "tried": "2026-12-26",
+   "missing": "mn.gov answered with a bot check (ShieldSquare) instead of the page, so the council's offices and contacts were not read.",
+   "next": "Read the council's contact page from a browser that passes the check, then add a listing and mark MN published in state-offices.json."
+  },
+  {
+   "area": "OK",
+   "name": "Oklahoma Indian Legal Services",
+   "lead": "https://www.oils.org/",
+   "tried": "2026-12-26",
+   "missing": "The site's robots rules turned the fetch away, so nothing was read.",
+   "next": "Read the site from a browser, then add a legal listing to data/resources/ok.json."
+  },
+  {
+   "area": "MD",
+   "name": "Baltimore American Indian Center",
+   "lead": "https://www.baltimoreamericanindiancenter.org/",
+   "tried": "2026-12-26",
+   "missing": "The site's robots rules turned the fetch away, so nothing was read.",
+   "next": "Read the center's own site from a browser, then add a community listing to data/resources/md.json."
+  },
+  {
+   "area": "ND",
+   "name": "University of North Dakota American Indian Student Services",
+   "lead": "https://und.edu/student-life/american-indian-student-services/",
+   "tried": "2026-12-26",
+   "missing": "The page returned an error (likely moved).",
+   "next": "Find the office's current page on und.edu, then add a school listing."
+  },
+  {
+   "area": "ME",
+   "name": "University of Maine Wabanaki Center",
+   "lead": "https://umaine.edu/wabanaki/",
+   "tried": "2026-12-26",
+   "missing": "The page returned an error.",
+   "next": "Find the center's current page on umaine.edu, then add a school listing."
+  },
+  {
+   "area": "ME",
+   "name": "Pine Tree Legal Assistance Indigenous Peoples Unit",
+   "lead": "https://www.ptla.org/self-help/indigenous-peoples-unit",
+   "tried": "2026-12-26",
+   "missing": "The home page names the unit (tribal court, cross-border rights, Wabanaki Legal News) but gives no intake contact; the unit page was not read before the fetch limit was reached.",
+   "next": "Read the unit page and ptla.org/contact-us, then add a legal listing to data/resources/me.json."
+  },
+  {
+   "area": "NC",
+   "name": "Legal Aid of North Carolina Native American Project",
+   "lead": "https://legalaidnc.org/projects/",
+   "tried": "2026-12-26",
+   "missing": "The home page does not mention the project; the projects page was not read before the fetch limit was reached.",
+   "next": "Read the projects page, then add a legal listing to data/resources/nc.json."
+  },
+  {
+   "area": "FL",
+   "name": "Seminole Tribe of Florida services",
+   "lead": "https://www.semtribe.com/services",
+   "tried": "2026-12-26",
+   "missing": "The services page returned only its title (content is loaded by script).",
+   "next": "Read each department page (housing, elder services, family services) from a browser, then add listings to data/resources/fl.json."
   }
  ]
 }

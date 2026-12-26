@@ -37,6 +37,48 @@
    "lat": 39.82332,
    "lon": -86.15676,
    "pin": "address"
+  },
+  {
+   "id": "in-iu-fnecc",
+   "name": "First Nations Educational and Cultural Center, Indiana University Bloomington",
+   "place": "Bloomington",
+   "need": "school",
+   "also": [
+    "community"
+   ],
+   "access": "anyone",
+   "what": "Supports Native students at IU Bloomington academically, personally and professionally, with counseling, tutoring and workshops, cultural programs and events including an annual Traditional Powwow, and the Indigenize Indiana initiative.",
+   "who": "Students at IU Bloomington and the wider IU community.",
+   "start": "Call 812-855-4814, email fnecc@iu.edu or stop by, Tuesday to Friday, 10 a.m. to 5 p.m.",
+   "phone": "812-855-4814",
+   "email": "fnecc@iu.edu",
+   "address": "712 E 8th St, Bloomington, IN 47408",
+   "hours": "Tuesday to Friday, 10 a.m. to 5 p.m.",
+   "url": "https://culturecenters.indiana.edu/first-nations/",
+   "url_label": "culturecenters.indiana.edu",
+   "source": "https://culturecenters.indiana.edu/first-nations/",
+   "checked": "2026-12-26"
+  },
+  {
+   "id": "in-purdue-naecc",
+   "name": "Native American Educational and Cultural Center, Purdue University",
+   "place": "West Lafayette",
+   "need": "school",
+   "also": [
+    "community"
+   ],
+   "access": "anyone",
+   "what": "Since 2007, supports student learning and academic success with a welcoming space, engagement programs and events. It represents more than 70 tribal nations through its Native American, Alaska Native, Native Hawaiian and Pacific Islander students, alumni, faculty and staff.",
+   "who": "Open to all Purdue students and the wider campus.",
+   "start": "Call (765) 494-4540, email naecc@purdue.edu or stop by, Monday to Thursday 8 a.m. to 6 p.m., Friday 8 a.m. to 5 p.m.",
+   "phone": "765-494-4540",
+   "email": "naecc@purdue.edu",
+   "address": "903 5th Street, West Lafayette, IN 47906",
+   "hours": "Monday to Thursday 8 a.m. to 6 p.m.; Friday 8 a.m. to 5 p.m. (fall 2026)",
+   "url": "https://www.purdue.edu/naecc/",
+   "url_label": "purdue.edu/naecc",
+   "source": "https://www.purdue.edu/naecc/",
+   "checked": "2026-12-26"
   }
  ]
 }

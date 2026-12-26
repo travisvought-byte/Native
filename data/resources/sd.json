@@ -61,6 +61,31 @@
    "url_label": "Labor Department grantee list (PDF)",
    "source": "https://dol.gov/sites/dolgov/files/ETA/dinap/Grantees/Final%20166%20Grantees%2010.27.2023.pdf",
    "checked": "2026-12-13"
+  },
+  {
+   "id": "sd-dakota-plains-legal-services",
+   "name": "Dakota Plains Legal Services",
+   "place": "Mission",
+   "need": "legal",
+   "also": [
+    "housing",
+    "family",
+    "elders",
+    "veterans"
+   ],
+   "access": "anyone",
+   "what": "A nonprofit that gives free civil legal help with housing, family, health, wills and consumer problems. It serves Native and non-Native clients in South Dakota and North Dakota, including nine tribal nations, from eight offices.",
+   "who": "People with low incomes, older people and veterans in South Dakota and North Dakota who qualify.",
+   "start": "Apply online at sdlawhelp.org, or call the office nearest you. Offices are open Monday to Thursday and closed Fridays.",
+   "phone": "605-856-4444",
+   "address": "151 E. 2nd St., Mission, SD 57555",
+   "mailing": "P.O. Box 489, Mission, SD 57555",
+   "hours": "Monday to Thursday, 8:30 a.m. to 5 p.m. (administrative office); closed Fridays",
+   "note": "South Dakota offices: Fort Thompson, 140 White Ghost Dr. (605-245-2341); Sisseton, 301 Veterans Ave., Suite 4 (605-698-3971); Pine Ridge, #10 Wakpamni Cap Loop (605-891-3218); Sioux Falls, 300 N. Dakota Ave., Suite 306 (605-301-8060); Rapid City, 202 East Saint Joseph St. (605-342-7171); Eagle Butte, 116 W Frontier St. (605-964-2175). The site's direction links give slightly different addresses for some offices; call before you go.",
+   "url": "https://www.dpls.org/contact-us",
+   "url_label": "dpls.org: offices",
+   "source": "https://www.dpls.org/contact-us",
+   "checked": "2026-12-26"
   }
  ]
 }

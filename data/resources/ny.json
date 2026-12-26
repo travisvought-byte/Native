@@ -58,6 +58,67 @@
    "lat": 42.93965,
    "lon": -78.89075,
    "pin": "address"
+  },
+  {
+   "id": "ny-seneca-aoa",
+   "name": "Seneca Nation Area Office for the Aging",
+   "place": "Irving and Salamanca",
+   "need": "elders",
+   "also": [
+    "legal"
+   ],
+   "access": "anyone",
+   "what": "Elder Centers on both Seneca territories with congregate meals, transportation and a volunteer driver program, personal care, respite and overnight respite, personal emergency response systems, emergency minor home repair, options counseling, adult day services and the National Family Caregiver Support Program. Elders on the territories or in Salamanca can get free legal help through the Center for Elder Law and Justice.",
+   "who": "Elders 60 and over are welcome at the centers; respite is for qualifying elders over 60 living on Seneca territory. Free legal help is for elders 60 and over on Seneca territories or in Salamanca; enrollment is not required. Caregiver support has its own age rules.",
+   "start": "Call the Wini Kettle Senior Center (Cattaraugus) at 716-532-5777 or the Seneca Allegany Elder Center at 716-945-8414. Reserve a meal by 3 p.m. the day before.",
+   "phone": "716-532-5777",
+   "address": "28 Thomas Indian School Dr., Irving, NY 14081",
+   "hours": "Cattaraugus center: Mon-Fri 8:00-19:00, Sat-Sun 10:30-19:00. Allegany center: Mon-Fri 8:30-19:00, Sat-Sun 9:00-14:00.",
+   "note": "Seneca Allegany Elder Center: 3644 Administration Drive, Salamanca, NY 14779, 716-945-8414. Caregiver support and NY Connects helpline: 716-945-8991. Free legal hotline (Center for Elder Law and Justice): 844-481-0973.",
+   "url": "https://sni.org/community-services/aoa/",
+   "url_label": "sni.org: Area Office for the Aging",
+   "source": "https://sni.org/community-services/aoa/",
+   "checked": "2026-12-26"
+  },
+  {
+   "id": "ny-seneca-crime-victim-services",
+   "name": "Seneca Nation Crime Victim Services",
+   "place": "Irving",
+   "need": "safety",
+   "also": [
+    "family"
+   ],
+   "access": "enrolled",
+   "what": "Advocates and professionals who help victims and survivors of crime heal and stay safe, with community awareness events. A response line is answered 24 hours a day.",
+   "who": "Members of the Seneca Nation affected by any crime, at any age.",
+   "start": "In danger now, call 911. Otherwise call the 24-hour response line at 716-532-8185, the direct line at 716-532-8339, or email SNCVServices@sni.org.",
+   "phone": "716-532-8185",
+   "email": "SNCVServices@sni.org",
+   "note": "Direct line: 716-532-8339.",
+   "url": "https://sni.org/community-services/crime-victims-services/",
+   "url_label": "sni.org: Crime Victim Services",
+   "source": "https://sni.org/community-services/crime-victims-services/",
+   "checked": "2026-12-26"
+  },
+  {
+   "id": "ny-srmt-office-for-aging",
+   "name": "Saint Regis Mohawk Tribe Office for the Aging",
+   "place": "Akwesasne",
+   "need": "elders",
+   "also": [
+    "money"
+   ],
+   "access": "ask",
+   "what": "A weekday noon meal at the center and home-delivered meals, daily bus pickup, weekly shopping trips and rides to medical appointments in Massena, Malone or Akwesasne, home visits by a nurse to start in-home services, case management, chore help (lawn care, snow removal, minor repairs), caregiver counseling, activities and health promotion. Adults 55 and over or with a disability can get help applying for Social Security, SSI, Medicare, Medicaid, SNAP, TANF, HEAP and LIHEAP.",
+   "who": "Akwesasne elders; most services are for people 60 and over and some activities start at 55. The nurse decides who qualifies for home care.",
+   "start": "Call (518) 358-2963, Monday to Friday, 8 a.m. to 5 p.m. Book medical rides at least 3 days ahead. For help applying for benefits, call (518) 358-2834.",
+   "phone": "518-358-2963",
+   "hours": "Monday to Friday, 8 a.m. to 5 p.m.",
+   "note": "The office page gives 29 Margaret Terrance Memorial Way, Akwesasne; its directions link gives the tribal office at 71 Margaret Terrance Memorial Way, Akwesasne, NY 13655. Benefit application appointments: (518) 358-2834.",
+   "url": "https://www.srmt-nsn.gov/programs/office-for-the-aging",
+   "url_label": "srmt-nsn.gov: Office for the Aging",
+   "source": "https://www.srmt-nsn.gov/programs/office-for-the-aging",
+   "checked": "2026-12-26"
   }
  ]
 }

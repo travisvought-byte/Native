@@ -43,6 +43,27 @@
    "lat": 30.44268,
    "lon": -91.10014,
    "pin": "address"
+  },
+  {
+   "id": "la-chitimacha-human-services",
+   "name": "Chitimacha Tribe of Louisiana Human Services",
+   "place": "Charenton",
+   "need": "family",
+   "also": [
+    "recovery"
+   ],
+   "access": "ask",
+   "what": "Child abuse and neglect investigations, court-ordered home studies, mental health and substance use assessments and counseling for children and adults, boys' and girls' prevention groups, case management and mediation counseling. The department also works on domestic violence and other problems tribal families face.",
+   "who": "Tribal members on the Chitimacha Reservation and in the St. Mary Parish service area.",
+   "start": "Call 337-923-7000.",
+   "phone": "337-923-7000",
+   "fax": "337-923-4205",
+   "address": "343 Navarro St., Charenton, LA 70523",
+   "mailing": "P.O. Box 520, Charenton, LA 70523",
+   "url": "https://www.chitimacha.gov/departments-services/human-services",
+   "url_label": "chitimacha.gov: Human Services",
+   "source": "https://www.chitimacha.gov/departments-services/human-services",
+   "checked": "2026-12-26"
   }
  ]
 }

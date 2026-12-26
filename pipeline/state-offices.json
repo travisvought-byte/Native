@@ -142,7 +142,10 @@
    "status": "todo"
   },
   "ME": {
-   "status": "todo"
+   "status": "published",
+   "office": "Maine Indian Tribal-State Commission",
+   "office_url": "https://www.mitsc.org/",
+   "checked": "2026-12-26"
   },
   "MD": {
    "status": "published",
@@ -155,7 +158,11 @@
    "status": "todo"
   },
   "MN": {
-   "status": "todo"
+   "status": "queued",
+   "office": "Minnesota Indian Affairs Council",
+   "office_url": "https://mn.gov/indianaffairs/",
+   "checked": "2026-12-26",
+   "open": "mn.gov answered with a bot check; see queue.json."
   },
   "MS": {
    "status": "todo"
@@ -225,7 +232,10 @@
    "checked": "2026-12-13"
   },
   "WA": {
-   "status": "todo"
+   "status": "published",
+   "office": "Washington Governor's Office of Indian Affairs",
+   "office_url": "https://goia.wa.gov/about-us/contact-us",
+   "checked": "2026-12-26"
   },
   "WV": {
    "status": "todo"

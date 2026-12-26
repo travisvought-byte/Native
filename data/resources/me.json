@@ -33,6 +33,54 @@
    "url_label": "Tribal Public Health District",
    "source": "https://www.maine.gov/dhhs/mecdc/public-health-systems/tribal/index.shtml",
    "checked": "2026-12-13"
+  },
+  {
+   "id": "me-mitsc",
+   "name": "Maine Indian Tribal-State Commission",
+   "place": "Old Town",
+   "need": "nation",
+   "also": [
+    "community"
+   ],
+   "access": "anyone",
+   "what": "An intergovernmental commission created by the Maine Indian Land Claims Settlement and the Maine Implementing Act of 1980. It reviews how the Settlement works and how the State of Maine and the Wabanaki Nations (Houlton Band of Maliseet Indians, Mi'kmaq Nation, Passamaquoddy Tribe and Penobscot Nation) relate, regulates fishing on some waters in and next to Indian territory, and offers a public library, open meetings and the Tributaries newsletter.",
+   "who": "The Wabanaki Nations, the State of Maine and the public.",
+   "start": "Call (207) 726-8555.",
+   "phone": "207-726-8555",
+   "mailing": "P.O. Box 386, Old Town, ME 04468",
+   "url": "https://www.mitsc.org/",
+   "url_label": "mitsc.org",
+   "source": "https://www.mitsc.org/",
+   "checked": "2026-12-26"
+  },
+  {
+   "id": "me-wabanaki-phw",
+   "name": "Wabanaki Public Health and Wellness",
+   "place": "Bangor",
+   "need": "recovery",
+   "also": [
+    "safety",
+    "family",
+    "housing",
+    "elders",
+    "veterans",
+    "money"
+   ],
+   "access": "indigenous",
+   "what": "Culturally centered health, healing and social services for four federally recognized tribes in five communities, on and off reservation: the Center for Wabanaki Healing and Recovery, recovery homes, intensive outpatient and medication treatment, a peer-run recovery center, pregnancy, family and youth programs, housing support, a mobile food pantry, and services for elders and veterans. It runs the Wabanaki Care Line, a 24-hour crisis line.",
+   "who": "Wabanaki people and other Indigenous people who live in or visit Maine; some programs also serve non-Indigenous people.",
+   "start": "In a crisis, call or text the Wabanaki Care Line at 1-844-844-2622 (24 hours, free, confidential). For other help, call (800) 349-5006.",
+   "phone": "844-844-2622",
+   "sms": {
+    "to": "18448442622",
+    "label": "Text the Care Line"
+   },
+   "mailing": "PO Box 1356, Bangor, ME 04402",
+   "note": "General assistance line: (800) 349-5006.",
+   "url": "https://www.wabanakiphw.org/",
+   "url_label": "wabanakiphw.org",
+   "source": "https://www.wabanakiphw.org/",
+   "checked": "2026-12-26"
   }
  ]
 }
