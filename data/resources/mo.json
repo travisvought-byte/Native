@@ -42,6 +42,24 @@
    "lat": 39.14208,
    "lon": -94.57712,
    "pin": "address"
+  },
+  {
+   "id": "mo-wustl-buder-center",
+   "name": "Kathryn M. Buder Center for American Indian Studies, Washington University in St. Louis",
+   "place": "St. Louis",
+   "need": "school",
+   "access": "enrolled",
+   "what": "Prepares Native students for leadership in Native communities through the Brown School's Master of Social Work. Its Buder scholarship covers tuition, pays a $1,000 monthly stipend and funds books, supplies and professional development; it also offers an American Indian and Alaska Native course concentration and the SAGE program.",
+   "who": "Native American students admitted to the Brown School MSW program. The scholarship asks for enrollment in a U.S. Native Nation, a 3.1 GPA, four American Indian/Alaska Native courses, part of the practicum in a Native setting, and two years of work for a Native Nation or agency within five years of graduating.",
+   "start": "Apply to the Brown School MSW first: early review by December 1, final deadline June 1 for U.S. applicants (March 1 for international). Questions: 314-935-4510 or bcais@wustl.edu.",
+   "phone": "314-935-4510",
+   "email": "bcais@wustl.edu",
+   "address": "One Brookings Drive, St. Louis, MO 63130",
+   "note": "Mailing address: One Brookings Drive, MSC 1196-251-46, St. Louis, MO 63130.",
+   "url": "https://buder.wustl.edu/",
+   "url_label": "buder.wustl.edu",
+   "source": "https://buder.wustl.edu/",
+   "checked": "2026-12-26"
   }
  ]
 }

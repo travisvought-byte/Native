@@ -32,7 +32,7 @@
    "access": "ask",
    "what": "The Tribe's housing programs: home-buying pre-qualification for tribal members, the BIA Housing Improvement Program to fix homes on reservation land for low-income families, a housing and land mortgage program, a tribal rental program for adults not yet ready to own, and a relending fund with 2% USDA loans for low-income families buying new homes in tribal subdivisions.",
    "who": "Tribal members; some programs are for low-income families on reservation land.",
-   "start": "Call (601) 656-5496, Monday to Friday, 8 a.m. to 4:30 p.m. HUD lists the Choctaw Housing Authority at (601) 656-5251, PO Box 6088, Choctaw, MS 39350.",
+   "start": "Call (601) 656-5496, Monday to Friday, 8 a.m. to 4:30 p.m. HUD lists the Choctaw Housing Authority at (601) 656-5251, PO Box 6088, Choctaw, MS 39350. The Tribe's January 2026 directory lists the Choctaw Housing Authority at 601-656-6617.",
    "hours": "Mon-Fri 08:00-16:30",
    "phone": "601-656-5496",
    "url": "https://www.choctaw.org/government/development/housing.html",
@@ -45,6 +45,124 @@
      "url": "https://www.hud.gov/sites/dfiles/PIH/documents/EWONAP_Tribal_Contact_List.pdf"
     }
    ]
+  },
+  {
+   "id": "ms-choctaw-elderly-activity-center",
+   "name": "Mississippi Band of Choctaw Indians Elderly Activity Center",
+   "place": "Choctaw",
+   "need": "elders",
+   "access": "ask",
+   "what": "The Tribe's Elderly Activity Center, listed in the Mississippi Band of Choctaw Indians government directory.",
+   "who": "Choctaw elders. The Tribe sets who it serves; ask.",
+   "start": "Call 601-663-7580 and ask about elder activities, meals and services.",
+   "phone": "601-663-7580",
+   "note": "The directory also lists 601-389-5866.",
+   "url": "https://www.choctaw.org/tribal-members/",
+   "url_label": "choctaw.org: tribal members",
+   "source": "https://www.choctaw.org/wp-content/uploads/2026/02/MBCI_Directory_2026_JANupdate-copy-feb.20-combined.pdf",
+   "checked": "2026-12-26"
+  },
+  {
+   "id": "ms-choctaw-family-community-services",
+   "name": "Mississippi Band of Choctaw Indians Department of Family and Community Services",
+   "place": "Choctaw",
+   "need": "family",
+   "also": [
+    "money"
+   ],
+   "access": "ask",
+   "what": "The Tribe's department for family and community services. The directory also lists Choctaw Social Services (601-650-1741), Assistance Services (601-650-1666), the Choctaw Children Advocacy Center (601-663-7790) and the Youth Opportunity Program (601-650-7321).",
+   "who": "Choctaw families and tribal members. The Tribe sets who it serves; ask.",
+   "start": "Call 601-650-1778 and say what you need help with; you will be sent to the right program.",
+   "phone": "601-650-1778",
+   "note": "Other directory numbers: department 601-650-1659; Social Services 601-656-8817; Assistance Services 601-650-7357; Youth Opportunity Program 601-650-7346.",
+   "url": "https://www.choctaw.org/tribal-members/",
+   "url_label": "choctaw.org: tribal members",
+   "source": "https://www.choctaw.org/wp-content/uploads/2026/02/MBCI_Directory_2026_JANupdate-copy-feb.20-combined.pdf",
+   "checked": "2026-12-26"
+  },
+  {
+   "id": "ms-choctaw-family-violence",
+   "name": "Mississippi Band of Choctaw Indians Family Violence and Victim's Services",
+   "place": "Choctaw",
+   "need": "safety",
+   "also": [
+    "family"
+   ],
+   "access": "ask",
+   "what": "The Tribe's program for people hurt by family violence and for crime victims.",
+   "who": "Victims of family violence and crime in the Choctaw community. Ask.",
+   "start": "In danger now, call 911. Otherwise call 601-650-1774.",
+   "phone": "601-650-1774",
+   "note": "The directory also lists 601-650-1739.",
+   "url": "https://www.choctaw.org/tribal-members/",
+   "url_label": "choctaw.org: tribal members",
+   "source": "https://www.choctaw.org/wp-content/uploads/2026/02/MBCI_Directory_2026_JANupdate-copy-feb.20-combined.pdf",
+   "checked": "2026-12-26"
+  },
+  {
+   "id": "ms-choctaw-veterans",
+   "name": "Mississippi Band of Choctaw Indians Veterans Affairs",
+   "place": "Choctaw",
+   "need": "veterans",
+   "access": "ask",
+   "what": "The Tribe's veterans affairs office (Choctaw Veterans).",
+   "who": "Choctaw veterans and their families. Ask.",
+   "start": "Call 601-650-1737.",
+   "phone": "601-650-1737",
+   "url": "https://www.choctaw.org/tribal-members/",
+   "url_label": "choctaw.org: tribal members",
+   "source": "https://www.choctaw.org/wp-content/uploads/2026/02/MBCI_Directory_2026_JANupdate-copy-feb.20-combined.pdf",
+   "checked": "2026-12-26"
+  },
+  {
+   "id": "ms-choctaw-legal-defense",
+   "name": "Choctaw Legal Defense",
+   "place": "Choctaw",
+   "need": "legal",
+   "access": "ask",
+   "what": "The Tribe's legal defense office for people with cases in the Choctaw Tribal Court system.",
+   "who": "People with a case in Choctaw Tribal Court. Ask whether you qualify.",
+   "start": "Call 601-650-7449. For court dates and filings, call the Choctaw Tribal Court System at 601-650-1658.",
+   "phone": "601-650-7449",
+   "fax": "601-650-7421",
+   "note": "Choctaw Tribal Court System: 601-650-1658 or 601-650-1674.",
+   "url": "https://www.choctaw.org/choctaw-tribal-code/",
+   "url_label": "Choctaw Tribal Code",
+   "source": "https://www.choctaw.org/wp-content/uploads/2026/02/MBCI_Directory_2026_JANupdate-copy-feb.20-combined.pdf",
+   "checked": "2026-12-26"
+  },
+  {
+   "id": "ms-choctaw-scholarship",
+   "name": "Mississippi Band of Choctaw Indians Tribal Scholarship Program",
+   "place": "Choctaw",
+   "need": "school",
+   "access": "enrolled",
+   "what": "The Tribe's scholarship program for college and higher education.",
+   "who": "Usually enrolled members of the Mississippi Band of Choctaw Indians. Ask.",
+   "start": "Call 601-650-7409 and ask what to send and when applications are due.",
+   "phone": "601-650-7409",
+   "fax": "601-650-7413",
+   "url": "https://www.choctaw.org/forms/",
+   "url_label": "choctaw.org: forms",
+   "source": "https://www.choctaw.org/wp-content/uploads/2026/02/MBCI_Directory_2026_JANupdate-copy-feb.20-combined.pdf",
+   "checked": "2026-12-26"
+  },
+  {
+   "id": "ms-choctaw-food-distribution",
+   "name": "Choctaw Food Distribution",
+   "place": "Choctaw",
+   "need": "money",
+   "access": "ask",
+   "what": "The Tribe's food distribution program.",
+   "who": "Households in the Choctaw service area that qualify. Ask.",
+   "start": "Call 601-650-1731 and ask what to bring to sign up.",
+   "phone": "601-650-1731",
+   "note": "The directory also lists 601-656-1670.",
+   "url": "https://www.choctaw.org/tribal-members/",
+   "url_label": "choctaw.org: tribal members",
+   "source": "https://www.choctaw.org/wp-content/uploads/2026/02/MBCI_Directory_2026_JANupdate-copy-feb.20-combined.pdf",
+   "checked": "2026-12-26"
   }
  ]
 }

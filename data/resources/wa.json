@@ -46,6 +46,81 @@
    "lat": 47.6193,
    "lon": -122.3516,
    "pin": "town"
+  },
+  {
+   "id": "wa-uiatf-daybreak-star",
+   "name": "United Indians of All Tribes Foundation (Daybreak Star Indian Cultural Center)",
+   "place": "Seattle",
+   "need": "community",
+   "also": [
+    "family",
+    "elders",
+    "housing",
+    "work",
+    "veterans"
+   ],
+   "access": "native",
+   "what": "Runs the Daybreak Star Indian Cultural Center in Discovery Park and educational, cultural and social services that reconnect Native people in the Puget Sound region to their heritage: home visiting, foster care support, Our Strong Fathers, Daybreak Star Preschool, the Labateyah Youth Home, an Elders Program, homelessness prevention, Native Workforce Services (with WIOA job training), a Native Veterans Program, the Sacred Circle Gallery and the Indian Days Powwow.",
+   "who": "Native American and Indigenous people in Greater Seattle and Western Washington, including urban Native people.",
+   "start": "Call 206-285-4425 or email info@unitedindians.org. The cultural center is open 10 a.m. to 5 p.m. every day.",
+   "phone": "206-285-4425",
+   "email": "info@unitedindians.org",
+   "address": "5011 Bernie Whitebear Way, Seattle, WA 98199",
+   "mailing": "P.O. Box 99100, Seattle, WA 98139",
+   "hours": "Daybreak Star Cultural Center: every day, 10 a.m. to 5 p.m.",
+   "note": "The street address takes visitors only; send mail to the P.O. box.",
+   "url": "https://www.unitedindians.org/",
+   "url_label": "unitedindians.org",
+   "source": "https://www.unitedindians.org/",
+   "checked": "2026-12-26"
+  },
+  {
+   "id": "wa-njp-native-american-unit",
+   "name": "Northwest Justice Project Native American Unit",
+   "place": "Statewide",
+   "need": "legal",
+   "also": [
+    "family",
+    "safety",
+    "housing",
+    "school"
+   ],
+   "access": "native",
+   "what": "Free legal help in state, federal and tribal courts for Native people and communities across Washington: the Indian Child Welfare Act and keeping Native children with their families, school discipline, truancy and special education, Indian trust land and trust income, help for Native survivors of domestic violence, sexual assault and elder abuse, eviction defense, public benefits and getting a driver's license back.",
+   "who": "Native people with low incomes, tribes and Native organizations anywhere in Washington.",
+   "start": "Use the Get Legal Help page to find the intake line for your situation.",
+   "url": "https://www.nwjustice.org/get-legal-help/",
+   "url_label": "nwjustice.org: get legal help",
+   "source": "https://www.nwjustice.org/what-we-do/native-communities/",
+   "checked": "2026-12-26",
+   "more": [
+    {
+     "label": "Native Communities work at Northwest Justice Project",
+     "url": "https://www.nwjustice.org/what-we-do/native-communities/"
+    }
+   ]
+  },
+  {
+   "id": "wa-goia",
+   "name": "Washington Governor's Office of Indian Affairs",
+   "place": "Olympia",
+   "need": "nation",
+   "access": "anyone",
+   "what": "The state office for government-to-government relations with Washington's federally recognized tribes, including the annual Centennial Accord meeting. It keeps the Washington State Tribal Directory of tribal contacts, tribal organizations, colleges, courts, museums and newspapers, and publishes treaties, compacts and tribal maps.",
+   "who": "Tribes, Native organizations and anyone looking for a tribe's or tribal organization's contact in Washington.",
+   "start": "Start with the Washington State Tribal Directory on the office's site, or write through its contact form.",
+   "address": "1110 Capitol Way S, Suite 225, Olympia, WA 98501",
+   "note": "Office in the Capitol Court Building.",
+   "url": "https://goia.wa.gov/about-us/contact-us",
+   "url_label": "goia.wa.gov: contact",
+   "source": "https://goia.wa.gov/about-us/contact-us",
+   "checked": "2026-12-26",
+   "more": [
+    {
+     "label": "goia.wa.gov",
+     "url": "https://goia.wa.gov/"
+    }
+   ]
   }
  ]
 }

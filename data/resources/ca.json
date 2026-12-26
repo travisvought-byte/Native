@@ -207,6 +207,26 @@
    "lat": 32.815,
    "lon": -117.1356,
    "pin": "town"
+  },
+  {
+   "id": "ca-cils",
+   "name": "California Indian Legal Services",
+   "place": "Statewide",
+   "need": "legal",
+   "also": [
+    "veterans",
+    "nation"
+   ],
+   "access": "native",
+   "what": "Free or low-cost legal representation for Native people and tribes in federal Indian law matters, founded in 1967. Its work includes discharge upgrades for Native veterans with less-than-honorable discharges and California Indian water rights, and it refers cases it cannot take to partner groups.",
+   "who": "Native people and tribes in every California county.",
+   "start": "Call the field office for your area: Escondido (800) 743-8941, Sacramento (800) 829-0284, Bishop (800) 736-3582 or Eureka (800) 347-2402.",
+   "phone": "800-829-0284",
+   "note": "Field office toll-free lines: Escondido (800) 743-8941; Sacramento (800) 829-0284; Bishop (800) 736-3582; Eureka (800) 347-2402.",
+   "url": "https://www.calindian.org/",
+   "url_label": "calindian.org",
+   "source": "https://www.calindian.org/",
+   "checked": "2026-12-26"
   }
  ]
 }

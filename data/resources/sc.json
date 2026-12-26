@@ -40,6 +40,60 @@
    "lat": 34.91617,
    "lon": -80.91048,
    "pin": "address"
+  },
+  {
+   "id": "sc-catawba-housing",
+   "name": "Catawba Nation Housing",
+   "place": "Rock Hill",
+   "need": "housing",
+   "access": "native",
+   "what": "The Catawba Nation's tribal housing entity: rental homes for low-income Native households with rent at 30% of income; emergency housing for Catawba citizens after domestic violence, fire or storm damage, or homelessness (three months, up to six); lease-to-own; down payment or closing cost help of up to $7,000 for first-time buyers (with required homeownership and credit counseling); and help with Section 184 home loans through a participating lender.",
+   "who": "Low-income Native households (income at or below 80% of area median; 80 to 100% in limited cases) in South Carolina and in Mecklenburg, Cabarrus, Gaston, Union, Cleveland and Rutherford counties, North Carolina. Emergency housing is for Catawba citizens.",
+   "start": "Call (803) 366-2750, Monday to Friday, 8 a.m. to 5 p.m.",
+   "phone": "803-366-2750",
+   "fax": "803-366-2110",
+   "address": "996 Avenue of the Nations, Rock Hill, SC 29730",
+   "hours": "Monday to Friday, 8 a.m. to 5 p.m. Eastern",
+   "url": "https://www.catawba.com/housing-services",
+   "url_label": "catawba.com: housing",
+   "source": "https://www.catawba.com/housing-services",
+   "checked": "2026-12-26"
+  },
+  {
+   "id": "sc-catawba-senior-program",
+   "name": "Catawba Nation Senior Center",
+   "place": "Rock Hill",
+   "need": "elders",
+   "access": "enrolled",
+   "what": "The Senior Program helps elders stay healthy, safe and at home as they age: nutrition services, caregiver support, case management, home visits, and information and referrals to community providers.",
+   "who": "Catawba citizens 55 and older, their spouses, and widows and widowers of tribal members.",
+   "start": "Call (803) 366-4792 and ask for the Senior Center.",
+   "phone": "803-366-4792",
+   "address": "996 Avenue of the Nations, Rock Hill, SC 29730",
+   "url": "https://www.catawba.com/senior-center",
+   "url_label": "catawba.com: Senior Center",
+   "source": "https://www.catawba.com/senior-center",
+   "checked": "2026-12-26"
+  },
+  {
+   "id": "sc-catawba-family-services",
+   "name": "Catawba Nation Family Services",
+   "place": "Rock Hill",
+   "need": "family",
+   "also": [
+    "recovery",
+    "money"
+   ],
+   "access": "ask",
+   "what": "General Assistance (money and material help with basic needs, by application), Indian Child Welfare Act advocacy and community education, and NATIVEhealth, a behavioral health program for substance use, depression, anxiety and suicide prevention with case management, counseling and education.",
+   "who": "General Assistance is for Catawba citizens; Child Welfare serves Catawba children and their families. Ask about NATIVEhealth.",
+   "start": "Call the Nation at (803) 366-4792 and ask for Family Services. The General Assistance application form is on the Family Services page.",
+   "phone": "803-366-4792",
+   "address": "996 Avenue of the Nations, Rock Hill, SC 29730",
+   "url": "https://www.catawba.com/family-services",
+   "url_label": "catawba.com: Family Services",
+   "source": "https://www.catawba.com/family-services",
+   "checked": "2026-12-26"
   }
  ]
 }

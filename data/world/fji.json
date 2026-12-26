@@ -1,0 +1,75 @@
+{
+ "area": "FJI",
+ "records": [
+  {
+   "area": "FJI",
+   "id": "fji-1560",
+   "name": "National Domestic Violence Helpline 1560",
+   "need": "safety",
+   "also": [
+    "family"
+   ],
+   "access": "anyone",
+   "urgent": 1,
+   "what": "A toll-free helpline funded by the Government of Fiji for reporting domestic violence and abuse against women. Callers are referred to services.",
+   "who": "Anyone in Fiji.",
+   "start": "Call 1560.",
+   "phone": "1560",
+   "tel": "1560",
+   "url": "https://www.fiji.gov.fj/Media-Centre/News/NATIONAL-ACTION-PLAN-AGAINST-GENDER-BASED-VIOLENCE",
+   "url_label": "fiji.gov.fj",
+   "source": "https://www.fiji.gov.fj/Media-Centre/News/NATIONAL-ACTION-PLAN-AGAINST-GENDER-BASED-VIOLENCE",
+   "checked": "2026-12-26",
+   "note": "The government's notice (August 2020) calls both lines toll free; it does not say whether they answer 24 hours."
+  },
+  {
+   "area": "FJI",
+   "id": "fji-1325",
+   "name": "Child Helpline 1325",
+   "need": "family",
+   "also": [
+    "safety"
+   ],
+   "access": "anyone",
+   "urgent": 1,
+   "what": "A toll-free helpline funded by the Government of Fiji for reporting violence and abuse against children. Callers are referred to services.",
+   "who": "Children and anyone worried about a child in Fiji.",
+   "start": "Call 1325.",
+   "phone": "1325",
+   "tel": "1325",
+   "url": "https://www.fiji.gov.fj/Media-Centre/News/NATIONAL-ACTION-PLAN-AGAINST-GENDER-BASED-VIOLENCE",
+   "url_label": "fiji.gov.fj",
+   "source": "https://www.fiji.gov.fj/Media-Centre/News/NATIONAL-ACTION-PLAN-AGAINST-GENDER-BASED-VIOLENCE",
+   "checked": "2026-12-26"
+  },
+  {
+   "area": "FJI",
+   "id": "fji-tab",
+   "name": "iTaukei Affairs Board",
+   "place": "Suva",
+   "need": "nation",
+   "also": [
+    "community",
+    "money"
+   ],
+   "access": "indigenous",
+   "what": "The board that supports iTaukei governance through the provincial councils of all 14 provinces, at the province, tikina, vanua, village and yavusa levels. Its Urban Service Unit links urban iTaukei communities and Urban Mata leaders with government, councils and service providers for housing, health, policing, welfare, land and education. It also runs a Provincial Training Unit (including parenting and violence-prevention training) and the iTaukei Business Support Fund.",
+   "who": "iTaukei people, villages and provincial councils, and iTaukei families in towns, cities and informal settlements.",
+   "start": "Call (679) 773 0909 or email tab@tab.gov.fj, or contact your provincial council.",
+   "phone": "(679) 773 0909",
+   "tel": "+6797730909",
+   "email": "tab@tab.gov.fj",
+   "note": "Office: iTaukei Trust Building Complex (North Wing).",
+   "url": "https://tab.gov.fj/",
+   "url_label": "tab.gov.fj",
+   "source": "https://tab.gov.fj/",
+   "checked": "2026-12-26",
+   "more": [
+    {
+     "label": "Urban Service Unit",
+     "url": "https://tab.gov.fj/urban-service-unit/"
+    }
+   ]
+  }
+ ]
+}

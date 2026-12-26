@@ -49,6 +49,42 @@
    "lat": 41.5572,
    "lon": -71.6984,
    "pin": "address"
+  },
+  {
+   "id": "ri-narragansett-housing",
+   "name": "Narragansett Indian Tribe Housing Department",
+   "place": "Charlestown",
+   "need": "housing",
+   "access": "enrolled",
+   "what": "Affordable housing help for Tribal members on or around the Reservation: home repair and renovation funds of up to $25,000 (HUD Indian Housing Block Grant), BIA Home Improvement Program grants for substandard homes, help with down payments, rent, utilities and homelessness prevention, and grants for wells and emergency septic systems (first come, first served).",
+   "who": "Narragansett Tribal members. Repair and BIA grants are for homeowners in Washington County; the BIA grants also require an extremely low income and a substandard home you own and live in.",
+   "start": "Call Tribal Administration at (401) 364-1100 and ask for the Housing Department.",
+   "phone": "401-364-1100",
+   "address": "4533 South County Trail, Charlestown, RI 02813",
+   "url": "https://narragansettindiannation.org/departments/housing-department/",
+   "url_label": "narragansettindiannation.org: Housing",
+   "source": "https://narragansettindiannation.org/departments/housing-department/",
+   "checked": "2026-12-26"
+  },
+  {
+   "id": "ri-narragansett-child-family-services",
+   "name": "Narragansett Tribal Child and Family Services (Indian Child Welfare)",
+   "place": "Charlestown",
+   "need": "family",
+   "also": [
+    "safety"
+   ],
+   "access": "enrolled",
+   "what": "Consultation and advocacy under the Indian Child Welfare Act in state court and custody cases, family and domestic violence prevention, advocacy for survivors, and workshops when offered. General assistance, health and housing are handled by other tribal departments.",
+   "who": "Children enrolled in the Narragansett Indian Tribe and other enrolled members of federally recognized tribes living in Rhode Island.",
+   "start": "Call 401-364-9500 or email n.tcfs.dept@outlook.com. In danger now, call 911.",
+   "phone": "401-364-9500",
+   "email": "n.tcfs.dept@outlook.com",
+   "address": "4533 South County Trail, Charlestown, RI 02813",
+   "url": "https://narragansettindiannation.org/departments/indian-child-welfare/",
+   "url_label": "narragansettindiannation.org: Indian Child Welfare",
+   "source": "https://narragansettindiannation.org/departments/indian-child-welfare/",
+   "checked": "2026-12-26"
   }
  ]
 }

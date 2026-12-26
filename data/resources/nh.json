@@ -36,6 +36,23 @@
    "url_label": "nap.dartmouth.edu",
    "source": "https://nap.dartmouth.edu/about/locations-hours",
    "checked": "2026-12-21"
+  },
+  {
+   "id": "nh-nulhegan-food-pantry",
+   "name": "Nulhegan NH Food Pantry (Nulhegan Abenaki Tribe)",
+   "place": "Contoocook",
+   "need": "money",
+   "access": "anyone",
+   "what": "A self-serve food pantry on the side porch at 656 Park Ave., run by the Nulhegan Abenaki Tribe. Delivery can be arranged.",
+   "who": "Open to all; tribal citizenship is not required.",
+   "start": "The pantry is always open; fill out the form there and leave it at the pantry. You can call ahead at 603-746-3070, or call to arrange delivery.",
+   "phone": "603-746-3070",
+   "address": "656 Park Ave., Contoocook, NH 03229",
+   "hours": "Always open (self-serve)",
+   "url": "https://abenakitribe.org/resources/assistance/",
+   "url_label": "abenakitribe.org: food pantries",
+   "source": "https://abenakitribe.org/resources/assistance/",
+   "checked": "2026-12-26"
   }
  ]
 }

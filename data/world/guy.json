@@ -1,0 +1,36 @@
+{
+ "area": "GUY",
+ "records": [
+  {
+   "area": "GUY",
+   "id": "guy-moaa",
+   "name": "Ministry of Amerindian Affairs",
+   "place": "Georgetown",
+   "need": "nation",
+   "also": [
+    "school",
+    "money",
+    "housing"
+   ],
+   "access": "indigenous",
+   "what": "The government ministry for the collective rights and interests of Amerindian villages and communities. Its departments include Social Welfare and Health, the Hinterland Scholarship programme (with a tertiary dormitory application), the Amerindian Residence for students, Governance and Community Development, the Amerindian Land Titling project and the Amerindian Development Fund with Presidential Grants for villages. It also keeps the list of Amerindian villages and the Amerindian Act 2006.",
+   "who": "Amerindian people, villages and communities across Guyana.",
+   "start": "Call the ministry on +592 227 5067 (also 225 8412, 225 8416 or 225 6645), or go to its office at Quamina and Thomas Streets in Georgetown.",
+   "phone": "+592 227 5067",
+   "tel": "+5922275067",
+   "fax": "+592 223 1616",
+   "address": "251-252 Quamina & Thomas Sts., South Cummingsburg, Georgetown, Guyana",
+   "note": "Other lines: +592 225 8412, +592 225 8416, +592 225 6645.",
+   "url": "https://moaa.gov.gy/",
+   "url_label": "moaa.gov.gy",
+   "source": "https://moaa.gov.gy/about-us/",
+   "checked": "2026-12-26",
+   "more": [
+    {
+     "label": "Indigenous Nations of Guyana (ministry page)",
+     "url": "https://moaa.gov.gy/amerindian-nations/"
+    }
+   ]
+  }
+ ]
+}

@@ -1070,6 +1070,85 @@
    "report": "https://iwgia.org/en/tanzania/5960-iw-2026-tanzania.html"
   },
   {
+   "code": "GUY",
+   "slug": "guyana",
+   "name": "Guyana",
+   "peoples": "Amerindian peoples (Indigenous Nations)",
+   "center": [
+    4.9,
+    -58.9
+   ],
+   "zoom": 6,
+   "emergency": "911 for police, 913 for an ambulance, 912 for fire",
+   "welcome": "If you belong to one of Guyana's nine Indigenous Nations, start with the Ministry of Amerindian Affairs in Georgetown: it runs the Hinterland Scholarship programme, a residence for Amerindian students, welfare help and land titling support for villages.",
+   "intro": "The Ministry of Amerindian Affairs lists nine Indigenous Nations in Guyana: the Wai Wai in the far south of the Rupununi savannah, the Macushi in the northern Rupununi, the Patomona in the Pakaraima Mountains and Essequibo, the Arawak on the coast, the Carib on the Barama and Pomeroon rivers and the North West coast, the Wapishana, the Arecuna on the Kamarang River, the Akawaio in the Upper Mazaruni and nearby rivers, and the Warrau in the swamps of the North West District. The Amerindian Act of 2006 governs village councils and village lands.",
+   "intro_sources": [
+    {
+     "label": "Ministry of Amerindian Affairs: Indigenous Nations",
+     "url": "https://moaa.gov.gy/amerindian-nations/"
+    },
+    {
+     "label": "Ministry of Amerindian Affairs: About us",
+     "url": "https://moaa.gov.gy/about-us/"
+    }
+   ],
+   "urgent": [],
+   "region": "Latin America",
+   "report": null,
+   "emergency_source": {
+    "label": "UK government travel advice: getting help in Guyana",
+    "url": "https://www.gov.uk/foreign-travel-advice/guyana/getting-help",
+    "checked": "2026-12-26"
+   }
+  },
+  {
+   "code": "FJI",
+   "slug": "fiji",
+   "name": "Fiji",
+   "peoples": "iTaukei",
+   "center": [
+    -17.8,
+    178.0
+   ],
+   "zoom": 7,
+   "emergency": "911 for police, an ambulance or fire (910 also reaches fire)",
+   "welcome": "If you are iTaukei, in a village or in town, your provincial council and the iTaukei Affairs Board are where governance, village and urban community support start. The government's free helplines for domestic violence (1560) and for children (1325) are listed first.",
+   "intro": "The iTaukei are the Indigenous people of Fiji. The iTaukei Affairs Board works with the provincial councils of all 14 provinces, which govern at the province, tikina, vanua, village and yavusa levels, and its Urban Service Unit supports iTaukei families and Urban Mata leaders in towns, cities and informal settlements. The Ministry of iTaukei Affairs oversees iTaukei well-being and governance.",
+   "intro_sources": [
+    {
+     "label": "iTaukei Affairs Board",
+     "url": "https://tab.gov.fj/"
+    },
+    {
+     "label": "iTaukei Affairs Board: Urban Service Unit",
+     "url": "https://tab.gov.fj/urban-service-unit/"
+    },
+    {
+     "label": "Ministry of iTaukei Affairs",
+     "url": "https://www.itaukeiaffairs.gov.fj/"
+    }
+   ],
+   "urgent": [
+    {
+     "label": "National Domestic Violence Helpline 1560 (toll free)",
+     "phone": "1560",
+     "tel": "1560"
+    },
+    {
+     "label": "Child Helpline 1325 (toll free)",
+     "phone": "1325",
+     "tel": "1325"
+    }
+   ],
+   "region": "Pacific",
+   "report": null,
+   "emergency_source": {
+    "label": "UK government travel advice: getting help in Fiji",
+    "url": "https://www.gov.uk/foreign-travel-advice/fiji/getting-help",
+    "checked": "2026-12-26"
+   }
+  },
+  {
    "code": "WORLD",
    "slug": "worldwide",
    "name": "Worldwide",

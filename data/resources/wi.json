@@ -47,6 +47,29 @@
    "lat": 43.0633,
    "lon": -87.9667,
    "pin": "town"
+  },
+  {
+   "id": "wi-legal-action-native-statewide",
+   "name": "Legal Action of Wisconsin (formerly Judicare Legal Aid): free legal help for Native Americans statewide",
+   "place": "Wausau",
+   "need": "legal",
+   "also": [
+    "housing",
+    "family"
+   ],
+   "access": "ask",
+   "what": "Judicare Legal Aid gave free civil legal help to low-income people in northern Wisconsin and to Native Americans across the state. It merged into Legal Action of Wisconsin on January 1, 2026; intake now goes through Legal Action's statewide team.",
+   "who": "Native Americans anywhere in Wisconsin and low-income people in northern Wisconsin who qualify.",
+   "start": "Call the statewide intake line at (855) 947-2529 or apply online at legalaction.org.",
+   "phone": "855-947-2529",
+   "fax": "715-841-1010",
+   "address": "401 North Fifth Street, Suite 200, Wausau, WI 54403",
+   "mailing": "P.O. Box 6100, Wausau, WI 54402-6100",
+   "note": "The former Judicare site also lists (715) 842-1681.",
+   "url": "https://www.judicare.org/",
+   "url_label": "judicare.org",
+   "source": "https://www.judicare.org/",
+   "checked": "2026-12-26"
   }
  ]
 }

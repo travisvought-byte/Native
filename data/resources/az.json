@@ -95,6 +95,27 @@
    "lat": 32.153,
    "lon": -110.8708,
    "pin": "town"
+  },
+  {
+   "id": "az-dna-legal",
+   "name": "DNA-People's Legal Services",
+   "place": "Window Rock",
+   "need": "legal",
+   "also": [
+    "money",
+    "housing"
+   ],
+   "access": "anyone",
+   "what": "A nonprofit, since 1967, that gives free civil legal aid, advice and representation in U.S. and tribal courts to people who cannot afford a lawyer, across remote parts of three states and seven Native nations. It also runs a Low Income Taxpayer Clinic and self-help guides on debt collection, car buying, scams, identity theft, public benefits and probate.",
+   "who": "People with low incomes in its service area. Ask whether your area is served.",
+   "start": "Call 1-928-871-4151, Monday to Friday, 8 a.m. to 5 p.m.",
+   "phone": "928-871-4151",
+   "mailing": "P.O. Box 306, Window Rock, AZ 86515",
+   "hours": "Monday to Friday, 8 a.m. to 5 p.m.",
+   "url": "https://dnalegalservices.org/",
+   "url_label": "dnalegalservices.org",
+   "source": "https://dnalegalservices.org/",
+   "checked": "2026-12-26"
   }
  ]
 }
