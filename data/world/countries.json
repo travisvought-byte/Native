@@ -1111,7 +1111,7 @@
     178.0
    ],
    "zoom": 7,
-   "emergency": null,
+   "emergency": "911 for police, an ambulance or fire (910 also reaches fire)",
    "welcome": "If you are iTaukei, in a village or in town, your provincial council and the iTaukei Affairs Board are where governance, village and urban community support start. The government's free helplines for domestic violence (1560) and for children (1325) are listed first.",
    "intro": "The iTaukei are the Indigenous people of Fiji. The iTaukei Affairs Board works with the provincial councils of all 14 provinces, which govern at the province, tikina, vanua, village and yavusa levels, and its Urban Service Unit supports iTaukei families and Urban Mata leaders in towns, cities and informal settlements. The Ministry of iTaukei Affairs oversees iTaukei well-being and governance.",
    "intro_sources": [
@@ -1141,7 +1141,12 @@
     }
    ],
    "region": "Pacific",
-   "report": null
+   "report": null,
+   "emergency_source": {
+    "label": "UK government travel advice: getting help in Fiji",
+    "url": "https://www.gov.uk/foreign-travel-advice/fiji/getting-help",
+    "checked": "2026-12-26"
+   }
   },
   {
    "code": "WORLD",
